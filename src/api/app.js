@@ -17,6 +17,6 @@ export const useGetPages = () => {
   return {
     pages: pages,
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };

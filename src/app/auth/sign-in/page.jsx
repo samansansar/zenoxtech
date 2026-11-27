@@ -24,7 +24,7 @@ export async function generateMetadata() {
       locale: "en_US",
       images: [
         {
-          url: "/og-image.png",
+          url: "/logo/logo-full.png",
           width: 1200,
           height: 630,
           alt: "Sign In",
@@ -35,10 +35,10 @@ export async function generateMetadata() {
       card: "summary_large_image",
       title: "Sign In",
       description: `Sign in to access your orders, wishlist, and personalized shopping experience at ${appName}.`,
-      images: ["/og-image.png"],
+      images: ["/logo/logo-full.png"],
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
       nocache: true,
     },

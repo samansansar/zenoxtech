@@ -33,7 +33,7 @@ export function CategoryView() {
           md:text-[1.3rem]
         "
       >
-        Category
+        Shop by Category in Nepal
       </h1>
 
       {/* Category List */}

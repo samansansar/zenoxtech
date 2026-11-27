@@ -1,15 +1,13 @@
 import Autoplay from "embla-carousel-autoplay";
 
-import { useAppDispatch } from "@/redux/hooks";
-import { setCategory } from "@/redux/actions";
-
 import { paths } from "@/routes/paths";
 import { RouterLink } from "@/routes/components";
-import { useRouter } from "@/routes/hooks";
 
 import { Carousel, useCarousel } from "@/components/carousel";
 import { Iconify } from "@/components/iconify";
 import Image from "next/image";
+
+import { categoryHref, indexCategories } from "@/lib/seo/slugs";
 
 // Decorative blob + avatar ring colors per card index
 const ACCENT_COLORS = [
@@ -22,9 +20,6 @@ const ACCENT_COLORS = [
 ];
 
 export function HomeFeaturedCategories({ categories }) {
-  const router = useRouter();
-  const dispatch = useAppDispatch();
-
   const carousel = useCarousel(
     {
       loop: true,
@@ -37,12 +32,7 @@ export function HomeFeaturedCategories({ categories }) {
     [Autoplay({ playOnInit: true, delay: 0, stopOnInteraction: true, stopOnMouseEnter: true })]
   );
 
-  const handleClick = (id) => {
-    dispatch(setCategory(id));
-    router.push(paths.product.root);
-  };
-
-  const visibleCategories = categories?.filter((c) => c.show_in_home === true) ?? [];
+  const visibleCategories = indexCategories(categories || []).filter((c) => c.show_in_home === true);
 
   if (!visibleCategories.length) return null;
 
@@ -85,7 +75,7 @@ export function HomeFeaturedCategories({ categories }) {
           <FeaturedCategoriesItem
             key={category.category_id}
             category={category}
-            onClick={() => handleClick(category.category_id)}
+            href={categoryHref(category)}
           />
         ))}
       </Carousel>
@@ -93,12 +83,12 @@ export function HomeFeaturedCategories({ categories }) {
   );
 }
 
-function FeaturedCategoriesItem({ category, onClick }) {
+function FeaturedCategoriesItem({ category, href }) {
   const { name, web_image } = category;
 
   return (
+    <RouterLink href={href} className="block">
     <div
-      onClick={onClick}
       className="group relative w-full aspect-square rounded-3xl overflow-hidden cursor-pointer bg-gray-900 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1.5"
     >
       {/* Background Image */}
@@ -133,5 +123,6 @@ function FeaturedCategoriesItem({ category, onClick }) {
         </div>
       </div>
     </div>
+    </RouterLink>
   );
 }

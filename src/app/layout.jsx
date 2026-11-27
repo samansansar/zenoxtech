@@ -2,7 +2,7 @@ import "@/global.css";
 import Script from "next/script";
 
 
-import { CONFIG } from "@/global-config";
+import { SITE_NAME_FALLBACK, SITE_URL } from "@/lib/seo/config";
 
 import { Snackbar } from "@/components/snackbar";
 import { ProgressBar } from "@/components/progress-bar";
@@ -17,31 +17,33 @@ import { StoreProvider } from "@/redux";
 import { AuthLayout } from "@/auth/layouts";
 import { MainLayout } from "@/layouts/main";
 
-import { getVendorDetails } from "@/api";
+import { getVendorServer } from "@/api/catalog.server";
 
 
 
 export async function generateMetadata() {
-  const defaultMetadata = {
-    title: { template: "%s | ", default: "" },
-    description: "",
-    icons: { icon: "" },
+  const vendor = await getVendorServer();
+  const siteName = vendor?.vendor_name || SITE_NAME_FALLBACK;
+  const icon = vendor?.logo || undefined;
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    applicationName: siteName,
+    title: { default: siteName, template: `%s | ${siteName}` },
+    icons: icon ? { icon, apple: icon } : undefined,
+    formatDetection: { email: false, address: false, telephone: false },
+    // Search Console verification is opt-in via env so no placeholder token is ever shipped.
+    verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : undefined,
   };
-
-  try {
-    const vendorDetails = await getVendorDetails();
-    const vendorName = vendorDetails?.vendor_name || CONFIG.appName;
-    defaultMetadata.title.default = vendorName;
-    defaultMetadata.title.template = `%s | ${vendorName}`;
-    defaultMetadata.icons.icon = vendorDetails?.logo ? `${vendorDetails.logo}` : "";
-  } catch (error) {
-    console.error(error);
-  }
-
-  return defaultMetadata;
 }
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // Seed the store with the vendor so the logo/name/contact render identically on the server and on
+  // first client render (no `src="undefined"` request, no layout shift when the persisted vendor loads).
+  const vendor = await getVendorServer();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -58,7 +60,7 @@ export default function RootLayout({ children }) {
             modeStorageKey={themeConfig.modeStorageKey}
           >
             <MotionLazy>
-              <StoreProvider>
+              <StoreProvider initialVendor={vendor}>
                 <Snackbar />
                 <ProgressBar />
                 <AuthLayout>
@@ -68,17 +70,17 @@ export default function RootLayout({ children }) {
             </MotionLazy>
           </ThemeProvider>
         </LocalizationProvider>
-      </body>
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-TFLWZ2HSN5" strategy="afterInteractive" />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', 'G-TFLWZ2HSN5');
-        `}
-      </Script>
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+      
+                gtag('config', 'G-TFLWZ2HSN5');
+              `}
+            </Script>
+      </body>
     </html>
   );
 }

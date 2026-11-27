@@ -12,7 +12,7 @@ export const useGetHomeSliders = () => {
   return {
     sliders: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -30,7 +30,7 @@ export const useGetHomeCategoryProducts = () => {
   return {
     categoryProducts: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 export const useGetHomeClients = () => {
@@ -39,7 +39,7 @@ export const useGetHomeClients = () => {
   return {
     clients: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -52,7 +52,7 @@ export const useGetHomeRecentProducts = () => {
   return {
     recentProducts: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -62,7 +62,7 @@ export const useGetHomeFlashSale = () => {
   return {
     flashSale: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -75,7 +75,7 @@ export const useGetHomeTestimonial = () => {
   return {
     testimonials: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -88,7 +88,7 @@ export const useGetHomeYoutubeShorts = () => {
   return {
     youtubeShorts: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -101,7 +101,7 @@ export const useGetHomeCommitments = () => {
   return {
     commitments: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 export const useGetHomeConcerns = () => {
@@ -110,7 +110,7 @@ export const useGetHomeConcerns = () => {
   return {
     concerns: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -120,6 +120,6 @@ export const useGetHomeFaqs = () => {
   return {
     faqs: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };

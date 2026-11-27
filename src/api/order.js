@@ -20,7 +20,7 @@ export const useGetOrders = () => {
     visibleOrdersCount: data?.data?.visible_orders_count || 0,
     message: data?.data?.message,
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -39,7 +39,7 @@ export const useGetOrderDetail = (id) => {
   return {
     order: data?.data || {},
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 

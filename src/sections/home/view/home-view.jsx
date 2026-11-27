@@ -112,8 +112,8 @@ export function HomeView() {
       <main className="container mx-auto px-2 lg:px-4">
         <section className="flex flex-col lg:gap-5">
           {/* SEO */}
-          <h1 className="hidden">
-            {vendor?.vendor_name} - eCommerce Store
+          <h1 className="sr-only">
+            {vendor?.vendor_name || "Zenox IT"} - Electronics, Gadgets &amp; Computer Accessories in Nepal
           </h1>
 
           {/* Hero Banner */}

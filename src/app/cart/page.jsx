@@ -9,7 +9,7 @@ export async function generateMetadata() {
 
   return {
     metadataBase: new URL("https://zenoxtech.com"),
-    title: `${appName} | Shopping Cart`,
+    title: "Shopping Cart",
     description:
       "Review your shopping cart items, update quantities, and proceed to checkout. Manage your selected products before completing your purchase.",
     keywords: [
@@ -24,7 +24,7 @@ export async function generateMetadata() {
       canonical: "/cart",
     },
     openGraph: {
-      title: `${appName} | Shopping Cart`,
+      title: "Shopping Cart",
       description: "Review your shopping cart items and proceed to checkout.",
       url: "https://zenoxtech.com/cart",
       siteName: appName,
@@ -32,7 +32,7 @@ export async function generateMetadata() {
       locale: "en_US",
       images: [
         {
-          url: "/og-image.png",
+          url: "/logo/logo-full.png",
           width: 1200,
           height: 630,
           alt: "Shopping Cart",
@@ -41,13 +41,13 @@ export async function generateMetadata() {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${appName} | Shopping Cart`,
+      title: "Shopping Cart",
       description: "Review your shopping cart items and proceed to checkout.",
-      images: ["/og-image.png"],
+      images: ["/logo/logo-full.png"],
     },
     robots: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
       nocache: true,
     },
   };

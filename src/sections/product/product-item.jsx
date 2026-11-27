@@ -1,3 +1,4 @@
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -159,6 +160,10 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
           alt={name}
           title={name}
           src={imageUrl}
+          width={400}
+          height={400}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover aspect-square transition-transform duration-300 group-hover:scale-105"
           onError={(e) => {
             e.currentTarget.src = "/assets/placeholder.png";

@@ -4,7 +4,7 @@ import { paths } from "@/routes/paths";
 import { RouterLink } from "@/routes/components";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { setBrand, setCategory } from "@/redux/actions";
+import { brandHref, categoryHref, indexBrands, indexCategories } from "@/lib/seo/slugs";
 
 import { FacebookIcon, LinkedinIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/assets/icons";
 
@@ -23,20 +23,10 @@ const LEGAL_SECTIONS = [
 // ----------------------------------------------------------------------
 
 export function Footer({ className = "", layoutQuery = "md", pages, categories, ...other }) {
-  const dispatch = useAppDispatch();
   const { vendor } = useAppSelector((state) => state.vendor);
   const { brands } = useGetBrands();
   const { recentProducts } = useGetHomeRecentProducts();
   const { socialMediaData } = useGetSocialMediaData();
-
-  const handleClickBrand = (brandId) => {
-    dispatch(setBrand([brandId]));
-    dispatch(setCategory(""));
-  };
-
-  const handleClickCategory = (categoryId) => {
-    dispatch(setCategory(categoryId));
-  };
 
   const footerBg =
     vendor?.secondary_color && vendor?.primary_color
@@ -149,12 +139,11 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
             <div className="flex flex-col gap-5">
               <h2 className={headingClass}>Top Brands</h2>
               <div className="flex flex-col gap-3">
-                {brands?.slice(0, 5)?.map((brand) => (
+                {indexBrands(brands || [])?.slice(0, 5)?.map((brand) => (
                   <RouterLink
                     key={brand.brand_id}
-                    href={paths.product.root}
+                    href={brandHref(brand)}
                     title={brand.brand_name}
-                    onClick={() => handleClickBrand(brand.brand_id)}
                     className={footerLinkClass}
                   >
                     {footerLinkArrow}
@@ -213,14 +202,13 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
             <div className="flex flex-col gap-5">
               <h2 className={headingClass}>Categories</h2>
               <div className="flex flex-col gap-2">
-                {categories
+                {indexCategories(categories || [])
                   ?.filter((category) => category.show_in_home)
                   ?.slice(0, 5)
                   ?.map((category) => (
                     <RouterLink
                       key={category.category_id}
-                      href={paths.product.root}
-                      onClick={() => handleClickCategory(category.category_id)}
+                      href={categoryHref(category)}
                       className={footerLinkClass}
                     >
                       {footerLinkArrow}

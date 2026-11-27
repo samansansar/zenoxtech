@@ -1,9 +1,7 @@
 "use client";
 
-import { useAppDispatch } from "@/redux/hooks";
-import { setBrand, setCategory } from "@/redux/actions";
-import { paths } from "@/routes/paths";
-import { useRouter } from "@/routes/hooks";
+import { RouterLink } from "@/routes/components";
+import { brandHref, indexBrands } from "@/lib/seo/slugs";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
@@ -12,16 +10,9 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 export function HomeFeaturedBrands({ brands }) {
-  const router = useRouter();
-  const dispatch = useAppDispatch();
+  const indexedBrands = indexBrands(brands || []);
 
-  if (!brands?.length) return null;
-
-  const handleView = (id) => {
-    dispatch(setBrand([id]));
-    dispatch(setCategory(""));
-    router.push(paths.product.root);
-  };
+  if (!indexedBrands.length) return null;
 
   return (
     <section className="container-fluid lg:my-8 my-4 lg:px-0">
@@ -100,19 +91,24 @@ export function HomeFeaturedBrands({ brands }) {
         }}
         className="brand-swiper"
       >
-        {brands.map((brand) => (
+        {indexedBrands.map((brand) => (
           <SwiperSlide key={brand.brand_id}>
-            <div
-              onClick={() => handleView(brand.brand_id)}
+            <RouterLink
+              href={brandHref(brand)}
+              title={brand.brand_name}
               className="flex h-20 cursor-pointer items-center justify-center transition-transform duration-300 hover:scale-105"
             >
               <img
                 alt={brand.brand_name}
                 title={brand.brand_name}
                 src={brand.brand_image}
+                loading="lazy"
+                decoding="async"
+                width={128}
+                height={64}
                 className="max-h-16 w-auto max-w-full object-contain mix-blend-multiply"
               />
-            </div>
+            </RouterLink>
           </SwiperSlide>
         ))}
       </Swiper>

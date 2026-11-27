@@ -30,7 +30,7 @@ import { createChat } from "@/api";
 
 // ----------------------------------------------------------------------
 
-export function ProductDetailsView({ product, relatedProducts }) {
+export function ProductDetailsView({ product, relatedProducts, categoryTrail = [] }) {
   const chatPopover = usePopover();
 
   const dispatch = useAppDispatch();
@@ -137,6 +137,7 @@ export function ProductDetailsView({ product, relatedProducts }) {
         links={[
           { name: "Home", href: paths.home },
           { name: "Shop", href: paths.product.root },
+          ...categoryTrail,
           { name: name },
         ]}
         className="mb-1"

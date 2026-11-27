@@ -1,72 +1,53 @@
-import { CONFIG } from "@/global-config";
+import { notFound } from "next/navigation";
 
-import { getAppName } from "@/api";
-import { getServiceDetails } from "@/api/service.server";
 import { ServiceDetailView } from "@/sections/service/view/service-detail-view";
+import { SwrFallback } from "@/components/seo/swr-fallback";
+
+import { getServicesServer, getVendorServer } from "@/api/catalog.server";
+import { endpoints } from "@/api/endpoints";
+
+import { SITE_NAME_FALLBACK } from "@/lib/seo/config";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { generateSEOMetadata } from "@/lib/seo/metadata";
+import { generateBreadcrumbSchema } from "@/lib/seo/schema";
+
+export const revalidate = 300;
 
 // ----------------------------------------------------------------------
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const [service, { appName }] = await Promise.all([
-    getServiceDetails(slug),
-    getAppName(),
-  ]);
+  const [services, vendor] = await Promise.all([getServicesServer(), getVendorServer()]);
+  const service = services.find((s) => s.slug === slug);
 
-  if (!service) {
-    return {
-      title: "Service Not Found",
-    };
-  }
+  if (!service) return { title: "Service not found", robots: { index: false, follow: false } };
 
-  const serviceTitle = service.title || "Service";
-  const serviceDescription =
-    service.short_description ||
-    service.description ||
-    "Explore our premium services.";
-
-  return {
-    metadataBase: new URL("https://zenoxtech.com"),
-    title: `${serviceTitle} | ${appName}`,
-    description: serviceDescription.replace(/<[^>]*>/g, "").substring(0, 155),
-    keywords: [serviceTitle.toLowerCase(), "ecommerce services", appName],
-    authors: [{ name: appName }],
-    creator: appName,
-    publisher: appName,
-    robots: {
-      index: true,
-      follow: true,
-      nocache: false,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    // icons: {
-    //   icon: "/api/favicon.ico",
-    // },
-    alternates: {
-      canonical: `/service/${slug}`,
-      languages: {
-        "en-US": `/service/${slug}`,
-      },
-    },
-    openGraph: {
-      type: "website",
-      locale: "en_US",
-      url: `https://zenoxtech.com/service/${slug}`,
-      title: `${serviceTitle} | ${appName}`,
-      description: serviceDescription.replace(/<[^>]*>/g, "").substring(0, 155),
-      siteName: appName,
-    },
-  };
+  return generateSEOMetadata({
+    title: service.title,
+    description: service.short_description || service.description,
+    path: `/service/${slug}`,
+    siteName: vendor?.vendor_name || SITE_NAME_FALLBACK,
+  });
 }
 
 export default async function ServiceDetailPage({ params }) {
   const { slug } = await params;
+  const services = await getServicesServer();
+  const service = services.find((s) => s.slug === slug);
+  if (!service) notFound();
 
-  return <ServiceDetailView slug={slug} />;
+  return (
+    <>
+      <JsonLd
+        data={generateBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/service" },
+          { name: service.title, path: `/service/${slug}` },
+        ])}
+      />
+      <SwrFallback fallback={{ [endpoints.service.list]: { data: services } }}>
+        <ServiceDetailView slug={slug} />
+      </SwrFallback>
+    </>
+  );
 }

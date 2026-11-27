@@ -16,6 +16,6 @@ export const useGetStates = () => {
   return {
     states: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };

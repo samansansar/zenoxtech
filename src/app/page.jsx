@@ -1,91 +1,62 @@
-import { CONFIG } from "@/global-config";
-
-import { getAppName, getVendorDetails } from "@/api";
-
 import { HomeView } from "@/sections/home/view";
+import { SwrFallback } from "@/components/seo/swr-fallback";
+
+import { getCategoriesServer, getSwrFallback, getVendorServer } from "@/api/catalog.server";
+import { endpoints } from "@/api/endpoints";
+
+import { SITE_NAME_FALLBACK } from "@/lib/seo/config";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { generateSEOMetadata } from "@/lib/seo/metadata";
+import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/seo/schema";
+
+export const revalidate = 300;
 
 // ----------------------------------------------------------------------
 
 export async function generateMetadata() {
-  const { appName } = await getAppName();
+  const [vendor, categories] = await Promise.all([getVendorServer(), getCategoriesServer()]);
+  const name = vendor?.vendor_name || SITE_NAME_FALLBACK;
 
-  return {
-    metadataBase: new URL("https://zenoxtech.com"),
-    title: `${appName}`,
-    description:
-      "Experience a modern and feature-rich ecommerce platform offering smooth navigation, fast performance and secure payments",
-    keywords: [
-      "ecommerce",
-      "online shopping",
-      "buy products",
-      "modern ecommerce app",
-      appName,
-    ],
-    authors: [{ name: appName }],
-    creator: appName,
-    publisher: appName,
-    formatDetection: {
-      email: false,
-      address: false,
-      telephone: false,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      nocache: false,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    // icons: {
-    //   icon: vendorDetails?.logo ? `${vendorDetails.logo}` : "/api/favicon.ico",
-    // },
-    alternates: {
-      canonical: "/",
-      languages: {
-        "en-US": "/",
-      },
-    },
-    verification: {
-      google: "your-google-site-verification-code",
-      // yandex: "your-yandex-verification-code",
-      // bing: "your-bing-verification-code",
-    },
-    category: "ecommerce",
-    openGraph: {
-      title: `${appName}`,
-      description:
-        "Experience a powerful and user-friendly ecommerce platform.",
-      url: "/",
-      siteName: appName,
-      images: [
-        {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: "Ecommerce App Preview",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${appName}`,
-      description: "Shop smarter with our ecommerce solution.",
-      images: ["/og-image.png"],
-      creator: "@your-twitter-handle",
-      site: "@your-twitter-handle",
-    },
-  };
+  // Built from the live catalogue so the description tracks what the store really sells.
+  const topCategories = categories
+    .filter((c) => c.parentId == null && c.show_in_navbar !== false)
+    .slice(0, 5)
+    .map((c) => c.name.replace(/\s*price in nepal\s*/i, "").trim());
+
+  const description = topCategories.length
+    ? `Shop ${topCategories.join(", ")} and more online in Nepal at ${name}${vendor?.address ? `, ${vendor.address}` : ""}.`
+    : `Shop electronics, gadgets and computer accessories online in Nepal at ${name}.`;
+
+  return generateSEOMetadata({
+    title: `${name} - Electronics, Gadgets & Computer Accessories in Nepal`,
+    absoluteTitle: true,
+    description,
+    path: "/",
+    siteName: name,
+  });
 }
 
-// ----------------------------------------------------------------------
-
 export default async function Page() {
-  return <HomeView />;
+  const [vendor, fallback] = await Promise.all([
+    getVendorServer(),
+    getSwrFallback([
+      endpoints.home.slider,
+      endpoints.home.recentProducts,
+      endpoints.home.categoryProducts,
+      endpoints.home.flashSale,
+      endpoints.category,
+      endpoints.brand,
+      endpoints.blog.list,
+      endpoints.about,
+    ]),
+  ]);
+
+  return (
+    <>
+      <JsonLd data={[generateOrganizationSchema(vendor), generateWebSiteSchema(vendor)]} />
+      <SwrFallback fallback={fallback}>
+        <HomeView />
+      </SwrFallback>
+    </>
+  );
 }

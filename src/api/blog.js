@@ -14,7 +14,7 @@ export const useGetBlogs = () => {
   return {
     blogs: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -27,6 +27,6 @@ export const useGetBlogDetail = (slug) => {
   return {
     blog: data?.data[0] || {},
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };

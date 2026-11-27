@@ -12,7 +12,7 @@ export const useGetServiceData = () => {
   return {
     serviceData: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -28,7 +28,7 @@ export const useGetServiceDetail = (slug) => {
   return {
     serviceDetail,
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 

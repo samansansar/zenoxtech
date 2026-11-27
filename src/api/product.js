@@ -28,7 +28,7 @@ export const useGetProducts = (productFilterQuery) => {
     appliedFilters: data?.data?.filters_applied || null,
     filterValues: data?.data?.filter_values || null,
     error,
-    isLoading,
+    isLoading: isLoading && !data,
     mutate,
   };
 };
@@ -49,7 +49,7 @@ export const useGetProductDetails = (slug) => {
   return {
     product: data?.data || null,
     error,
-    isLoading,
+    isLoading: isLoading && !data,
     mutate,
   };
 };
@@ -70,7 +70,7 @@ export const useGetRelatedProducts = (slug) => {
   return {
     relatedProducts: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -80,7 +80,7 @@ export const useGetCategories = () => {
   return {
     categories: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 
@@ -90,7 +90,7 @@ export const useGetBrands = () => {
   return {
     brands: data?.data || [],
     error,
-    isLoading,
+    isLoading: isLoading && !data,
   };
 };
 

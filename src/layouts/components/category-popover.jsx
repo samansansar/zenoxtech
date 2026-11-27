@@ -186,17 +186,18 @@
 import { useCallback } from "react";
 import { usePopover, usePopoverHover } from "minimal-shared/hooks";
 
-import { useRouter } from "@/routes/hooks";
 import { paths } from "@/routes/paths";
 
-import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { setCategory, setBrand } from "@/redux/actions";
+import { useAppSelector } from "@/redux/hooks";
+import { RouterLink } from "@/routes/components";
+import { categoryHref, indexCategories } from "@/lib/seo/slugs";
 
 import { Iconify } from "@/components/iconify";
 
 // ----------------------------------------------------------------------
 
 export function CategoryPopover({ categories }) {
+  const indexed = indexCategories(categories || []);
   const { open, anchorEl, onClose, onOpen } = usePopover();
   const { vendor } = useAppSelector((state) => state.vendor);
 
@@ -244,10 +245,11 @@ export function CategoryPopover({ categories }) {
       */
       <CategoryDropdown anchorEl={anchorEl} onClose={onClose}>
         <ul className="w-[250px] py-1">
-          {categories?.map((category) => (
+          {indexed.filter((c) => c.parentId == null).map((category) => (
             <CategoryItem
               key={category.category_id}
               category={category}
+              subs={indexed.filter((c) => c.parentId === category.category_id)}
             />
           ))}
         </ul>
@@ -287,23 +289,14 @@ function CategoryDropdown({ anchorEl, onClose, children }) {
 
 // ----------------------------------------------------------------------
 
-function CategoryItem({ category }) {
-  const router = useRouter();
-  const dispatch = useAppDispatch();
-
-  const { category_id, has_sub_cat, subCategories } = category;
+function CategoryItem({ category, subs = [] }) {
+  const { has_sub_cat } = category;
 
   const { open, onOpen, onClose, elementRef, anchorEl } = usePopoverHover();
 
   const handleOpenMenu = useCallback(() => {
     if (has_sub_cat) onOpen();
   }, [has_sub_cat, onOpen]);
-
-  const handleSelectCategory = (categoryId) => {
-    dispatch(setCategory(categoryId));
-    dispatch(setBrand([]));
-    router.push(paths.product.root);
-  };
 
   const renderDropdown = () =>
     open && (
@@ -318,17 +311,18 @@ function CategoryItem({ category }) {
         onMouseLeave={onClose}
       >
         <ul className="py-1">
-          {subCategories?.map((subCategory) => (
+          {subs.map((subCategory) => (
             /*
               MenuItem → <li>
               fontWeight: fontWeightMedium → font-medium
             */
-            <li
-              key={subCategory.category_id}
-              onClick={() => handleSelectCategory(subCategory.category_id)}
-              className="cursor-pointer px-2 py-2 text-sm font-medium transition-colors bg-white/10"
-            >
-              {subCategory.name}
+            <li key={subCategory.category_id}>
+              <RouterLink
+                href={categoryHref(subCategory)}
+                className="block cursor-pointer px-2 py-2 text-sm font-medium transition-colors bg-white/10"
+              >
+                {subCategory.name}
+              </RouterLink>
             </li>
           ))}
         </ul>
@@ -346,9 +340,9 @@ function CategoryItem({ category }) {
       ref={elementRef}
       onMouseEnter={handleOpenMenu}
       onMouseLeave={onClose}
-      onClick={() => handleSelectCategory(category_id)}
-      className="flex h-10 cursor-pointer items-center gap-2 px-2 bg-white/10"
+      className="flex h-10 items-center bg-white/10"
     >
+      <RouterLink href={categoryHref(category)} className="flex h-full w-full cursor-pointer items-center gap-2 px-2">
       <img
         alt={category.name}
         title={category.name}
@@ -361,6 +355,7 @@ function CategoryItem({ category }) {
       {has_sub_cat && (
         <Iconify icon="mingcute:right-line" className="h-4 w-4 shrink-0 text-gray-400" />
       )}
+      </RouterLink>
     </li>
   );
 

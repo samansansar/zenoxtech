@@ -1,65 +1,20 @@
-import { CONFIG } from "@/global-config";
+import { getVendorServer } from "@/api/catalog.server";
+import { SITE_NAME_FALLBACK } from "@/lib/seo/config";
+import { generateSEOMetadata } from "@/lib/seo/metadata";
 
-import { getAppName } from "@/api";
 import { ServiceView } from "@/sections/service";
 
 // ----------------------------------------------------------------------
 
 export async function generateMetadata() {
-  const { appName } = await getAppName();
-
-  return {
-    metadataBase: new URL("https://zenoxtech.com"),
-    title: `Our Services | ${appName}`,
-    description:
-      "Discover our comprehensive ecommerce services including fast delivery, secure payments, 24/7 support, and hassle-free returns.",
-    keywords: [
-      "ecommerce services",
-      "online shopping",
-      "delivery",
-      "customer support",
-      "secure payments",
-      appName,
-    ],
-    authors: [{ name: appName }],
-    creator: appName,
-    publisher: appName,
-    formatDetection: {
-      email: false,
-      address: false,
-      telephone: false,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      nocache: false,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    // icons: {
-    //   icon: "/api/favicon.ico",
-    // },
-    alternates: {
-      canonical: "/service",
-      languages: {
-        "en-US": "/service",
-      },
-    },
-    openGraph: {
-      type: "website",
-      locale: "en_US",
-      url: "https://zenoxtech.com/service",
-      title: `Our Services | ${appName}`,
-      description:
-        "Discover our comprehensive ecommerce services including fast delivery, secure payments, 24/7 support, and hassle-free returns.",
-      siteName: appName,
-    },
-  };
+  const vendor = await getVendorServer();
+  const name = vendor?.vendor_name || SITE_NAME_FALLBACK;
+  return generateSEOMetadata({
+    title: "Our Services",
+    description: `Explore the services offered by ${name}, including online shopping, delivery and customer support.`,
+    path: "/service",
+    siteName: name,
+  });
 }
 
 export default function ServicePage() {

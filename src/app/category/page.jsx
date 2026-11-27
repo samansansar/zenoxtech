@@ -1,54 +1,43 @@
-import { getAppName } from "@/api";
 import { CategoryView } from "@/sections/category/view";
+import { SwrFallback } from "@/components/seo/swr-fallback";
 
+import { getCategoriesServer, getSwrFallback, getVendorServer } from "@/api/catalog.server";
+import { endpoints } from "@/api/endpoints";
+
+import { SITE_NAME_FALLBACK } from "@/lib/seo/config";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { generateSEOMetadata } from "@/lib/seo/metadata";
+import { generateBreadcrumbSchema } from "@/lib/seo/schema";
+
+export const revalidate = 300;
 
 // ----------------------------------------------------------------------
 
 export async function generateMetadata() {
-  const { appName } = await getAppName();
+  const [vendor, categories] = await Promise.all([getVendorServer(), getCategoriesServer()]);
+  const names = categories
+    .filter((c) => c.parentId == null)
+    .slice(0, 6)
+    .map((c) => c.name)
+    .join(", ");
 
-  return {
-    metadataBase: new URL("https://zenoxtech.com"),
-    title: `${appName} | Categories`,
-    description:
-      "Browse all product categories and find exactly what you're looking for. Shop by category for a better shopping experience.",
-    keywords: ["categories", "product categories", "shop by category", appName],
-    alternates: {
-      canonical: "/category",
-    },
-    openGraph: {
-      title: `${appName} | Categories`,
-      description:
-        "Browse all product categories and find exactly what you're looking for.",
-      url: "https://zenoxtech.com/category",
-      siteName: appName,
-      type: "website",
-      locale: "en_US",
-      images: [
-        {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: "Categories",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${appName} | Categories`,
-      description:
-        "Browse all product categories and find exactly what you're looking for.",
-      images: ["/og-image.png"],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
+  return generateSEOMetadata({
+    title: "Shop by Category in Nepal",
+    description: `Browse all product categories at ${vendor?.vendor_name || SITE_NAME_FALLBACK}${names ? `: ${names}` : ""}.`,
+    path: "/category",
+    siteName: vendor?.vendor_name || SITE_NAME_FALLBACK,
+  });
 }
 
-// ----------------------------------------------------------------------
-
 export default async function Page() {
-  return <CategoryView />;
+  const fallback = await getSwrFallback([endpoints.category]);
+
+  return (
+    <>
+      <JsonLd data={generateBreadcrumbSchema([{ name: "Home", path: "/" }, { name: "Categories", path: "/category" }])} />
+      <SwrFallback fallback={fallback}>
+        <CategoryView />
+      </SwrFallback>
+    </>
+  );
 }

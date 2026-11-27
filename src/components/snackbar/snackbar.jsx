@@ -55,6 +55,7 @@
 // }
 'use client';
 
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { Iconify } from '../iconify';
@@ -64,6 +65,13 @@ import { snackbarClasses } from './classes';
 // ----------------------------------------------------------------------
 
 export function Snackbar() {
+  // Portal target (document.body) only exists in the browser; skip it during SSR.
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) return null;
+
   return createPortal(
     <SnackbarRoot
       expand

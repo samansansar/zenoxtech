@@ -239,6 +239,8 @@ export function BlogItem({ blog, detailsHref }) {
             alt={title}
             title={title}
             src={`${featured_image}`}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
           

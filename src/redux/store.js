@@ -20,9 +20,10 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 const sagaMiddleware = createSagaMiddleware();
 
-export const makeStore = () => {
+export const makeStore = ({ deferPersist = false, initialVendor } = {}) => {
   const store = configureStore({
     reducer: persistedReducer,
+    ...(initialVendor ? { preloadedState: { vendor: { isLoading: false, vendor: initialVendor } } } : {}),
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         serializableCheck: {
@@ -33,7 +34,7 @@ export const makeStore = () => {
 
   sagaMiddleware.run(rootSaga);
 
-  const persistor = typeof window !== "undefined" ? persistStore(store) : null;
+  const persistor = typeof window !== "undefined" ? persistStore(store, { manualPersist: deferPersist }) : null;
 
   return { store, persistor };
 };

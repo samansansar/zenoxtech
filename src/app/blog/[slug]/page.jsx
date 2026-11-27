@@ -1,129 +1,86 @@
-import { BlogDetailsView } from "@/sections/blog/view";
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
 
-import { getBlogDetails, getAppName } from "@/api";
+import { BlogDetailsView } from "@/sections/blog/view";
+import { SwrFallback } from "@/components/seo/swr-fallback";
+
+import {
+  getBlogBySlug,
+  getBlogsServer,
+  getCatalogStats,
+  getCategoriesServer,
+  getVendorServer,
+} from "@/api/catalog.server";
+
+import { SITE_NAME_FALLBACK } from "@/lib/seo/config";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { generateBlogMetadata } from "@/lib/seo/metadata";
+import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/seo/schema";
+import { categoryHref } from "@/lib/seo/slugs";
+
+export const revalidate = 300;
 
 // ----------------------------------------------------------------------
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const [blog, { appName }] = await Promise.all([
-    getBlogDetails(slug),
-    getAppName(),
-  ]);
+  const [blog, vendor] = await Promise.all([getBlogBySlug(slug), getVendorServer()]);
+  if (!blog) return { title: "Article not found", robots: { index: false, follow: false } };
 
-  const rawTitle = blog?.title || "Blog Post";
-  // Limit title to 59 characters for optimal SEO
-  const blogTitle =
-    rawTitle.length > 59 ? rawTitle.substring(0, 56) + "..." : rawTitle;
-
-  const rawDescription =
-    blog?.description ||
-    blog?.content ||
-    "Explore our newest blog post and discover fresh insights, helpful tips, and the latest updates curated just for you..";
-
-  // Strip HTML tags and limit to 155 characters for optimal SEO
-  const blogDescription = rawDescription
-    .replace(/<[^>]*>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .trim()
-    .substring(0, 155)
-    .concat(rawDescription.length > 155 ? "..." : "");
-
-  const blogImage =
-    blog?.image || blog?.featured_image
-      ? `${blog.image || blog.featured_image}`
-      : "/og-image.png";
-
-  return {
-    metadataBase: new URL("https://zenoxtech.com"),
-    title: blogTitle,
-    description: blogDescription,
-    keywords: [blogTitle, "blog", "article", appName],
-    alternates: {
-      canonical: `/blog/${slug}`,
-    },
-    openGraph: {
-      title: blogTitle,
-      description: blogDescription,
-      url: `https://zenoxtech.com/blog/${slug}`,
-      siteName: appName,
-      type: "article",
-      locale: "en_US",
-      images: [
-        {
-          url: blogImage,
-          width: 1200,
-          height: 630,
-          alt: blogTitle,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: blogTitle,
-      description: blogDescription,
-      images: [blogImage],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
+  return generateBlogMetadata(blog, { siteName: vendor?.vendor_name || SITE_NAME_FALLBACK });
 }
-
-// ----------------------------------------------------------------------
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const [blog, { appName }] = await Promise.all([
-    getBlogDetails(slug),
-    getAppName(),
-  ]);
 
-  // Generate JSON-LD structured data for blog article
-  const jsonLd = blog
-    ? {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: blog.title,
-      description: blog.description
-        ?.replace(/<[^>]*>/g, "")
-        .replace(/&nbsp;/g, " ")
-        .trim(),
-      image:
-        blog.image || blog.featured_image
-          ? `${blog.image || blog.featured_image}`
-          : undefined,
-      datePublished: blog.created_at || blog.published_at,
-      dateModified: blog.updated_at || blog.created_at,
-      author: {
-        "@type": blog.author?.name ? "Person" : "Organization",
-        name: blog.author?.name || appName,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: appName,
-        logo: {
-          "@type": "ImageObject",
-          url: "https://zenoxtech.com/logo/logo.png",
-        },
-      },
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": `https://zenoxtech.com/blog/${slug}`,
-      },
-    }
-    : null;
+  const [blog, vendor, blogs, categories, { categoryCounts }] = await Promise.all([
+    getBlogBySlug(slug),
+    getVendorServer(),
+    getBlogsServer(),
+    getCategoriesServer(),
+    getCatalogStats(),
+  ]);
+  if (!blog) notFound();
+  if (blog.slug && blog.slug !== slug) permanentRedirect(`/blog/${blog.slug}`);
+
+  const siteName = vendor?.vendor_name || SITE_NAME_FALLBACK;
+
+  // Commercial internal links: top-level categories that actually have products.
+  const shopLinks = categories
+    .filter((c) => c.parentId == null && (categoryCounts.get(c.category_id) || 0) > 0)
+    .slice(0, 8);
 
   return (
     <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+      <JsonLd
+        data={[
+          generateArticleSchema(blog, { siteName, logo: vendor?.logo }),
+          generateBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: blog.title, path: `/blog/${blog.slug}` },
+          ]),
+        ]}
+      />
+
+      <SwrFallback fallback={{ [`blog/${slug}`]: { data: [blog] }, blogs: { data: blogs } }}>
+        <BlogDetailsView slug={slug} />
+      </SwrFallback>
+
+      {shopLinks.length > 0 && (
+        <nav aria-label="Shop our categories" className="container mx-auto px-4 pb-10">
+          <h2 className="mb-2 text-base font-bold md:text-lg">Shop our categories</h2>
+          <ul className="flex flex-wrap gap-2">
+            {shopLinks.map((c) => (
+              <li key={c.category_id}>
+                <Link href={categoryHref(c)} className="inline-block rounded-full border border-gray-300 px-3 py-1 text-sm text-gray-700 hover:bg-gray-50">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
-      <BlogDetailsView slug={slug} />
     </>
   );
 }

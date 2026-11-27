@@ -1,126 +1,72 @@
-import { CONFIG } from "@/global-config";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import { ProductDetailsView } from "@/sections/product/view";
 
-import { getProductDetails, getRelatedProducts, getAppName } from "@/api";
+import {
+  getCategoriesServer,
+  getProductBySlug,
+  getProductReviewsServer,
+  getRelatedProductsServer,
+  getVendorServer,
+} from "@/api/catalog.server";
+
+import { SITE_NAME_FALLBACK } from "@/lib/seo/config";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { generateProductMetadata, productPrimaryCategory } from "@/lib/seo/metadata";
+import { generateBreadcrumbSchema, generateProductSchema } from "@/lib/seo/schema";
+import { categoryHref } from "@/lib/seo/slugs";
+
+// Product price/stock must never be stale for long: regenerate at most once a minute.
+export const revalidate = 60;
 
 // ----------------------------------------------------------------------
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const [product, { appName }] = await Promise.all([
-    getProductDetails(id),
-    getAppName(),
-  ]);
+  const [product, vendor] = await Promise.all([getProductBySlug(id), getVendorServer()]);
 
-  const productName = product?.name || "Product";
-  const rawDescription =
-    product?.description || "View detailed information about this product";
-  // Strip HTML tags and limit to 155 characters for optimal SEO
-  const productDescription = rawDescription
-    .replace(/<[^>]*>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .trim()
-    .substring(0, 155)
-    .concat(rawDescription.length > 155 ? "..." : "");
-  const productImage = product?.featured_image
-    ? `${product.featured_image}`
-    : "/og-image.png";
+  // Missing/inactive product: the page itself returns a real 404; keep it out of the index.
+  if (!product) return { title: "Product not found", robots: { index: false, follow: false } };
 
-  return {
-    metadataBase: new URL("https://zenoxtech.com"),
-    title: productName,
-    description: productDescription,
-    keywords: [productName, "buy online", "product details", "shop", appName],
-    openGraph: {
-      title: productName,
-      description: productDescription,
-      url: `/product/${id}`,
-      siteName: appName,
-      images: [
-        {
-          url: productImage,
-          width: 1200,
-          height: 630,
-          alt: productName,
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: productName,
-      description: productDescription,
-      images: [productImage],
-    },
-    alternates: {
-      canonical: `/product/${id}`,
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
+  return generateProductMetadata(product, { siteName: vendor?.vendor_name || SITE_NAME_FALLBACK });
 }
 
 export default async function Page({ params }) {
   const { id } = await params;
 
-  const product = await getProductDetails(id);
+  const product = await getProductBySlug(id);
+  if (!product) notFound();
 
-  const relatedProducts = await getRelatedProducts(id);
+  // One URL per product: redirect case/alias variants to the canonical slug.
+  if (product.slug && product.slug !== id) permanentRedirect(`/product/${product.slug}`);
 
-  // Generate JSON-LD structured data for better SEO
-  const jsonLd = product
-    ? {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: product.name,
-      description: product.description
-        ?.replace(/<[^>]*>/g, "")
-        .replace(/&nbsp;/g, " ")
-        .trim(),
-      image: product.featured_image
-        ? `${product.featured_image}`
-        : undefined,
-      sku: product.sku || product.id,
-      brand: product.brand?.name
-        ? {
-          "@type": "Brand",
-          name: product.brand.name,
-        }
-        : undefined,
-      offers: {
-        "@type": "Offer",
-        url: `https://zenoxtech.com/product/${id}`,
-        priceCurrency: "NPR",
-        price: product.price?.flashSalePrice || product.price?.regularPrice,
-        availability:
-          product.stock > 0
-            ? "https://schema.org/InStock"
-            : "https://schema.org/OutOfStock",
-        priceValidUntil: product.price?.flashSaleEndDate,
-      },
-      aggregateRating: product.rating
-        ? {
-          "@type": "AggregateRating",
-          ratingValue: product.rating,
-          reviewCount: product.reviewCount || 0,
-        }
-        : undefined,
-    }
-    : null;
+  const [relatedProducts, reviews, categories] = await Promise.all([
+    getRelatedProductsServer(id),
+    getProductReviewsServer(product.product_id),
+    getCategoriesServer(),
+  ]);
+
+  const primary = productPrimaryCategory(product);
+  const category = primary ? categories.find((c) => c.category_id === primary.category_id) : null;
+  const trail = category ? [...category.path, category].map((c) => ({ name: c.name, path: categoryHref(c) })) : [];
+
+  const schema = [
+    generateProductSchema(product, { reviews }),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      ...trail,
+      { name: product.name, path: `/product/${product.slug}` },
+    ]),
+  ];
 
   return (
     <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
-      <ProductDetailsView product={product} relatedProducts={relatedProducts} />
+      <JsonLd data={schema} />
+      <ProductDetailsView
+        product={product}
+        relatedProducts={relatedProducts}
+        categoryTrail={trail.map((t) => ({ name: t.name, href: t.path }))}
+      />
     </>
   );
 }

@@ -3,7 +3,7 @@ import { getProductDetails, getRelatedProducts } from "@/api";
 
 // ----------------------------------------------------------------------
 
-export const metadata = { title: "Product Quick Order" };
+export const metadata = { title: "Product Quick Order", robots: { index: false, follow: false, nocache: true } };
 
 export default async function Page({ params }) {
   const { id } = await params;

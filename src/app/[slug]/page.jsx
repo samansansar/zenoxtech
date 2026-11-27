@@ -1,90 +1,50 @@
+import { notFound } from "next/navigation";
+
 import { DynamicView } from "@/sections/dynamic/view";
 
-import { getPageDetails, getAppName } from "@/api";
+import { getPageBySlug, getVendorServer } from "@/api/catalog.server";
+
+import { SITE_NAME_FALLBACK } from "@/lib/seo/config";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { generateSEOMetadata } from "@/lib/seo/metadata";
+import { generateBreadcrumbSchema } from "@/lib/seo/schema";
+
+export const revalidate = 300;
 
 // ----------------------------------------------------------------------
 
 export async function generateMetadata({ params }) {
-  try {
-    const { slug } = await params;
-    const [pageDetails, { appName }] = await Promise.all([
-      getPageDetails(slug),
-      getAppName(),
-    ]);
+  const { slug } = await params;
+  const [page, vendor] = await Promise.all([getPageBySlug(slug), getVendorServer()]);
 
-    const pageTitle = pageDetails?.title || pageDetails?.name || "Page";
-    const rawDescription =
-      pageDetails?.description ||
-      pageDetails?.content ||
-      "Discover more information on this page.";
+  if (!page) return { title: "Page not found", robots: { index: false, follow: false } };
 
-    // Strip HTML tags and limit to 155 characters for optimal SEO
-    const pageDescription = rawDescription
-      .replace(/<[^>]*>/g, "")
-      .replace(/&nbsp;/g, " ")
-      .trim()
-      .substring(0, 155)
-      .concat(rawDescription.length > 155 ? "..." : "");
-
-    const pageImage = pageDetails?.image
-      ? `${pageDetails.image}`
-      : "/og-image.png";
-
-    return {
-      metadataBase: new URL("https://zenoxtech.com"),
-      title: pageTitle,
-      description: pageDescription,
-      keywords: [pageTitle, "information", "details", appName],
-      alternates: {
-        canonical: `/${slug}`,
-      },
-      openGraph: {
-        title: pageTitle,
-        description: pageDescription,
-        url: `https://zenoxtech.com/${slug}`,
-        siteName: appName,
-        type: "website",
-        locale: "en_US",
-        images: [
-          {
-            url: pageImage,
-            width: 1200,
-            height: 630,
-            alt: pageTitle,
-          },
-        ],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: pageTitle,
-        description: pageDescription,
-        images: [pageImage],
-      },
-      robots: {
-        index: true,
-        follow: true,
-      },
-    };
-  } catch (error) {
-    console.error("Error generating metadata for [slug] page:", error);
-    return {
-      metadataBase: new URL("https://zenoxtech.com"),
-      title: "Page",
-      description: "Discover more information on this page.",
-      robots: {
-        index: true,
-        follow: true,
-      },
-    };
-  }
+  return generateSEOMetadata({
+    title: page.title || page.name || slug,
+    description: page.meta_description || page.description || page.content,
+    path: `/${slug}`,
+    image: page.image || page.featured_image,
+    siteName: vendor?.vendor_name || SITE_NAME_FALLBACK,
+  });
 }
-
-// ----------------------------------------------------------------------
 
 export default async function Page({ params }) {
   const { slug } = await params;
 
-  const pageDetails = await getPageDetails(slug);
+  // The API answers 200 with an empty list for unknown slugs; treat that as a real 404
+  // (previously this rendered an empty shell with HTTP 200 - a soft 404).
+  const page = await getPageBySlug(slug);
+  if (!page) notFound();
 
-  return <DynamicView content={pageDetails} />;
+  return (
+    <>
+      <JsonLd
+        data={generateBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: page.title || page.name || slug, path: `/${slug}` },
+        ])}
+      />
+      <DynamicView content={page} />
+    </>
+  );
 }
