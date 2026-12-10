@@ -70,7 +70,7 @@ export function MainLayout({
           />
 
           {/* Logo */}
-          <Logo className="h-[80px] w-[80px]" />
+          <Logo className="h-30 w-50" />
         </div>
       ),
 
