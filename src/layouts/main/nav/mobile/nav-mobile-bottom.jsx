@@ -180,7 +180,9 @@ const NavItem = forwardRef(({ nav }, ref) => {
 
   const { isLogin } = useAppSelector((state) => state.auth);
   const pathname = usePathname();
-  const isActive = isActiveLink(pathname, path, false);
+  // Strip the query here: isActiveLink needs `window` to do it, so the server and
+  // client would disagree on links like /product?deals=true and break hydration
+  const isActive = isActiveLink(pathname, path.split("?")[0], false);
 
   if (path === paths.profile.root && !isLogin) {
     return null;

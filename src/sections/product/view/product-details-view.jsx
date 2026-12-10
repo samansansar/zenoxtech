@@ -22,6 +22,7 @@ import { ProductDetailsReview } from "../product-details-review";
 import { ProductDetailsSummary } from "../product-details-summary";
 import { ProductDetailsCarousel } from "../product-details-carousel";
 import { ProductDetailsDescription } from "../product-details-description";
+import { ProductDetailsSpecifications } from "../product-details-specifications";
 import { ProductDetailsRelatedProducts } from "../product-details-related-products";
 
 import { ChatView } from "@/sections/chat/view";
@@ -47,6 +48,7 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
     featured_image,
     description,
     descriptions,
+    specifications,
     product_galleries,
     variants,
   } = product || {};
@@ -55,6 +57,10 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
   const activeDescriptions =
     descriptions?.filter((desc) => desc.is_active == 1) || [];
   const defaultTab = "description";
+
+  // Groups without any rows are not worth a heading
+  const specificationGroups =
+    specifications?.filter((group) => group.items?.length > 0) || [];
 
   const tabs = useTabs(defaultTab);
 
@@ -79,7 +85,10 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
     ...(featuredImage ? [featuredImage] : []),
     ...(product_galleries || []),
     ...variantImages,
-  ].filter((img) => img && img.image);
+  ]
+    .filter((img) => img && img.image)
+    // The gallery usually repeats the featured image
+    .filter((img, index, all) => all.findIndex((other) => other.image === img.image) === index);
 
   // Use placeholder if no images available
   const displayImages =
@@ -155,7 +164,7 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
           <ProductDetailsSummary
             product={product}
             carousel={carousel}
-            galleryImagesLength={displayImages.length}
+            images={displayImages}
             onOpenChat={handleOpenChat}
           />
         </div>
@@ -173,6 +182,15 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
             >
               Description
             </TabButton>
+
+            {specificationGroups.length > 0 && (
+              <TabButton
+                active={tabs.value === "specifications"}
+                onClick={() => tabs.onChange(null, "specifications")}
+              >
+                Specifications
+              </TabButton>
+            )}
 
             {/* Dynamic description tabs */}
             {activeDescriptions.map((desc) => (
@@ -198,6 +216,10 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
         {/* Tab Panels */}
         {tabs.value === "description" && (
           <ProductDetailsDescription description={description} />
+        )}
+
+        {tabs.value === "specifications" && (
+          <ProductDetailsSpecifications specifications={specificationGroups} />
         )}
 
         {activeDescriptions.map(

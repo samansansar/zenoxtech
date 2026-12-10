@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE, SEO_LOCALE, SITE_NAME_FALLBACK } from "./config";
 import { absoluteUrl, descriptionSnippet, formatNpr, stripHtml, truncate } from "./text";
+import { getProductPrice } from "@/utils/product-price";
 
 // ----------------------------------------------------------------------
 // Core builder. Every page-type builder composes this so metadata stays consistent.
@@ -96,13 +97,10 @@ export function shortProductName(name = "", max = 60) {
   return n;
 }
 
-/** Mirrors the price the UI shows: flash price only when a flash sale is attached and actually lower. */
+/** Mirrors the price the UI shows. */
 export function productPrice(product) {
-  const regular = Number(product?.selling_price?.regularPrice ?? product?.price);
-  const flash = Number(product?.selling_price?.flashSalePrice);
-  const onFlashSale = product?.flash_sale_products?.length > 0 && Number.isFinite(flash) && flash < regular;
-  const price = onFlashSale ? flash : regular;
-  return Number.isFinite(price) && price > 0 ? { price, regular, onFlashSale } : null;
+  const result = getProductPrice(product);
+  return Number.isFinite(result.price) && result.price > 0 ? result : null;
 }
 
 export function productPrimaryCategory(product) {

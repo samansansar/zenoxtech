@@ -43,7 +43,7 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
     name,
     featured_image,
     description,
-    gallery_images,
+    product_galleries,
     variants,
     slug,
     selling_price,
@@ -81,9 +81,12 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
 
   const imageCarousel = [
     ...(featuredImage ? [featuredImage] : []),
-    ...(gallery_images || []),
+    ...(product_galleries || []),
     ...variantImages,
-  ].filter((img) => img && img.image);
+  ]
+    .filter((img) => img && img.image)
+    // The gallery usually repeats the featured image
+    .filter((img, index, all) => all.findIndex((other) => other.image === img.image) === index);
 
   const displayImages =
     imageCarousel.length > 0
@@ -197,9 +200,7 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
             <ProductDetailsSummary
               product={product}
               carousel={carousel}
-              galleryImagesLength={
-                (gallery_images?.length || 0) + 1
-              }
+              images={displayImages}
               isQuickOrder={true}
             />
           </div>

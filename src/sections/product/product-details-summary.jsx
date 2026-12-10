@@ -598,6 +598,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { fCurrency } from "@/utils/format-number";
+import { getProductPrice } from "@/utils/product-price";
 
 import { CONFIG } from "@/global-config";
 
@@ -626,7 +627,7 @@ import { paths } from "@/routes/paths";
 export function ProductDetailsSummary({
   product,
   carousel,
-  galleryImagesLength,
+  images = [],
   onOpenChat = () => { },
   isQuickOrder = false,
   ...other
@@ -651,26 +652,20 @@ export function ProductDetailsSummary({
     slug,
     brand,
     categories,
-    price,
-    selling_price,
+    sku,
+    unit,
+    vat,
     variants,
     featured_image,
-    flash_sale_products,
+    is_out_of_stock,
   } = product || {};
 
-  const regularPrice = selling_price?.regularPrice || price;
-  const flashSalePrice = selling_price?.flashSalePrice || price;
-  const hasFlashSale = flash_sale_products && flash_sale_products.length > 0;
-
-  const shouldUseFlashSalePrice =
-    hasFlashSale && parseFloat(flashSalePrice) < parseFloat(regularPrice);
+  const { price: currentPrice, regular: regularPrice, onFlashSale } = getProductPrice(product);
 
   const hasVariant = variants?.length > 0;
 
   const shouldUseVariantFlashSalePrice =
-    selectedVariant?.price &&
-    hasFlashSale &&
-    parseFloat(flashSalePrice) < parseFloat(selectedVariant.price);
+    selectedVariant?.price && onFlashSale && currentPrice < parseFloat(selectedVariant.price);
 
   const productInWishlist = wishlistItems?.find(
     (wishlistItem) => wishlistItem.product_id == product_id
@@ -724,7 +719,7 @@ export function ProductDetailsSummary({
           product_name: name,
           featured_image,
           slug,
-          price: flashSalePrice || regularPrice,
+          price: currentPrice,
         };
         dispatch(addToCart(newProduct));
       }
@@ -786,21 +781,33 @@ export function ProductDetailsSummary({
         shouldUseVariantFlashSalePrice ? (
           <>
             {renderRegularPrice(selectedVariant?.price)}
-            {renderSalePrice(flashSalePrice)}
+            {renderSalePrice(currentPrice)}
           </>
         ) : (
-          renderSalePrice(
-            selectedVariant?.price || flashSalePrice || regularPrice
-          )
+          renderSalePrice(selectedVariant?.price || currentPrice)
         )
-      ) : shouldUseFlashSalePrice ? (
+      ) : currentPrice < regularPrice ? (
         <>
           {renderRegularPrice(regularPrice)}
-          {renderSalePrice(flashSalePrice)}
+          {renderSalePrice(currentPrice)}
         </>
       ) : (
-        renderSalePrice(flashSalePrice || regularPrice)
+        renderSalePrice(currentPrice)
       )}
+    </div>
+  );
+
+  const renderMeta = () => (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+      {/* VAT in the response belongs to the base price, not to a variant or sale price */}
+      {!hasVariant && !onFlashSale && Number(vat) > 0 && (
+        <span>Inclusive of VAT ({fCurrency(vat)})</span>
+      )}
+      {sku && <span>SKU: {sku}</span>}
+      {unit?.name && <span>Unit: {unit.name}</span>}
+      <span className={is_out_of_stock ? "font-semibold text-red-600" : "font-semibold text-green-600"}>
+        {is_out_of_stock ? "Out of stock" : "In stock"}
+      </span>
     </div>
   );
 
@@ -884,7 +891,8 @@ export function ProductDetailsSummary({
               src={variant.image}
               title={variant.variant_name}
               onClick={() => {
-                carousel.thumbs.onClickThumb(galleryImagesLength + index);
+                const imageIndex = images.findIndex((img) => img.image === variant.image);
+                if (imageIndex >= 0) carousel.thumbs.onClickThumb(imageIndex);
                 setSelectedVariant(variant);
               }}
               className="w-10 h-10 rounded-full object-cover cursor-pointer shadow-lg hover:ring-2 hover:ring-primary transition-all"
@@ -935,7 +943,8 @@ export function ProductDetailsSummary({
         {/* Add to Cart */}
         <button
           onClick={handleAddToCart}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity"
+          disabled={is_out_of_stock}
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
           style={primaryColor ? { backgroundColor: primaryColor } : undefined}
         >
           <Iconify icon="solar:cart-plus-bold" width={24} />
@@ -945,7 +954,8 @@ export function ProductDetailsSummary({
         {/* Buy Now */}
         <button
           onClick={handleBuyNow}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#000000]  px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity"
+          disabled={is_out_of_stock}
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#000000]  px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Iconify icon="solar:bolt-bold" width={16} />
           Buy Now
@@ -965,6 +975,7 @@ export function ProductDetailsSummary({
         </h1>
         {renderRating()}
         {renderPrice()}
+        {renderMeta()}
       </div>
 
       <Divider />
