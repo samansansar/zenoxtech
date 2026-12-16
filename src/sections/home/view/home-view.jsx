@@ -190,7 +190,6 @@ export function HomeView() {
             isLoading={blogsLoading}
           />
           {/* Tech Features */}
-          <HomeTechFeatures />
         </section>
       </main>
     </>
