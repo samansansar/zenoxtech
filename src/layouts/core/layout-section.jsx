@@ -32,7 +32,7 @@ export function LayoutSection({
       id="root__layout"
       className={mergeClasses([
         layoutClasses.root,
-        "min-h-screen flex flex-col",
+        "min-h-screen flex flex-col p-0",
         className,
       ])}
       {...other}

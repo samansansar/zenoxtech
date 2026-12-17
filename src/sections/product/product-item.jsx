@@ -164,7 +164,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
           height={400}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover aspect-square transition-transform duration-300 group-hover:scale-105"
+          className="w-full h-full object-contain aspect-square transition-transform duration-300 group-hover:scale-105"
           onError={(e) => {
             e.currentTarget.src = "/assets/placeholder.png";
           }}

@@ -26,7 +26,7 @@ export function HomeFeaturedCategories({ categories }) {
       align: "start",
       justifyContent: "flex-start",
       slideSpacing: "20px",
-      slidesToShow: { xs: 2, sm: 3, md: 4, lg: 5 },
+      slidesToShow: { xs: 3, sm: 3, md: 4, lg: 6, xl: 7 },
       duration: 18000,
     },
     [Autoplay({ playOnInit: true, delay: 0, stopOnInteraction: true, stopOnMouseEnter: true })]
@@ -70,14 +70,16 @@ export function HomeFeaturedCategories({ categories }) {
       </div>
 
       {/* Carousel */}
-      <Carousel carousel={carousel} className="p-4 -m-4">
-        {visibleCategories.map((category) => (
-          <FeaturedCategoriesItem
-            key={category.category_id}
-            category={category}
-            href={categoryHref(category)}
-          />
-        ))}
+      <Carousel
+        carousel={carousel}
+        className="p-4 -m-4 [&>*>*]:!basis-1/4 md:[&>*>*]:!basis-1/6"
+      >{visibleCategories.map((category) => (
+        <FeaturedCategoriesItem
+          key={category.category_id}
+          category={category}
+          href={categoryHref(category)}
+        />
+      ))}
       </Carousel>
     </section>
   );
@@ -88,41 +90,41 @@ function FeaturedCategoriesItem({ category, href }) {
 
   return (
     <RouterLink href={href} className="block">
-    <div
-      className="group relative w-full aspect-square rounded-3xl overflow-hidden cursor-pointer bg-gray-900 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1.5"
-    >
-      {/* Background Image */}
-      <Image
-        alt={name}
-        src={web_image || "/assets/placeholder.png"}
-        fill
-        sizes="(max-width: 768px) 50vw, 25vw"
-        className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-95 group-hover:opacity-100"
-      />
+      <div
+        className="group relative w-full aspect-square lg:rounded-3xl rounded-2xl overflow-hidden cursor-pointer bg-gray-900 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1.5"
+      >
+        {/* Background Image */}
+        <Image
+          alt={name}
+          src={web_image || "/assets/placeholder.png"}
+          fill
+          sizes="(max-width: 768px) 50vw, 25vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-95 group-hover:opacity-100"
+        />
 
-      {/* Dark gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+        {/* Dark gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
 
-      {/* Subtle inner ring for depth (glassmorphism touch) */}
-      <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 pointer-events-none" />
+        {/* Subtle inner ring for depth (glassmorphism touch) */}
+        <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 pointer-events-none" />
 
-      {/* Content (Bottom Left aligned) */}
-      <div className="absolute inset-0 p-5 md:p-6 flex flex-col justify-end items-start">
-        <div className="flex items-center gap-2.5">
-          <h3 className="text-white text-base md:text-xl font-bold leading-tight tracking-wide drop-shadow-md">
-            {name}
-          </h3>
-          <svg
-            className="w-4 h-4 md:w-5 md:h-5 text-white/80 group-hover:text-white transform transition-all duration-300 group-hover:translate-x-1.5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
-          </svg>
+        {/* Content (Bottom Left aligned) */}
+        <div className="lg:absolute hidden inset-0 p-5 md:p-6 flex flex-col justify-end items-start">
+          <div className="flex items-center gap-2.5">
+            <h3 className="text-white text-base md:text-xl font-bold leading-tight tracking-wide drop-shadow-md">
+              {name}
+            </h3>
+            <svg
+              className="w-4 h-4 md:w-5 md:h-5 text-white/80 group-hover:text-white transform transition-all duration-300 group-hover:translate-x-1.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </div>
         </div>
       </div>
-    </div>
     </RouterLink>
   );
 }

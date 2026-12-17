@@ -109,7 +109,7 @@ export function HomeView() {
       />
 
       {/* Main Container */}
-      <main className="container mx-auto px-2 lg:px-4">
+      <main className="lg:container mx-auto px-2 lg:px-4">
         <section className="flex flex-col lg:gap-5">
           {/* SEO */}
           <h1 className="sr-only">
