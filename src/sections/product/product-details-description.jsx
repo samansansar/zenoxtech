@@ -5,7 +5,8 @@ import { Markdown } from "@/components/markdown";
 export function ProductDetailsDescription({ description, sx }) {
   return (
     <Markdown
-      children={description}
+      // pasted text often carries non-breaking spaces, which stop lines from wrapping
+      children={description?.replace(/&nbsp;|\u00a0/g, " ")}
       sx={[
         () => ({
           p: 4,

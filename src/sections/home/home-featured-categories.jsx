@@ -25,8 +25,8 @@ export function HomeFeaturedCategories({ categories }) {
       loop: true,
       align: "start",
       justifyContent: "flex-start",
-      slideSpacing: "20px",
-      slidesToShow: { xs: 3, sm: 3, md: 4, lg: 6, xl: 7 },
+      slideSpacing: "12px",
+      slidesToShow: { xs: 4, sm: 5, md: 7, lg: 8, xl: 10 },
       duration: 18000,
     },
     [Autoplay({ playOnInit: true, delay: 0, stopOnInteraction: true, stopOnMouseEnter: true })]
@@ -72,7 +72,7 @@ export function HomeFeaturedCategories({ categories }) {
       {/* Carousel */}
       <Carousel
         carousel={carousel}
-        className="p-4 -m-4 [&>*>*]:!basis-1/4 md:[&>*>*]:!basis-1/6"
+        className="p-4 -m-4 [&>*>*]:!basis-1/4 sm:[&>*>*]:!basis-1/5 md:[&>*>*]:!basis-[14.2857%] lg:[&>*>*]:!basis-[12.5%] xl:[&>*>*]:!basis-[10%] 2xl:[&>*>*]:!basis-[8.3333%]"
       >{visibleCategories.map((category) => (
         <FeaturedCategoriesItem
           key={category.category_id}
@@ -98,7 +98,7 @@ function FeaturedCategoriesItem({ category, href }) {
           alt={name}
           src={web_image || "/assets/placeholder.png"}
           fill
-          sizes="(max-width: 768px) 50vw, 25vw"
+          sizes="(max-width: 640px) 25vw, (max-width: 1024px) 20vw, 13vw"
           className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-95 group-hover:opacity-100"
         />
 
@@ -109,13 +109,13 @@ function FeaturedCategoriesItem({ category, href }) {
         <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 pointer-events-none" />
 
         {/* Content (Bottom Left aligned) */}
-        <div className="lg:absolute hidden inset-0 p-5 md:p-6 flex flex-col justify-end items-start">
-          <div className="flex items-center gap-2.5">
-            <h3 className="text-white text-base md:text-xl font-bold leading-tight tracking-wide drop-shadow-md">
+        <div className="hidden lg:flex absolute inset-0 p-2 2xl:p-3 flex-col justify-end items-start">
+          <div className="flex items-center gap-1">
+            <h3 className="text-white text-xs 2xl:text-sm font-bold leading-tight line-clamp-2 drop-shadow-md">
               {name}
             </h3>
             <svg
-              className="w-4 h-4 md:w-5 md:h-5 text-white/80 group-hover:text-white transform transition-all duration-300 group-hover:translate-x-1.5"
+              className="w-3 h-3 shrink-0 text-white/80 group-hover:text-white transform transition-all duration-300 group-hover:translate-x-1.5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

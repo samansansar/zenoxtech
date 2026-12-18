@@ -24,6 +24,7 @@ import { HomeSkinConcerns } from "../home-skin-concerns";
 import { HomeFaq } from "../home-faq";
 import { HomeTestimonials } from "../home-testimonials";
 import { HomeViewSkeleton } from "../home-skeleton";
+import { HomeParentCategoryProducts } from "../home-parent-category-products";
 
 import {
   useGetBrands,
@@ -110,7 +111,8 @@ export function HomeView() {
 
       {/* Main Container */}
       <main className="lg:container mx-auto px-2 lg:px-4">
-        <section className="flex flex-col lg:gap-5">
+        {/* The gap here is the only spacing between sections: their own vertical margins are reset */}
+        <section className="flex flex-col gap-8 lg:gap-12 [&>*]:!my-0">
           {/* SEO */}
           <h1 className="sr-only">
             {vendor?.vendor_name || "Zenox IT"} - Electronics, Gadgets &amp; Computer Accessories in Nepal
@@ -121,30 +123,29 @@ export function HomeView() {
 
           <HomeFeaturedBrands brands={brands} />
 
-          {/* Flash Sale + Best Sellers */}
-          <div className="grid grid-cols-1 gap-6">
-            <div className="col-span-1">
+          {/* Flash Sale + Best Sellers (no wrapper when empty, so it leaves no extra gap) */}
+          {flashSaleLength > 0 && (
+            <div className="grid grid-cols-1 gap-8 lg:gap-12 [&_section]:!my-0">
               <HomeFlashSale flashSale={flashSale} />
+              <HomeBestSellers products={recentProducts} />
             </div>
-
-            {flashSaleLength > 0 && (
-              <div className="col-span-1">
-                <HomeBestSellers
-                  products={recentProducts}
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Featured Categories */}
-          <HomeFeaturedCategories
-            categories={categories}
-          />
+          )}
 
           {/* Trending Products */}
           <HomeTrendingProducts
             products={recentProducts}
           />
+          {/* Featured Categories */}
+          <HomeFeaturedCategories
+            categories={categories}
+          />
+
+          {/* Products by parent category (show_in_home only) */}
+          <HomeParentCategoryProducts
+            categories={categories}
+          />
+
+
 
           {/* Testimonials */}
 

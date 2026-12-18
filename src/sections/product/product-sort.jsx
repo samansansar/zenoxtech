@@ -65,89 +65,24 @@
 //     </>
 //   );
 // }
-import { useState, useRef, useEffect } from "react";
-
-import { usePopover } from "minimal-shared/hooks";
-
-import { Iconify } from "@/components/iconify";
-
 // ----------------------------------------------------------------------
 
 export function ProductSort({ sort, onSort, sortOptions }) {
-  const menuActions = usePopover();
-
-  const dropdownRef = useRef(null);
-
-  const sortLabel = sortOptions.find(
-    (option) => option.value === sort
-  )?.label;
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target)
-      ) {
-        menuActions.onClose();
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener(
-        "mousedown",
-        handleClickOutside
-      );
-    };
-  }, [menuActions]);
-
   return (
-    <div className="relative inline-block" ref={dropdownRef}>
-      {/* Button */}
-      <button
-        type="button"
-        onClick={menuActions.onOpen}
-        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-semibold text-gray-800 transition hover:bg-gray-100"
+    <label className="flex shrink-0 items-center gap-2 text-sm text-gray-700">
+      <span className="hidden sm:inline">Sort by</span>
+      <select
+        value={sort}
+        aria-label="Sort products"
+        onChange={(event) => onSort(event.target.value)}
+        className="h-10 cursor-pointer rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none focus:border-gray-900"
       >
-        <span>Sort by:</span>
-
-        <span className="font-bold">{sortLabel}</span>
-
-        <Iconify
-          icon={
-            menuActions.open
-              ? "eva:arrow-ios-upward-fill"
-              : "eva:arrow-ios-downward-fill"
-          }
-          className="text-base"
-        />
-      </button>
-
-      {/* Dropdown */}
-      {menuActions.open && (
-        <div className="absolute right-0 z-50 mt-2 min-w-[180px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
-          <div className="py-1">
-            {sortOptions.map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => {
-                  menuActions.onClose();
-                  onSort(option.value);
-                }}
-                className={`flex w-full items-center px-4 py-2 text-left text-sm transition ${option.value === sort
-                  ? "bg-gray-100 font-semibold text-black"
-                  : "text-gray-700 hover:bg-gray-50"
-                  }`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+        {sortOptions.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

@@ -1265,15 +1265,8 @@ export function QuickOrderForm({
                                         <Field.Text
                                             name="password"
                                             label="Password (required for new customers)"
-                                            type={showPassword ? "text" : "password"}
+                                            type="password"
                                         />
-                                        <button
-                                            type="button"
-                                            onClick={() => setShowPassword(!showPassword)}
-                                            className="absolute right-3 top-9 text-sm text-gray-500"
-                                        >
-                                            {showPassword ? "Hide" : "Show"}
-                                        </button>
                                     </div>
                                 </div>
                             </div>

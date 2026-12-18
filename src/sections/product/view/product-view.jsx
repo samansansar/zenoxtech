@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useBoolean, useSetState } from "minimal-shared/hooks";
+import { useBoolean, useDebounce, useSetState } from "minimal-shared/hooks";
 import { useSearchParams } from "next/navigation";
 
 import { EmptyContent } from "@/components/empty-content";
@@ -10,10 +10,12 @@ import { ProductList } from "../product-list";
 import { ProductSort } from "../product-sort";
 import { ProductSearch } from "../product-search";
 import { ProductFiltersDrawer } from "../product-filters-drawer";
+import { ProductFiltersPanel, NO_MIN_PRICE, NO_MAX_PRICE } from "../product-filters-panel";
 import { ProductFiltersResult } from "../product-filters-result";
 import { ProductBrandList } from "../product-brand-list";
 
-import { useAppSelector } from "@/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { setBrand, setCategory, setName } from "@/redux/actions";
 
 import { useGetCategories, useGetProducts, useGetBrands, buildProductFilterQuery } from "@/api";
 import { CustomBreadcrumbs } from "@/components/custom-breadcrumbs";
@@ -38,7 +40,9 @@ export function ProductView() {
 
   const { categories } = useGetCategories();
   const { brands } = useGetBrands();
-  const { products: productList = [] } = useGetProducts("");
+  // unfiltered request: gives the price limits of the whole catalogue
+  const { filterValues: catalogueValues } = useGetProducts("");
+  const dispatch = useAppDispatch();
 
   const [sortBy, setSortBy] = useState("created_at");
   const [currentPage, setCurrentPage] = useState(1);
@@ -47,7 +51,7 @@ export function ProductView() {
     name: "",
     brand: [],
     category: "",
-    priceRange: [0, 10000],
+    priceRange: [NO_MIN_PRICE, NO_MAX_PRICE],
   });
 
   const { category, brand, name } = useAppSelector((state) => state.productFilter);
@@ -57,9 +61,6 @@ export function ProductView() {
   const { state: currentFilters, setState: updateFilters } = filters;
 
   const currentSortOption = PRODUCT_SORT_OPTIONS.find(opt => opt.value === sortBy) || PRODUCT_SORT_OPTIONS[0];
-
-  const DEFAULT_MIN_PRICE = 0;
-  const DEFAULT_MAX_PRICE = 10000000;
 
   const findCategoryPath = (categoryId, categoriesList) => {
     if (!categoryId || !categoriesList) return [];
@@ -85,22 +86,24 @@ export function ProductView() {
     { name: "Products" },
   ];
 
+  const searchName = useDebounce(currentFilters.name);
+
   const productFilterQuery = buildProductFilterQuery({
-    name: currentFilters.name,
+    name: searchName,
     brand_id: currentFilters.brand?.length > 0 ? currentFilters.brand : undefined,
     category_id: currentFilters.category || undefined,
-    price_min: currentFilters.priceRange[0] !== DEFAULT_MIN_PRICE ? currentFilters.priceRange[0] : undefined,
-    price_max: currentFilters.priceRange[1] !== DEFAULT_MAX_PRICE ? currentFilters.priceRange[1] : undefined,
+    price_min: currentFilters.priceRange[0] !== NO_MIN_PRICE ? currentFilters.priceRange[0] : undefined,
+    price_max: currentFilters.priceRange[1] !== NO_MAX_PRICE ? currentFilters.priceRange[1] : undefined,
     sort_by: currentSortOption.sortBy,
     sort_order: currentSortOption.sortOrder,
     page: currentPage,
     per_page: 20,
   });
 
-  const { products, isLoading, pagination, appliedFilters, filterValues } = useGetProducts(productFilterQuery);
+  const { products, isLoading, pagination } = useGetProducts(productFilterQuery);
 
-  const minPrice = filterValues?.price_range?.min ? parseFloat(filterValues.price_range.min) : DEFAULT_MIN_PRICE;
-  const maxPrice = filterValues?.price_range?.max ? parseFloat(filterValues.price_range.max) : DEFAULT_MAX_PRICE;
+  const minPrice = parseFloat(catalogueValues?.price_range?.min) || NO_MIN_PRICE;
+  const maxPrice = parseFloat(catalogueValues?.price_range?.max) || NO_MAX_PRICE;
 
   useEffect(() => {
     updateFilters({ brand });
@@ -109,51 +112,57 @@ export function ProductView() {
     setCurrentPage(1);
   }, [brand, category, name, urlName]);
 
+  // A changed filter starts again from the first page
   useEffect(() => {
-    if (filterValues?.price_range) {
-      const apiMinPrice = parseFloat(filterValues.price_range.min) || 0;
-      const apiMaxPrice = parseFloat(filterValues.price_range.max) || 10000000;
-      if (currentFilters.priceRange[0] === 0 && currentFilters.priceRange[1] === 10000) {
-        updateFilters({ priceRange: [apiMinPrice, apiMaxPrice] });
-      }
-    }
-  }, [filterValues]);
+    setCurrentPage(1);
+  }, [searchName, currentFilters.brand, currentFilters.category, currentFilters.priceRange[0], currentFilters.priceRange[1], sortBy]);
 
   const canReset =
     currentFilters.brand.length > 0 ||
     currentFilters.name !== "" ||
     currentFilters.category !== "" ||
-    currentFilters.priceRange[0] !== minPrice ||
-    currentFilters.priceRange[1] !== maxPrice;
+    currentFilters.priceRange[0] > minPrice ||
+    currentFilters.priceRange[1] < maxPrice;
 
   const notFound = !products?.length && canReset;
   const productsEmpty = !isLoading && !products?.length;
 
-  const renderFilters = () => (
-    <div className="flex flex-col sm:flex-row items-end sm:items-center justify-between gap-6">
-      <ProductSearch
-        productsLoading={isLoading}
-        products={products}
-        filters={filters}
-      />
+  const handleReset = () => {
+    dispatch(setName(""));
+    dispatch(setCategory(""));
+    dispatch(setBrand([]));
+    filters.resetState();
+  };
 
-      <div className="flex items-center gap-2 shrink-0">
+  const filterProps = {
+    filters,
+    canReset,
+    onReset: handleReset,
+    priceLimit: { min: minPrice, max: maxPrice },
+    options: { categories, brands },
+  };
+
+  const totalResults = pagination?.total ?? products?.length ?? 0;
+  const categoryName = findCategoryPath(currentFilters.category, categories).at(-1)?.name;
+
+  const renderToolbar = () => (
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="w-full sm:w-auto">
+        <p className="mb-2 text-sm text-gray-600">
+          {categoryName || "All Products"} <span className="font-bold text-gray-900">({totalResults})</span>
+        </p>
+        <ProductSearch productsLoading={isLoading} filters={filters} />
+      </div>
+
+      <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
         <ProductFiltersDrawer
-          filters={filters}
-          canReset={canReset}
+          {...filterProps}
           open={openFilters.value}
           onOpen={openFilters.onTrue}
           onClose={openFilters.onFalse}
-          brands={brands}
-          priceLimit={{ min: minPrice, max: maxPrice }}
-          options={{ categories, brands }}
         />
 
-        <ProductSort
-          sort={sortBy}
-          onSort={(newValue) => setSortBy(newValue)}
-          sortOptions={PRODUCT_SORT_OPTIONS}
-        />
+        <ProductSort sort={sortBy} onSort={setSortBy} sortOptions={PRODUCT_SORT_OPTIONS} />
       </div>
     </div>
   );
@@ -161,7 +170,7 @@ export function ProductView() {
   const renderResults = () => (
     <ProductFiltersResult
       filters={filters}
-      totalResults={pagination?.total || products?.length}
+      totalResults={totalResults}
       options={{ categories, brands }}
       priceLimit={{ min: minPrice, max: maxPrice }}
     />
@@ -170,28 +179,37 @@ export function ProductView() {
   const renderNotFound = () => <EmptyContent filled className="py-10" />;
 
   return (
-    <div className="container mx-auto px-4 mt-0 mb-5 lg:py-10 py-2">
+    <div className="container mx-auto mb-10 px-4 py-2 lg:py-6">
       <CustomBreadcrumbs links={breadcrumbLinks} className="mb-0" />
 
-      <h1 className="text-base md:text-xl  font-[800] mb-1">Shop</h1>
-
-      <ProductBrandList brands={brands} filters={filters} />
-
-      <div className="flex flex-col gap-6 mb-4 md:mb-5 my-2">
-        {renderFilters()}
-        {canReset && renderResults()}
+      <div className="mb-5">
+        <h1 className="text-2xl font-bold text-gray-900 md:text-3xl">{categoryName || "All Products"}</h1>
+        <p className="mt-1 text-sm text-gray-600">{totalResults} Products Found.</p>
       </div>
 
-      {(notFound || productsEmpty) && renderNotFound()}
+      <div className="flex items-start gap-5">
+        {/* Sidebar */}
+        <aside className="sticky top-32 hidden max-h-[calc(100vh-9rem)] w-64 shrink-0 overflow-y-auto rounded-2xl border border-gray-200 bg-white p-4 lg:block">
+          <ProductFiltersPanel {...filterProps} />
+        </aside>
 
-      <h2 className="text-base md:text-xl my-1 md:my-2 font-[800]">Filtered Products</h2>
+        <div className="min-w-0 flex-1">
+          <div className="mb-4 flex flex-col gap-4">
+            {renderToolbar()}
+            {canReset && renderResults()}
+          </div>
 
-      <ProductList
-        products={products}
-        loading={isLoading}
-        pagination={pagination}
-        onPageChange={setCurrentPage}
-      />
+          {(notFound || productsEmpty) && renderNotFound()}
+
+          <ProductList
+            products={products}
+            loading={isLoading}
+            pagination={pagination}
+            onPageChange={setCurrentPage}
+            className="lg:!grid-cols-4 2xl:!grid-cols-5"
+          />
+        </div>
+      </div>
     </div>
   );
 }

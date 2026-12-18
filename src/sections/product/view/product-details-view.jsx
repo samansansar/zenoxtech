@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useTabs, usePopover } from "minimal-shared/hooks";
+import { usePopover } from "minimal-shared/hooks";
 import { useEffect, useState } from "react";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -23,6 +23,7 @@ import { ProductDetailsSummary } from "../product-details-summary";
 import { ProductDetailsCarousel } from "../product-details-carousel";
 import { ProductDetailsDescription } from "../product-details-description";
 import { ProductDetailsSpecifications } from "../product-details-specifications";
+import { ProductDetailsAccordion } from "../product-details-accordion";
 import { ProductDetailsRelatedProducts } from "../product-details-related-products";
 
 import { ChatView } from "@/sections/chat/view";
@@ -53,16 +54,40 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
     variants,
   } = product || {};
 
-  // Filter active descriptions and set default tab
+  // Filter active descriptions
   const activeDescriptions =
     descriptions?.filter((desc) => desc.is_active == 1) || [];
-  const defaultTab = "description";
 
   // Groups without any rows are not worth a heading
   const specificationGroups =
     specifications?.filter((group) => group.items?.length > 0) || [];
 
-  const tabs = useTabs(defaultTab);
+  const detailItems = [
+    {
+      value: "description",
+      title: "Description",
+      content: <ProductDetailsDescription description={description} sx={{ p: 0 }} />,
+    },
+    ...(specificationGroups.length > 0
+      ? [
+          {
+            value: "specifications",
+            title: "Specifications",
+            content: <ProductDetailsSpecifications specifications={specificationGroups} />,
+          },
+        ]
+      : []),
+    ...activeDescriptions.map((desc) => ({
+      value: desc.id.toString(),
+      title: desc.title,
+      content: <ProductDetailsDescription description={desc.description} sx={{ p: 0 }} />,
+    })),
+    {
+      value: "reviews",
+      title: "Reviews",
+      content: <ProductDetailsReview productId={product_id} compact />,
+    },
+  ];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -166,75 +191,10 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
             carousel={carousel}
             images={displayImages}
             onOpenChat={handleOpenChat}
+            // keyed so an open section does not carry over to another product
+            details={<ProductDetailsAccordion key={product_id} items={detailItems} />}
           />
         </div>
-      </div>
-
-      {/* Tabs Card */}
-      <div className="rounded-2xl bg-white shadow-sm overflow-hidden p-4">
-        {/* Tab Bar */}
-        <div className=" border-b border-gray-500/[0.08] ">
-          <div className="flex gap-0 w-full min-w-max mb-3">
-            {/* Description tab */}
-            <TabButton
-              active={tabs.value === "description"}
-              onClick={() => tabs.onChange(null, "description")}
-            >
-              Description
-            </TabButton>
-
-            {specificationGroups.length > 0 && (
-              <TabButton
-                active={tabs.value === "specifications"}
-                onClick={() => tabs.onChange(null, "specifications")}
-              >
-                Specifications
-              </TabButton>
-            )}
-
-            {/* Dynamic description tabs */}
-            {activeDescriptions.map((desc) => (
-              <TabButton
-                key={desc.id}
-                active={tabs.value === desc.id.toString()}
-                onClick={() => tabs.onChange(null, desc.id.toString())}
-              >
-                {desc.title}
-              </TabButton>
-            ))}
-
-            {/* Reviews tab */}
-            <TabButton
-              active={tabs.value === "reviews"}
-              onClick={() => tabs.onChange(null, "reviews")}
-            >
-              Reviews
-            </TabButton>
-          </div>
-        </div>
-
-        {/* Tab Panels */}
-        {tabs.value === "description" && (
-          <ProductDetailsDescription description={description} />
-        )}
-
-        {tabs.value === "specifications" && (
-          <ProductDetailsSpecifications specifications={specificationGroups} />
-        )}
-
-        {activeDescriptions.map(
-          (desc) =>
-            tabs.value === desc.id.toString() && (
-              <ProductDetailsDescription
-                key={desc.id}
-                description={desc.description}
-              />
-            )
-        )}
-
-        {tabs.value === "reviews" && (
-          <ProductDetailsReview productId={product_id} />
-        )}
       </div>
 
       {/* Related Products */}
@@ -306,26 +266,5 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
         <ChatView />
       </CustomPopover>
     </>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Internal helper: Tab Button
-// ---------------------------------------------------------------------------
-
-function TabButton({ active, onClick, children }) {
-  return (
-    <button
-      onClick={onClick}
-      className={[
-        "relative px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors duration-150 outline-none",
-        "border-b-2 -mb-[2px]",
-        active
-          ? "border-primary text-primary"
-          : "border-transparent text-gray-500 hover:text-gray-800",
-      ].join(" ")}
-    >
-      {children}
-    </button>
   );
 }

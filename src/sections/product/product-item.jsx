@@ -10,6 +10,7 @@ import { RouterLink } from "@/routes/components";
 import { paths } from "@/routes/paths";
 
 import { fCurrency } from "@/utils/format-number";
+import { getProductPrice } from "@/utils/product-price";
 
 import { Image } from "@/components/image";
 import { Iconify } from "@/components/iconify";
@@ -51,6 +52,19 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
   const hasFlashSale = flash_sale_products && flash_sale_products.length > 0;
   const shouldUseFlashSalePrice = hasFlashSale && parseFloat(flashSalePrice) < parseFloat(regularPrice);
 
+  // What the card charges and what it cost before: flash sale first, then an ordinary discount.
+  // A variant with its own price keeps that price unless a flash sale is running.
+  const variantPrice = variants?.[0]?.price;
+  const productPrice = getProductPrice(product);
+  const shownPrice = variantPrice
+    ? Number(shouldUseFlashSalePrice ? flashSalePrice : variantPrice)
+    : productPrice.price;
+  const oldPrice = Number(
+    variantPrice ? (shouldUseFlashSalePrice ? variantPrice : shownPrice) : productPrice.regular
+  );
+  const hasDiscount = shownPrice > 0 && oldPrice > shownPrice;
+  const discountPercent = hasDiscount ? Math.round(((oldPrice - shownPrice) / oldPrice) * 100) : 0;
+
   const productInWishlist = wishlistItems?.find(
     (wishlistItem) => wishlistItem.product_id == product_id
   );
@@ -91,7 +105,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
           product_name: name,
           featured_image,
           slug,
-          price: flashSalePrice || regularPrice,
+          price: shownPrice,
         };
         dispatch(addToCart(newProduct));
       }
@@ -138,21 +152,26 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
         href={detailsHref}
         className="relative block bg-gray-50 overflow-hidden group"
       >
-        {/* Trending Badge */}
-        {isTrending && (
-          <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-red-500 text-white text-[0.65rem] font-semibold px-2 py-0.5 rounded-full">
-            <Iconify icon="solar:fire-bold" width={12} />
-            Trending
+        {/* Discount tag hanging from the top left edge */}
+        {hasDiscount && (
+          <span
+            className="absolute left-3 top-0 z-10 flex min-w-11 flex-col items-center rounded-b-lg px-2 pb-1.5 pt-2 text-white shadow-lg ring-1 ring-inset ring-white/20"
+            style={{ backgroundColor: primaryColor }}
+          >
+            {/* under 1% would read "0%", so show the amount instead */}
+            <span className="text-base font-extrabold leading-none tracking-tight tabular-nums">
+              {discountPercent > 0 ? `${discountPercent}%` : fCurrency(oldPrice - shownPrice)}
+            </span>
+            <span className="mt-1 w-full border-t border-white/30 pt-1 text-center text-[0.55rem] font-semibold uppercase leading-none tracking-[0.2em]">
+              Off
+            </span>
           </span>
         )}
 
-        {/* Sale Badge */}
-        {shouldUseFlashSalePrice && flash_sale_products?.[0] && (
-          <span
-            className="absolute top-2 right-2 z-10 text-white text-[0.65rem] font-bold px-2 py-0.5 rounded-full"
-            style={{ backgroundColor: primaryColor }}
-          >
-            -{flash_sale_products[0].discount_percentage}%
+        {isTrending && (
+          <span className="absolute right-2 top-2 z-10 flex items-center gap-1 rounded-full bg-gray-900 px-2 py-0.5 text-[0.65rem] font-semibold text-white">
+            <Iconify icon="solar:fire-bold" width={12} />
+            Trending
           </span>
         )}
 
@@ -190,23 +209,8 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
           className="flex items-center gap-1 text-sm font-semibold"
           style={{ color: primaryColor }}
         >
-          {!!variants?.length && variants[0] ? (
-            variants[0].price && shouldUseFlashSalePrice ? (
-              <>
-                {renderRegularPrice(variants[0].price)}
-                {renderSalePrice(flashSalePrice)}
-              </>
-            ) : (
-              renderSalePrice(variants[0].price || flashSalePrice)
-            )
-          ) : shouldUseFlashSalePrice ? (
-            <>
-              {renderRegularPrice(regularPrice)}
-              {renderSalePrice(flashSalePrice)}
-            </>
-          ) : (
-            renderSalePrice(flashSalePrice || regularPrice)
-          )}
+          {hasDiscount && renderRegularPrice(oldPrice)}
+          {renderSalePrice(shownPrice)}
         </div>
 
         {/* Wishlist — hidden on small screens */}

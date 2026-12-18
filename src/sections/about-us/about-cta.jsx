@@ -5,7 +5,7 @@ import Link from "next/link";
 import { paths } from "@/routes/paths";
 import { Iconify } from "@/components/iconify";
 
-import { DarkBand, Eyebrow, GradientText, gradient, Reveal, useBrandColors } from "./about-shared";
+import { DarkBand, Eyebrow, AccentText, Reveal, useBrandColors } from "./about-shared";
 
 // ----------------------------------------------------------------------
 
@@ -15,15 +15,15 @@ export function AboutCta() {
   return (
     <DarkBand colors={colors} className="mb-10 mt-4 md:mb-16">
       <Reveal className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-5 py-16 text-center md:gap-8 md:py-24">
-        <Eyebrow color={colors.secondary} dark>
+        <Eyebrow color={colors.primary} dark>
           Next steps
         </Eyebrow>
 
         <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
           Ready to start{" "}
-          <GradientText from={colors.primary} to={colors.secondary}>
+          <AccentText color={colors.primary}>
             shopping?
-          </GradientText>
+          </AccentText>
         </h2>
 
         <p className="max-w-xl text-base leading-relaxed text-zinc-400 md:text-lg">
@@ -34,7 +34,7 @@ export function AboutCta() {
           <Link
             href={paths.category}
             className="group inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform duration-300 hover:-translate-y-0.5"
-            style={{ background: gradient(colors.primary, colors.secondary) }}
+            style={{ background: colors.primary }}
           >
             Browse products
             <Iconify

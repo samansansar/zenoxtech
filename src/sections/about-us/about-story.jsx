@@ -11,8 +11,7 @@ import { Markdown } from "@/components/markdown";
 import {
   alpha,
   Eyebrow,
-  GradientText,
-  gradient,
+  AccentText,
   Reveal,
   RICH_TEXT_CLASS,
   SECTION_SPACING,
@@ -42,7 +41,7 @@ function StoryVisual({ image, title, colors }) {
         <div
           aria-hidden
           className="absolute -inset-3 -z-10 rounded-[36px] opacity-60 blur-2xl"
-          style={{ background: gradient(alpha(colors.primary, 40), alpha(colors.secondary, 40)) }}
+          style={{ background: alpha(colors.primary, 40) }}
         />
         <div className="aspect-[4/3] overflow-hidden rounded-[28px] shadow-xl">
           <img src={image} alt={title || "Our story"} loading="lazy" className="h-full w-full object-cover" />
@@ -54,7 +53,7 @@ function StoryVisual({ image, title, colors }) {
   return (
     <div
       className="relative aspect-[4/3] overflow-hidden rounded-[28px]"
-      style={{ background: gradient(alpha(colors.primary, 10), alpha(colors.secondary, 10)) }}
+      style={{ background: alpha(colors.primary, 10) }}
     >
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="flex h-28 w-28 items-center justify-center rounded-3xl bg-white shadow-2xl md:h-32 md:w-32">
@@ -93,9 +92,9 @@ export function AboutStory() {
             <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
               {lead}
               {lead && " "}
-              <GradientText from={colors.primary} to={colors.secondary}>
+              <AccentText color={colors.primary}>
                 {highlight}
-              </GradientText>
+              </AccentText>
             </h2>
           )}
 
@@ -109,7 +108,7 @@ export function AboutStory() {
             <Link
               href={paths.category}
               className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform duration-300 hover:-translate-y-0.5"
-              style={{ background: gradient(colors.primary, colors.secondary) }}
+              style={{ background: colors.primary }}
             >
               Explore our products
               <Iconify

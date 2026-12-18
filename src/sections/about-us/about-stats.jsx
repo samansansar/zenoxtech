@@ -65,17 +65,10 @@ function StatCard({ stat, index, accent }) {
     <div
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-white/20 md:p-7"
       style={{
-        background: "linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%)",
+        background: "rgba(255,255,255,0.05)",
         boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.08)",
       }}
     >
-      {/* Corner glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full opacity-40 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
-        style={{ background: accent }}
-      />
-
       {/* Icon + index */}
       <div className="relative flex items-start justify-between">
         <div
@@ -110,7 +103,7 @@ function StatCard({ stat, index, accent }) {
       <span
         aria-hidden
         className="absolute bottom-0 left-0 h-[3px] w-1/3 transition-all duration-500 group-hover:w-full"
-        style={{ background: `linear-gradient(90deg, ${accent}, transparent)` }}
+        style={{ background: accent }}
       />
     </div>
   );

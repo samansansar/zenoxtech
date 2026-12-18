@@ -23,6 +23,7 @@ import { ProductSearchbar } from "../components/product-searchbar";
 import { OrderButton } from "../components/order-button";
 import { AccountPopover } from "../components/account-popover";
 import { ProductSearchButton } from "../components/product-search-button";
+import { WhatsAppButton } from "../components/whatsapp-button";
 
 import { useGetPages, useGetCategories } from "@/api";
 
@@ -75,7 +76,7 @@ export function MainLayout({
       ),
 
       centerArea: (
-        <div className="hidden sm:block w-full max-w-xl">
+        <div className="hidden md:block w-full max-w-xl">
           <ProductSearchbar />
         </div>
       ),
@@ -83,7 +84,7 @@ export function MainLayout({
       rightArea: (
         <div className="flex items-center gap-2">
           {/* Mobile search */}
-          <div className="flex items-center sm:hidden">
+          <div className="flex items-center md:hidden">
             <ProductSearchButton />
           </div>
 
@@ -152,6 +153,7 @@ export function MainLayout({
       sx={sx}
     >
       {renderMain()}
+      <WhatsAppButton />
     </LayoutSection>
   );
 }

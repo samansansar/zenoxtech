@@ -9,7 +9,7 @@ import { useAppSelector } from "@/redux/hooks";
 // ----------------------------------------------------------------------
 
 /** Background for the dark "band" sections (hero, stats, CTA) */
-export const DARK_SURFACE = "#18181b";
+export const DARK_SURFACE = "#0c0c0e";
 
 /** Vertical rhythm for light sections */
 export const SECTION_SPACING = "py-14 md:py-20";
@@ -32,14 +32,13 @@ export function useBrandColors() {
   return {
     vendor,
     primary: vendor?.primary_color || "#4f46e5",
-    secondary: vendor?.secondary_color || "#06b6d4",
+    // one accent only: a dark second brand colour disappears on the dark bands
+    secondary: vendor?.primary_color || "#4f46e5",
   };
 }
 
 /** Works with any CSS color (hex of any length, rgb(), named colors) */
 export const alpha = (color, percent) => `color-mix(in srgb, ${color} ${percent}%, transparent)`;
-
-export const gradient = (from, to, angle = 135) => `linear-gradient(${angle}deg, ${from}, ${to})`;
 
 export function getInitials(name) {
   if (!name) return "?";
@@ -78,21 +77,14 @@ export function Reveal({ children, delay = 0, className = "" }) {
   );
 }
 
-export function GradientText({ children, from, to }) {
-  return (
-    <span
-      className="bg-clip-text text-transparent"
-      style={{ backgroundImage: gradient(from, to), WebkitBackgroundClip: "text" }}
-    >
-      {children}
-    </span>
-  );
+export function AccentText({ children, color }) {
+  return <span style={{ color }}>{children}</span>;
 }
 
 export function Eyebrow({ children, color, dark = false }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] ${
+      className={`inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] ${
         dark ? "border-white/10 bg-white/5 text-white/80" : "bg-white"
       }`}
       style={dark ? undefined : { color, borderColor: alpha(color, 20) }}
@@ -124,9 +116,9 @@ export function SectionHeader({ eyebrow, lead, highlight, description, colors, d
         {lead}
         {lead && highlight && " "}
         {highlight && (
-          <GradientText from={colors.primary} to={colors.secondary}>
+          <AccentText color={colors.primary}>
             {highlight}
-          </GradientText>
+          </AccentText>
         )}
       </h2>
 
@@ -139,33 +131,18 @@ export function SectionHeader({ eyebrow, lead, highlight, description, colors, d
   );
 }
 
-/** Dark rounded band with brand-colored glows */
+/** Solid dark rounded band with a short brand-colored bar on its top edge */
 export function DarkBand({ children, colors, className = "" }) {
   return (
     <section
       className={`relative isolate overflow-hidden rounded-[28px] md:rounded-[40px] ${className}`}
       style={{ backgroundColor: DARK_SURFACE }}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div
-          className="absolute -left-[15%] -top-[30%] h-[70%] w-[60%] rounded-full blur-[110px]"
-          style={{ background: alpha(colors.primary, 35) }}
-        />
-        <div
-          className="absolute -bottom-[30%] -right-[15%] h-[70%] w-[60%] rounded-full blur-[110px]"
-          style={{ background: alpha(colors.secondary, 30) }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-            maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
-            WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
-          }}
-        />
-      </div>
+      <span
+        aria-hidden
+        className="absolute left-1/2 top-0 h-1 w-24 -translate-x-1/2 rounded-b-full"
+        style={{ backgroundColor: colors.primary }}
+      />
       {children}
     </section>
   );

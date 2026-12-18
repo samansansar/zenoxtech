@@ -451,6 +451,7 @@ export function CartSummary({ isAddressSelected, selectedAddressId }) {
     handleSubmit,
     reset,
     setValue,
+    setError,
     formState: { isSubmitting },
   } = methods;
 
@@ -519,10 +520,9 @@ export function CartSummary({ isAddressSelected, selectedAddressId }) {
       const response = await calculateCart(payload);
 
       if (!response?.success || !response?.data) {
-        toast.error(
-          response?.message ||
-          "Couldn't apply discount code! Please try again."
-        );
+        const message = response?.message || "Couldn't apply discount code! Please try again.";
+        setError("discount_code", { message });
+        toast.error(message);
         return;
       }
 
@@ -531,14 +531,14 @@ export function CartSummary({ isAddressSelected, selectedAddressId }) {
       reset();
       toast.success("Discount applied!");
     } catch (error) {
-      toast.error(
-        error?.message || "Couldn't apply discount code! Please try again."
-      );
+      const message = error?.message || "Couldn't apply discount code! Please try again.";
+      // keep the reason under the field: the toast is easy to miss
+      setError("discount_code", { message });
+      toast.error(message);
     }
   });
 
-  const subtotalAmount = calculation?.subtotal ?? subtotal;
-  const taxableAmount = calculation?.tax?.taxable_amount ?? subtotal;
+  const subtotalAmount = calculation?.original_total_amount ?? subtotal;
   const discountAmount = calculation?.discount?.amount ?? discount?.amount ?? 0;
   const shippingAmount = calculation?.additional_charges_total ?? shipping;
   const totalAmount = calculation?.total_amount ?? total;
@@ -553,6 +553,14 @@ export function CartSummary({ isAddressSelected, selectedAddressId }) {
     }
     return "";
   };
+
+  // Automatic product discounts are already in each line's final price, so they
+  // are shown as savings only and never subtracted again like a code discount
+  const automaticSavings = (calculation?.items ?? []).reduce(
+    (sum, item) =>
+      item?.automatic_discount ? sum + (Number(item.discount_amount) || 0) : sum,
+    0
+  );
 
   const appliedDiscountCode =
     extractDiscountCode(calculation?.discount_code) ||
@@ -571,7 +579,7 @@ export function CartSummary({ isAddressSelected, selectedAddressId }) {
         {/* Sub Total */}
         <div className="flex items-center">
           <span className="flex-1 text-sm text-gray-500">Sub Total</span>
-          <span className="text-sm font-semibold">{fCurrency(taxableAmount)}</span>
+          <span className="text-sm font-semibold">{fCurrency(subtotalAmount)}</span>
         </div>
 
         {/* Discount */}
@@ -618,6 +626,19 @@ export function CartSummary({ isAddressSelected, selectedAddressId }) {
               </span>
             </div>
           )}
+
+        {/* Automatic product discounts */}
+        {automaticSavings > 0 && (
+          <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-green-50 border border-dashed border-green-500">
+            <Iconify icon="solar:tag-price-bold" className="w-5 h-5 text-green-600 shrink-0" />
+            <span className="flex-1 text-sm font-semibold text-green-800">
+              Product Discount Savings
+            </span>
+            <span className="text-sm font-bold text-green-600">
+              {fCurrency(automaticSavings)}
+            </span>
+          </div>
+        )}
 
         {/* Divider */}
         <div className="border-t border-dashed border-gray-300" />
@@ -699,42 +720,38 @@ export function CartSummary({ isAddressSelected, selectedAddressId }) {
               </div>
             ) : (
               <Form methods={methods} onSubmit={onSubmit}>
-                <Field.Text
-                  fullWidth
-                  name="discount_code"
-                  label="Discount code"
-                  onChange={(e) => {
-                    const upperValue = e.target.value.toUpperCase();
-                    setValue("discount_code", upperValue, {
-                      shouldValidate: true,
-                    });
-                  }}
-                  slotProps={{
-                    input: {
-                      endAdornment: (
-                        <div className="mr-[-4px]">
-                          <button
-                            type="submit"
-                            disabled={isSubmitting || isCalculating}
-                            className="px-3 py-1.5 text-sm font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                          >
-                            {isSubmitting || isCalculating ? (
-                              <span className="flex items-center gap-1">
-                                <svg className="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
-                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                                </svg>
-                                Applying...
-                              </span>
-                            ) : (
-                              "Apply"
-                            )}
-                          </button>
-                        </div>
-                      ),
-                    },
-                  }}
-                />
+                {/* Apply sits inside the input. top-7 clears the label above it */}
+                <div className="relative">
+                  <Field.Text
+                    name="discount_code"
+                    label="Discount code"
+                    placeholder="Enter code"
+                    className="[&_input]:pr-28"
+                    onChange={(e) => {
+                      const upperValue = e.target.value.toUpperCase();
+                      setValue("discount_code", upperValue, {
+                        shouldValidate: true,
+                      });
+                    }}
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting || isCalculating}
+                    className="absolute right-1 top-7 flex h-[30px] cursor-pointer items-center gap-1 rounded-md bg-black px-3 text-sm font-medium text-white transition-colors hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {isSubmitting || isCalculating ? (
+                      <>
+                        <svg className="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                        </svg>
+                        Applying...
+                      </>
+                    ) : (
+                      "Apply"
+                    )}
+                  </button>
+                </div>
               </Form>
             )}
           </>

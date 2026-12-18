@@ -22,79 +22,68 @@ const LEGAL_SECTIONS = [
 
 // ----------------------------------------------------------------------
 
+function YouTubeIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 4v6l5-3-5-3z" />
+    </svg>
+  );
+}
+
+function ThreadsIcon() {
+  return (
+    <span className="flex size-5 items-center justify-center text-base font-bold leading-none" aria-hidden="true">
+      @
+    </span>
+  );
+}
+
+// ----------------------------------------------------------------------
+
 export function Footer({ className = "", layoutQuery = "md", pages, categories, ...other }) {
   const { vendor } = useAppSelector((state) => state.vendor);
   const { brands } = useGetBrands();
   const { recentProducts } = useGetHomeRecentProducts();
   const { socialMediaData } = useGetSocialMediaData();
 
-  const footerBg =
-    vendor?.secondary_color && vendor?.primary_color
-      ? `linear-gradient(135deg, ${vendor.secondary_color} 0%, ${vendor.primary_color} 100%)`
-      : vendor?.secondary_color
-        ? `linear-gradient(135deg, ${vendor.secondary_color} 0%, ${vendor.secondary_color}dd 100%)`
-        : `linear-gradient(135deg, #1a237e 0%, #0d47a1 100%)`;
+  const primaryColor = vendor?.primary_color || "#e53935";
 
-  // Shared footer link style (arrow hover animation)
+  // Shared footer link style (accent dash grows on hover)
   const footerLinkClass =
-    "group relative inline-block text-sm text-white/90 no-underline transition-all duration-200 hover:text-white hover:pl-6";
+    "group flex items-center justify-center md:justify-start text-sm text-white/60 no-underline transition-colors duration-200 hover:text-white";
 
   const footerLinkArrow = (
-    <span className="absolute left-0 opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:left-1">
-      →
-    </span>
+    <span className="h-[2px] w-0 shrink-0 bg-[var(--accent)] transition-all duration-300 group-hover:mr-2 group-hover:w-4" />
   );
 
   // Shared section heading style
-  const headingClass =
-    "font-bold text-white pb-1 border-b-2 border-white/30 inline-block text-[0.9rem] sm:text-[1rem] md:text-[1.2rem]";
+  const headingClass = "text-xs font-bold uppercase tracking-[0.25em] text-white";
 
   return (
     <footer
-      className={`relative overflow-hidden pb-[var(--layout-nav-mobile-bottom-height,0px)] md:pb-0 ${className} py-10`}
-      style={{ background: footerBg, color: "white" }}
+      className={`relative bg-[#0c0c0e] text-white pb-[var(--layout-nav-mobile-bottom-height,0px)] md:pb-0 ${className}`}
+      style={{ "--accent": primaryColor }}
       {...other}
     >
-      {/* ::before overlay */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%)",
-        }}
-      />
-      {/* ::after overlay */}
-      <div
-        className="pointer-events-none absolute top-0 right-0 h-full w-[40%]"
-        style={{
-          background:
-            "radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%)",
-        }}
-      />
+      {/* Brand accent line */}
+      <div className="h-1 bg-[var(--accent)]" />
 
       {/* Container */}
-      <div className="mx-auto container md:px-5 px-3 py-6 relative z-10 flex flex-col gap-5 text-center md:text-left">
+      <div className="mx-auto container md:px-5 px-4 pt-14 pb-8 flex flex-col gap-10 text-center md:text-left">
 
         {/* ── Row 1: Logo col + Links col ── */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-2 justify-items-center md:justify-items-start pb-5">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 justify-items-center md:justify-items-start">
 
           {/* Logo + description + socials — col span 4 */}
-          <div className="md:col-span-4 flex flex-col gap-3 items-center md:items-start">
+          <div className="md:col-span-4 flex flex-col gap-5 items-center md:items-start">
             {/* Logo box */}
-            <div
-              className="inline-block p-2.5 rounded-2xl border border-white/20"
-              style={{
-                backgroundColor: "rgba(255, 255, 255, 0.95)",
-                backdropFilter: "blur(10px)",
-              }}
-            >
+            <div className="inline-block rounded-2xl bg-white p-3">
               <Logo />
             </div>
 
             {/* Description */}
             <p
-              className="mx-auto md:mx-0 max-w-[320px] text-sm leading-[1.8] text-justify"
-              style={{ color: "rgba(255, 255, 255, 0.95)" }}
+              className="mx-auto md:mx-0 max-w-[320px] text-sm leading-[1.8] text-white/60"
             >
               We're dedicated to providing a smooth and reliable shopping
               experience with a wide selection of quality products, fast
@@ -103,7 +92,7 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
             </p>
 
             {/* Social icons */}
-            <div className="flex flex-row gap-1">
+            <div className="flex flex-row flex-wrap justify-center gap-3">
               {socialMediaData?.map((social) => (
                 <a
                   key={social.id}
@@ -111,14 +100,7 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
                   title={social.platform}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1.5 rounded-full text-white border border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_16px_rgba(0,0,0,0.2)]"
-                  style={{ backgroundColor: "rgba(255, 255, 255, 0.15)" }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.3)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.15)")
-                  }
+                  className="flex size-11 items-center justify-center rounded-full bg-[#1c1c1f] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--accent)]"
                 >
                   {social.platform === "Facebook" && <FacebookIcon />}
                   {social.platform === "Instagram" && <InstagramIcon />}
@@ -133,7 +115,7 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
           </div>
 
           {/* Links — col span 8 */}
-          <div className="md:col-span-8 w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="md:col-span-8 w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
 
             {/* Brands */}
             <div className="flex flex-col gap-5">
@@ -222,7 +204,7 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
             <div className="flex flex-col gap-5">
               <h2 className={headingClass}>Contact Us</h2>
               <div className="flex flex-col gap-3">
-                <p className="text-sm" style={{ color: "rgba(255, 255, 255, 0.9)" }}>
+                <p className="text-sm leading-7 text-white/60 break-words">
                   {vendor?.contact_info}
                 </p>
               </div>
@@ -269,10 +251,10 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
   */}
         {/* ── Row 3: Bottom bar ── */}
         <div>
-          <hr className="border-white/20 mb-4" />
+          <hr className="border-white/10 mb-6" />
 
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm" style={{ color: "rgba(255, 255, 255, 0.85)" }}>
+            <p className="text-xs text-white/40">
               © {new Date().getFullYear()} {vendor?.vendor_name}. All rights reserved.
             </p>
 

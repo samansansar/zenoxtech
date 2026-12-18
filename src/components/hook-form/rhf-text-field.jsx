@@ -56,6 +56,9 @@ import {
   transformValueOnBlur,
   transformValueOnChange,
 } from 'minimal-shared/utils';
+import { useState } from 'react';
+
+import { Iconify } from '../iconify';
 
 // ----------------------------------------------------------------------
 
@@ -75,6 +78,8 @@ export function RHFTextField({
   const { control } = useFormContext();
 
   const isNumberType = type === 'number';
+  const isPasswordType = type === 'password';
+  const [revealed, setRevealed] = useState(false);
 
   return (
     <Controller
@@ -88,9 +93,10 @@ export function RHFTextField({
             </label>
           )}
 
+          <div className="relative">
           <input
             {...field}
-            type={isNumberType ? 'text' : type}
+            type={isNumberType ? 'text' : isPasswordType && revealed ? 'text' : type}
             value={
               isNumberType ? transformValue(field.value) : (field.value ?? '')
             }
@@ -114,12 +120,26 @@ export function RHFTextField({
             className={[
               'w-full rounded-md border px-3 py-2 text-sm outline-none transition',
               'bg-white text-gray-900',
-              'border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200',
+              'border-gray-300 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/15',
               error ? 'border-red-500 focus:border-red-500 focus:ring-red-200' : '',
+              isPasswordType ? 'pr-11' : '',
               inputClassName,
             ].join(' ')}
             {...other}
           />
+
+          {isPasswordType && (
+            <button
+              type="button"
+              onClick={() => setRevealed((value) => !value)}
+              aria-label={revealed ? 'Hide password' : 'Show password'}
+              aria-pressed={revealed}
+              className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-gray-500 hover:text-gray-900"
+            >
+              <Iconify icon={revealed ? 'solar:eye-bold' : 'solar:eye-closed-bold'} width={18} />
+            </button>
+          )}
+          </div>
 
           {(error?.message || helperText) && (
             <p

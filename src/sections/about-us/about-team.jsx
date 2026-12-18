@@ -2,7 +2,7 @@
 
 import { useGetAboutData } from "@/api/about";
 
-import { alpha, getInitials, gradient, Reveal, SECTION_SPACING, SectionHeader, useBrandColors } from "./about-shared";
+import { alpha, getInitials, Reveal, SECTION_SPACING, SectionHeader, useBrandColors } from "./about-shared";
 
 // ----------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ export function AboutTeam() {
                   ) : (
                     <div
                       className="flex h-full w-full items-center justify-center text-4xl font-black md:text-5xl"
-                      style={{ background: gradient(alpha(colors.primary, 12), alpha(colors.secondary, 12)), color: colors.primary }}
+                      style={{ background: alpha(colors.primary, 12), color: colors.primary }}
                     >
                       {getInitials(name)}
                     </div>
@@ -48,7 +48,7 @@ export function AboutTeam() {
                   <div
                     aria-hidden
                     className="absolute inset-x-0 bottom-0 h-1/3 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    style={{ background: `linear-gradient(to top, ${alpha(colors.primary, 45)}, transparent)` }}
+                    style={{ background: alpha(colors.primary, 20) }}
                   />
                 </div>
 

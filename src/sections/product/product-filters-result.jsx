@@ -291,12 +291,12 @@ export function ProductFiltersResult({
       <FiltersBlock
         label="Price:"
         isShow={
-          currentFilters.priceRange[0] !== priceLimit.min ||
-          currentFilters.priceRange[1] !== priceLimit.max
+          currentFilters.priceRange[0] > priceLimit.min ||
+          currentFilters.priceRange[1] < priceLimit.max
         }
       >
         <FilterChip
-          label={`Rs. ${currentFilters.priceRange[0]} - ${currentFilters.priceRange[1]}`}
+          label={`Rs. ${Math.max(currentFilters.priceRange[0], priceLimit.min)} - ${Math.min(currentFilters.priceRange[1], priceLimit.max)}`}
           onDelete={handleRemovePrice}
         />
       </FiltersBlock>

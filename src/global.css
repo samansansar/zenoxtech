@@ -184,14 +184,22 @@ a,
 
 /* Enhanced focus styles for accessibility */
 *:focus-visible {
-  outline: 2px solid var(--palette-primary-main);
+  outline: 2px solid var(--palette-primary-main, #111827);
   outline-offset: 2px;
 }
 
-input:focus {
-  outline: none !important;
-  box-shadow: none !important;
-  border-color: transparent !important;
+/* Text fields show focus with their border, so they skip the outline above */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus {
+  outline: none;
+}
+
+/* Default focused border. In the base layer so a component's own classes can override it */
+@layer base {
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #111827;
+  }
 }
 
 /*

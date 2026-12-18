@@ -173,8 +173,6 @@ import { updatePassword } from "@/api";
 // ----------------------------------------------------------------------
 
 export function ProfileSecurity() {
-  const [showPassword, setShowPassword] = useState(false);
-
   const defaultValues = {
     old_password: "",
     new_password: "",
@@ -214,25 +212,10 @@ export function ProfileSecurity() {
         <div className="relative">
           <Field.Text
             name="old_password"
-            type={showPassword ? "text" : "password"}
+            type="password"
             label="Old password"
             className="w-full"
           />
-
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-700"
-          >
-            <Iconify
-              icon={
-                showPassword
-                  ? "solar:eye-bold"
-                  : "solar:eye-closed-bold"
-              }
-              width={20}
-            />
-          </button>
         </div>
 
         {/* New Password */}
@@ -240,7 +223,7 @@ export function ProfileSecurity() {
           <Field.Text
             name="new_password"
             label="New password"
-            type={showPassword ? "text" : "password"}
+            type="password"
             className="w-full"
             helperText={
               <span className="mt-1 flex items-center gap-1 text-sm text-gray-500">
@@ -249,46 +232,16 @@ export function ProfileSecurity() {
               </span>
             }
           />
-
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-3.5 -translate-y-1/2 text-gray-500 transition hover:text-gray-700"
-          >
-            <Iconify
-              icon={
-                showPassword
-                  ? "solar:eye-bold"
-                  : "solar:eye-closed-bold"
-              }
-              width={20}
-            />
-          </button>
         </div>
 
         {/* Confirm Password */}
         <div className="relative">
           <Field.Text
             name="confirm_new_password"
-            type={showPassword ? "text" : "password"}
+            type="password"
             label="Confirm new password"
             className="w-full"
           />
-
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-700"
-          >
-            <Iconify
-              icon={
-                showPassword
-                  ? "solar:eye-bold"
-                  : "solar:eye-closed-bold"
-              }
-              width={20}
-            />
-          </button>
         </div>
 
         {/* Submit */}

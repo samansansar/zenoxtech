@@ -4,7 +4,7 @@ import { Iconify } from "@/components/iconify";
 import { useGetAboutData } from "@/api/about";
 import { Markdown } from "@/components/markdown";
 
-import { alpha, Eyebrow, getInitials, gradient, Reveal, RICH_TEXT_CLASS, useBrandColors } from "./about-shared";
+import { alpha, Eyebrow, getInitials, Reveal, RICH_TEXT_CLASS, useBrandColors } from "./about-shared";
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ function OwnerPortrait({ person, colors }) {
       <div
         aria-hidden
         className="absolute inset-0 translate-x-3 translate-y-3 rounded-[28px] md:translate-x-4 md:translate-y-4"
-        style={{ background: gradient(colors.primary, colors.secondary), opacity: 0.85 }}
+        style={{ background: "#0c0c0e" }}
       />
 
       <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-slate-100 shadow-xl">
@@ -54,7 +54,7 @@ export function AboutOwner() {
   return (
     <section
       className="rounded-[28px] px-5 py-12 md:rounded-[40px] md:px-10 md:py-20"
-      style={{ background: `linear-gradient(180deg, ${alpha(colors.primary, 5)}, ${alpha(colors.secondary, 5)})` }}
+      style={{ background: "#f5f5f6" }}
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-16 md:gap-24">
         {messages.map((person, index) => {
@@ -89,7 +89,7 @@ export function AboutOwner() {
 
                   {/* Signature */}
                   <div className="flex items-center gap-4 border-t border-slate-200 pt-6">
-                    <span className="h-10 w-1 rounded-full" style={{ background: gradient(colors.primary, colors.secondary, 180) }} />
+                    <span className="h-10 w-1 rounded-full" style={{ background: colors.primary }} />
                     <div>
                       <p className="text-lg font-bold text-slate-900">{person.name || "Leadership"}</p>
                       {person.designation && (

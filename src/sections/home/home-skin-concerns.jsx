@@ -24,7 +24,7 @@ export function HomeSkinConcerns() {
     if (categoriesLoading) {
         return (
             <section className="flex flex-col gap-8 py-2">
-                <div className="h-[300px] animate-pulse rounded-3xl bg-gray-100" />
+                <div className="h-[220px] animate-pulse rounded-3xl bg-gray-100" />
             </section>
         );
     }
@@ -59,7 +59,7 @@ function SkinConcernCard({ concern, image, index, onClick }) {
         return (
             <div
                 onClick={onClick}
-                className="group relative min-h-[300px] md:min-h-[340px] rounded-[32px] overflow-hidden bg-[#09090b] cursor-pointer border border-white/10 shadow-xl transition-all duration-500 hover:shadow-2xl hover:border-white/20 flex flex-col justify-between p-7 md:p-9"
+                className="group relative min-h-[190px] md:min-h-[220px] rounded-[32px] overflow-hidden bg-[#09090b] cursor-pointer border border-white/10 shadow-xl transition-all duration-500 hover:shadow-2xl hover:border-white/20 flex flex-col justify-between p-5 md:p-6"
             >
                 {/* Background Grid Pattern */}
                 <div
@@ -75,7 +75,7 @@ function SkinConcernCard({ concern, image, index, onClick }) {
 
                 {/* Top Content: Title */}
                 <div className="relative z-10 max-w-[280px]">
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-tight">
                         {concern}
                     </h2>
                 </div>
@@ -92,9 +92,9 @@ function SkinConcernCard({ concern, image, index, onClick }) {
                 </div>
 
                 {/* Bottom Left: Glowing Pill Button */}
-                <div className="relative z-10 mt-auto pt-6">
+                <div className="relative z-10 mt-auto pt-4">
                     <button
-                        className="relative group/btn inline-flex items-center gap-3 px-6 py-3 rounded-3xl bg-black/90 text-white font-bold text-sm md:text-base border border-red-500/40 transition-all duration-300 hover:scale-105"
+                        className="relative group/btn inline-flex items-center gap-3 px-5 py-2 rounded-3xl bg-black/90 text-white font-bold text-sm md:text-base border border-red-500/40 transition-all duration-300 hover:scale-105"
                         style={{
                             boxShadow: "0 0 25px 2px rgba(220,38,38,0.4)",
                         }}
@@ -110,7 +110,7 @@ function SkinConcernCard({ concern, image, index, onClick }) {
     return (
         <div
             onClick={onClick}
-            className="group relative min-h-[300px] md:min-h-[340px] rounded-[32px] overflow-hidden cursor-pointer border border-gray-300/60 shadow-xl transition-all duration-500 hover:shadow-2xl flex flex-col justify-between p-7 md:p-9"
+            className="group relative min-h-[190px] md:min-h-[220px] rounded-[32px] overflow-hidden cursor-pointer border border-gray-300/60 shadow-xl transition-all duration-500 hover:shadow-2xl flex flex-col justify-between p-5 md:p-6"
             style={{
                 background: "linear-gradient(135deg, #e5e7eb 0%, #f3f4f6 50%, #d1d5db 100%)",
             }}
@@ -120,7 +120,7 @@ function SkinConcernCard({ concern, image, index, onClick }) {
 
             {/* Top Content: Title */}
             <div className="relative z-10 max-w-[280px]">
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight leading-tight">
                     {concern}
                 </h2>
             </div>
@@ -137,8 +137,8 @@ function SkinConcernCard({ concern, image, index, onClick }) {
             </div>
 
             {/* Bottom Left: Dark Pill Button */}
-            <div className="relative z-10 mt-auto pt-6">
-                <button className="inline-flex items-center gap-3 px-6 py-3 rounded-3xl bg-[#18181b] text-white font-bold text-sm md:text-base shadow-lg transition-all duration-300 group-hover:bg-black group-hover:scale-105">
+            <div className="relative z-10 mt-auto pt-4">
+                <button className="inline-flex items-center gap-3 px-5 py-2 rounded-3xl bg-[#18181b] text-white font-bold text-sm md:text-base shadow-lg transition-all duration-300 group-hover:bg-black group-hover:scale-105">
                     Explore
                     <span className="text-lg leading-none transition-transform group-hover:translate-x-1">→</span>
                 </button>

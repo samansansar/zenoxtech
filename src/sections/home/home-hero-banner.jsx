@@ -47,10 +47,10 @@ export function HomeHeroBanner({ sliders }) {
 
         {sliders?.map((slide, index) => (
           <SwiperSlide key={index}>
-            <div className="flex flex-col-reverse lg:flex-row items-stretch gap-4 lg:gap-6 min-h-auto md:min-h-[400px] lg:min-h-[500px]">
+            <div className="flex flex-col-reverse lg:flex-row items-stretch gap-4 lg:gap-6 lg:min-h-[clamp(380px,32vw,520px)]">
 
               {/* Text Content Block - Clean, white, editorial style */}
-              <div className="w-full lg:w-[45%] lg:flex flex-col justify-center p-8 md:p-12 lg:p-16 bg-gray-50 rounded-3xl lg:rounded-4xl relative overflow-hidden group hidden">
+              <div className="w-full lg:w-[45%] lg:flex flex-col justify-center p-8 xl:p-12 bg-gray-50 rounded-3xl lg:rounded-4xl relative overflow-hidden group hidden">
 
                 {/* Subtle decorative background element */}
                 <div
@@ -59,7 +59,7 @@ export function HomeHeroBanner({ sliders }) {
                 />
 
                 <div className="relative z-10">
-                  <div className="mb-6 flex items-center gap-3">
+                  <div className="mb-4 flex items-center gap-3">
                     <span className="w-8 h-[2px] bg-gray-900"></span>
                     <span className="text-sm font-bold tracking-[0.2em] uppercase text-gray-900">
                       Featured
@@ -67,12 +67,12 @@ export function HomeHeroBanner({ sliders }) {
                   </div>
 
                   <h2
-                    className="text-2xl md:text-[2rem] lg:text-[2.5rem] font-black tracking-tight leading-[1.05] text-gray-900 mb-6"
+                    className="text-2xl md:text-[2rem] lg:text-[2.5rem] font-black tracking-tight leading-[1.05] text-gray-900 mb-4"
                     dangerouslySetInnerHTML={{ __html: slide.title }}
                   />
 
                   <div
-                    className="text-base md:text-[0.9rem] text-gray-600 leading-relaxed mb-10 max-w-md font-medium"
+                    className="text-base md:text-[0.9rem] text-gray-600 leading-relaxed mb-6 max-w-md font-medium"
                     dangerouslySetInnerHTML={{ __html: slide.description }}
                   />
 
@@ -98,7 +98,7 @@ export function HomeHeroBanner({ sliders }) {
               </div>
 
               {/* Image Block - 100% visible, perfectly framed */}
-              <div className="w-full lg:w-[55%] h-[280px] sm:h-[400px] lg:h-auto relative rounded-3xl lg:rounded-4xl overflow-hidden  group shadow-xl">
+              <div className="w-full lg:w-[55%] aspect-[4/3] sm:aspect-[16/9] md:aspect-[2/1] lg:aspect-auto relative rounded-3xl lg:rounded-4xl overflow-hidden  group shadow-xl">
                 <img
                   src={slide.featured_image}
                   alt={slide.title}

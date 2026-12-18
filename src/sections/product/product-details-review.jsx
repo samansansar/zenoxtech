@@ -167,7 +167,7 @@ import { ProductReviewNewForm } from "./product-review-new-form";
 
 // ----------------------------------------------------------------------
 
-export function ProductDetailsReview({ productId }) {
+export function ProductDetailsReview({ productId, compact = false }) {
   const { isLogin } = useAppSelector(selectAuthState);
 
   const { reviews } = useAppSelector(selectProductState);
@@ -237,13 +237,10 @@ export function ProductDetailsReview({ productId }) {
 
   const renderProgress = () => (
     <div
-      className="
-        py-10 px-5
-        border-y md:border-y-0
-        md:border-l md:border-r
-        border-dashed border-gray-300
-        flex flex-col gap-6
-      "
+      className={`flex flex-col border-dashed border-gray-300 ${compact
+        ? "gap-3 border-y py-5"
+        : "gap-6 border-y px-5 py-10 md:border-y-0 md:border-l md:border-r"
+        }`}
     >
       {ratings.map((rating) => {
         const progress =
@@ -310,11 +307,7 @@ export function ProductDetailsReview({ productId }) {
     <>
       {/* TOP REVIEW SECTION */}
       <div
-        className="
-          py-10 md:py-0
-          grid grid-cols-1 md:grid-cols-3
-          gap-10 md:gap-0
-        "
+        className={`grid grid-cols-1 ${compact ? "gap-5 py-2" : "gap-10 py-10 md:grid-cols-3 md:gap-0 md:py-0"}`}
       >
         {renderSummary()}
 
