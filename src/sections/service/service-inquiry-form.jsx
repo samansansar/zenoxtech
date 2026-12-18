@@ -253,7 +253,6 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
   const { vendor } = useAppSelector((state) => state.vendor);
 
   const primaryColor = vendor?.primary_color || "#2563eb";
-  const secondaryColor = vendor?.secondary_color || "#7c3aed";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -439,9 +438,9 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex w-full items-center justify-center rounded-xl py-4 font-bold text-white transition-all duration-300 hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-70"
+              className="flex w-full items-center justify-center rounded-xl py-4 font-bold text-white transition-all duration-300 hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-70"
               style={{
-                background: `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`,
+                background: primaryColor,
               }}
             >
               {isSubmitting ? (

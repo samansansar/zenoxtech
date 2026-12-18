@@ -216,33 +216,15 @@ export function ServiceCta() {
   const { vendor } = useAppSelector((state) => state.vendor);
 
   const primaryColor = vendor?.primary_color || "#7C3AED";
-  const secondaryColor = vendor?.secondary_color || "#5B21B6";
 
   return (
     <section className="py-6 md:py-10">
       <div className="mx-auto max-w-6xl px-4">
         <div
-          className="relative overflow-hidden rounded-[32px] px-6 py-10 text-center md:px-12 md:py-16"
-          style={{
-            background: `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`,
-          }}
+          className="relative overflow-hidden rounded-[32px] bg-[#0c0c0e] px-6 py-10 text-center md:px-12 md:py-16"
         >
-          {/* Decorative Background Elements */}
-          <div
-            className="pointer-events-none absolute -right-[20%] -top-[50%] h-[200%] w-[80%]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 60%)",
-            }}
-          />
-
-          <div
-            className="pointer-events-none absolute -bottom-[50%] -left-[20%] h-[150%] w-[60%]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 50%)",
-            }}
-          />
+          {/* Accent bar */}
+          <div className="absolute inset-x-0 top-0 h-1.5" style={{ background: primaryColor }} />
 
           {/* Floating Cart Icon */}
           <div className="absolute right-[8%] top-[15%] opacity-20 animate-float">
@@ -269,7 +251,8 @@ export function ServiceCta() {
             <Iconify
               icon="solar:rocket-2-bold-duotone"
               width={64}
-              className="text-white opacity-90"
+              className="opacity-100"
+              style={{ color: primaryColor }}
             />
 
             <h2 className="text-[1.75rem] font-extrabold text-white drop-shadow-lg md:text-[2.5rem]">
@@ -284,9 +267,9 @@ export function ServiceCta() {
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <RouterLink
                 href={paths.category}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:brightness-90"
                 style={{
-                  color: primaryColor,
+                  background: primaryColor,
                 }}
               >
                 Start Shopping
@@ -295,7 +278,7 @@ export function ServiceCta() {
 
               <RouterLink
                 href={paths.about}
-                className="inline-flex items-center justify-center rounded-xl border-2 border-white px-6 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
+                className="inline-flex items-center justify-center rounded-xl border-2 border-white/30 px-6 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
               >
                 Learn More
               </RouterLink>

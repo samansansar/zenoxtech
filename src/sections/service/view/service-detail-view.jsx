@@ -53,7 +53,6 @@ export function ServiceDetailView({ slug }) {
   const { vendor } = useAppSelector((state) => state.vendor);
 
   const primaryColor = vendor?.primary_color || "#6366f1";
-  const secondaryColor = vendor?.secondary_color || "#06b6d4";
 
   const { serviceDetail, isLoading, error } = useGetServiceDetail(slug);
   const { serviceData } = useGetServiceData();
@@ -108,12 +107,10 @@ export function ServiceDetailView({ slug }) {
     <main className="w-full">
       {/* HERO */}
       <section
-        className="relative py-20 text-white overflow-hidden"
-        style={{
-          background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
-        }}
+        className="relative py-20 bg-[#0c0c0e] text-white overflow-hidden"
       >
-        <div className="absolute inset-0 opacity-10 bg-[linear-gradient(#fff1_1px,transparent_1px),linear-gradient(90deg,#fff1_1px,transparent_1px)] bg-[40px_40px]" />
+        {/* Accent bar */}
+        <div className="absolute inset-x-0 top-0 h-1" style={{ background: primaryColor }} />
 
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <RouterLink
@@ -126,7 +123,7 @@ export function ServiceDetailView({ slug }) {
 
           <div className="grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8 space-y-4">
-              <span className="px-3 py-1 bg-white/20 rounded-full text-sm">
+              <span className="px-3 py-1 rounded-full text-sm font-semibold" style={{ background: primaryColor }}>
                 Our Service
               </span>
 
@@ -136,7 +133,7 @@ export function ServiceDetailView({ slug }) {
             </div>
 
             <div className="md:col-span-4">
-              <div className="p-6 rounded-xl bg-white/10 border border-white/20 text-center backdrop-blur">
+              <div className="p-6 rounded-xl bg-[#17171a] border border-white/10 text-center">
                 <Iconify icon={getSolarIcon(icon)} width={60} />
                 <p className="mt-3 text-sm opacity-90">
                   Premium service for your convenience
@@ -177,7 +174,7 @@ export function ServiceDetailView({ slug }) {
               href={paths.category}
               className="px-6 py-3 rounded-lg text-white font-semibold"
               style={{
-                background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
+                background: primaryColor,
               }}
             >
               Start Shopping
@@ -216,10 +213,8 @@ export function ServiceDetailView({ slug }) {
               </div>
             )}
             <div
-              className="p-5 rounded-xl text-white"
-              style={{
-                background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
-              }}
+              className="p-5 rounded-xl border-t-4 bg-[#0c0c0e] text-white"
+              style={{ borderColor: primaryColor }}
             >
               <Iconify icon="solar:chat-round-call-bold-duotone" width={40} />
               <h4 className="font-bold mt-2">Need Help?</h4>

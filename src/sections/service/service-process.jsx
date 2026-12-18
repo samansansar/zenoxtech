@@ -336,7 +336,7 @@ export function ServiceProcess() {
                       <div
                         className="relative h-[2px]"
                         style={{
-                          background: `linear-gradient(to right, ${primaryColor}, rgba(156,163,175,0.3))`,
+                          background: `${primaryColor}59`,
                         }}
                       >
                         <span className="absolute right-0 top-[-4px] h-2.5 w-2.5 rounded-full bg-gray-300" />

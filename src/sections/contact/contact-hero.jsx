@@ -11,30 +11,19 @@ export function ContactHero({ className = "", ...other }) {
   const vendor = useAppSelector((state) => state.vendor.vendor);
 
   const primaryColor = vendor?.primary_color || "#4f46e5";
-  const secondaryColor = vendor?.secondary_color || "#06b6d4";
 
   return (
     <section
       className={[
         "relative overflow-hidden",
         "py-24 md:py-32",
-        "bg-slate-900",
+        "bg-[#0c0c0e]",
         className,
       ].join(" ")}
       {...other}
     >
-      {/* Dynamic Background Gradients */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute -top-[20%] -left-[10%] w-[50%] h-[70%] rounded-full opacity-20 mix-blend-screen blur-[100px]"
-          style={{ background: primaryColor }}
-        />
-        <div
-          className="absolute top-[20%] -right-[10%] w-[40%] h-[80%] rounded-full opacity-20 mix-blend-screen blur-[100px]"
-          style={{ background: secondaryColor }}
-        />
-        <div className="absolute inset-0 bg-[url('/assets/noise.png')] opacity-[0.03] mix-blend-overlay" />
-      </div>
+      {/* Accent bar */}
+      <div className="absolute inset-x-0 top-0 h-1" style={{ background: primaryColor }} />
 
       <div className="mx-auto max-w-7xl px-4 relative z-10">
         <MotionContainer>
@@ -44,7 +33,7 @@ export function ContactHero({ className = "", ...other }) {
             <div className="space-y-4 max-w-3xl">
               <m.div variants={varFade("inUp", { distance: 30 })}>
                 <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-                  Get in <span className="text-transparent bg-clip-text" style={{ backgroundImage: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})` }}>Touch</span>
+                  Get in <span style={{ color: primaryColor }}>Touch</span>
                 </h1>
               </m.div>
               <m.div variants={varFade("inUp", { distance: 30 })}>
@@ -79,12 +68,11 @@ export function ContactHero({ className = "", ...other }) {
                   variants={varFade("inUp", { distance: 24 })}
                   className="group relative"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 rounded-3xl blur-md transition-all duration-300 group-hover:blur-xl opacity-0 group-hover:opacity-100" />
-                  <div className="relative p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-md flex flex-col items-center text-center space-y-4 hover:bg-white/[0.05] transition-colors duration-300">
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-inner"
-                      style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${secondaryColor}20)` }}
+                  <div className="relative p-8 rounded-3xl bg-[#17171a] border border-white/10 flex flex-col items-center text-center space-y-4 hover:border-white/25 transition-colors duration-300">
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl"
+                      style={{ background: primaryColor }}
                     >
-                      <Iconify icon={item.icon} width={24} height={24} color={primaryColor} />
+                      <Iconify icon={item.icon} width={24} height={24} color="#fff" />
                     </div>
                     <div>
                       <h4 className="text-white font-semibold text-lg mb-2">{item.title}</h4>

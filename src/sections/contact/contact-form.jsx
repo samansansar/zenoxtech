@@ -61,7 +61,6 @@ export function ContactForm({ className = "", ...other }) {
   const { vendor } = useAppSelector((state) => state.vendor);
 
   const primaryColor = vendor?.primary_color || "#4f46e5";
-  const secondaryColor = vendor?.secondary_color || "#06b6d4";
 
   const {
     register,
@@ -96,20 +95,14 @@ export function ContactForm({ className = "", ...other }) {
       className={`p-8 md:p-12 rounded-3xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 relative overflow-hidden ${className}`}
       {...other}
     >
-      {/* Decorative Blob */}
-      <div
-        className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full opacity-10 blur-3xl"
-        style={{ background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})` }}
-      />
+      {/* Accent bar */}
+      <div className="absolute inset-x-0 top-0 h-1" style={{ background: primaryColor }} />
 
       <div className="relative z-10">
         <div className="mb-10">
           <h3 className="text-3xl font-extrabold tracking-tight text-gray-900 mb-3">
             Let's start a{" "}
-            <span
-              className="bg-clip-text text-transparent"
-              style={{ backgroundImage: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})` }}
-            >
+            <span style={{ color: primaryColor }}>
               conversation
             </span>
           </h3>
@@ -164,13 +157,11 @@ export function ContactForm({ className = "", ...other }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            style={{
-              background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
-            }}
+            style={{ background: primaryColor }}
             className={[
               "mt-2 flex items-center justify-center",
               "w-full rounded-xl px-8 py-4 text-base font-semibold text-white",
-              "shadow-lg hover:shadow-xl hover:-translate-y-0.5",
+              "shadow-lg hover:shadow-xl hover:brightness-90 hover:-translate-y-0.5",
               "transition-all duration-300 ease-in-out",
               "disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0",
             ].join(" ")}

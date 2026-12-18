@@ -256,7 +256,6 @@ export function ServiceBenefits() {
   const { vendor } = useAppSelector((state) => state.vendor);
 
   const primaryColor = vendor?.primary_color || "#7C3AED";
-  const secondaryColor = vendor?.secondary_color || "#A855F7";
 
   return (
     <section className="py-12 md:py-20">
@@ -276,11 +275,7 @@ export function ServiceBenefits() {
                 Benefits That Make a{" "}
                 <span
                   className="block"
-                  style={{
-                    background: `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`,
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
+                  style={{ color: primaryColor }}
                 >
                   Real Difference
                 </span>

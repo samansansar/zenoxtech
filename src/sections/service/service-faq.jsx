@@ -50,7 +50,6 @@ export function ServiceFaq() {
   const [expanded, setExpanded] = useState(0);
 
   const primaryColor = vendor?.primary_color || "#7C3AED";
-  const secondaryColor = vendor?.secondary_color || "#5B21B6";
 
   const toggleAccordion = (index) => {
     setExpanded(expanded === index ? null : index);
@@ -90,10 +89,8 @@ export function ServiceFaq() {
 
               {/* Contact Card */}
               <div
-                className="rounded-3xl p-6 text-white"
-                style={{
-                  background: `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`,
-                }}
+                className="rounded-3xl border-t-4 bg-[#0c0c0e] p-6 text-white"
+                style={{ borderColor: primaryColor }}
               >
                 <div className="space-y-3">
                   <Iconify
