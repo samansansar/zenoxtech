@@ -17,7 +17,7 @@ export function ProductSearch({ productsLoading, filters, className = "" }) {
         aria-label="Search within products"
         placeholder="Search"
         onChange={(event) => updateFilters({ name: event.target.value })}
-        className="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-10 text-sm outline-none focus:border-gray-900"
+        className="h-11 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-10 text-sm outline-none focus:border-gray-900"
       />
 
       {productsLoading && (

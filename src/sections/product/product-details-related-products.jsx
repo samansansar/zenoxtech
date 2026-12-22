@@ -19,12 +19,12 @@ export function ProductDetailsRelatedProducts({
 }) {
   const carousel = useCarousel({
     align: "start",
-    slideSpacing: "24px",
+    slideSpacing: "12px",
     slidesToShow: {
-      xs: 1,
+      xs: 2,
       sm: 3,
-      md: 5,
-      lg: 6,
+      md: 4,
+      lg: 5,
       xl: 6,
     },
   });
@@ -36,7 +36,7 @@ export function ProductDetailsRelatedProducts({
         <h2
           className="
             m-0 flex-grow
-            text-xs sm:text-sm md:text-base
+            text-base
             font-semibold
           "
         >
@@ -53,12 +53,7 @@ export function ProductDetailsRelatedProducts({
             <div
               key={item.product_id}
               className="
-                shrink-0
-                basis-full
-                sm:basis-1/3
-                md:basis-1/5
-                lg:basis-1/6
-                xl:basis-1/6
+                h-full
                 py-3
               "
             >

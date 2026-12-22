@@ -313,7 +313,7 @@ export function ProductFiltersDrawer({ open, onOpen, onClose, ...panelProps }) {
       <button
         type="button"
         onClick={onOpen}
-        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-3 text-sm font-medium text-gray-800 lg:hidden"
+        className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-3 text-sm font-medium text-gray-800 lg:hidden"
       >
         <span className="relative">
           {panelProps.canReset && <span className="absolute -right-1 -top-1 size-2 rounded-full" style={{ backgroundColor: accent }} />}

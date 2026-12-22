@@ -134,7 +134,7 @@ export function RHFTextField({
               onClick={() => setRevealed((value) => !value)}
               aria-label={revealed ? 'Hide password' : 'Show password'}
               aria-pressed={revealed}
-              className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-gray-500 hover:text-gray-900"
+              className="absolute right-0 top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-gray-500 hover:text-gray-900"
             >
               <Iconify icon={revealed ? 'solar:eye-bold' : 'solar:eye-closed-bold'} width={18} />
             </button>

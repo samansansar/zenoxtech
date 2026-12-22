@@ -216,7 +216,7 @@ function HomeFlashSaleItemProduct({ item, timeLeft, title, primaryColor, seconda
 
           {isLowStock && (
             <span
-              className="absolute -top-2 right-0 text-[0.6rem] font-bold px-1.5 py-0.5 rounded bg-red-500 text-white animate-pulse"
+              className="absolute -top-2 right-0 text-xs font-bold px-1.5 py-0.5 rounded bg-red-500 text-white animate-pulse"
             >
               LOW STOCK
             </span>
@@ -263,7 +263,7 @@ function TimeUnit({ value, label, primaryColor, secondaryColor }) {
       >
         {String(value).padStart(2, "0")}
       </div>
-      <span className="text-[0.65rem] font-semibold text-gray-500 dark:text-gray-400">
+      <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">
         {label}
       </span>
     </div>

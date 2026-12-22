@@ -32,7 +32,7 @@ export function ContactHero({ className = "", ...other }) {
             {/* Animated Heading */}
             <div className="space-y-4 max-w-3xl">
               <m.div variants={varFade("inUp", { distance: 30 })}>
-                <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                <h1 className="text-[clamp(2.25rem,1rem+5.5vw,4.5rem)] font-extrabold tracking-tight text-white mb-6 leading-tight">
                   Get in <span style={{ color: primaryColor }}>Touch</span>
                 </h1>
               </m.div>

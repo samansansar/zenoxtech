@@ -2,6 +2,7 @@
 
 import { useBoolean } from "minimal-shared/hooks";
 import { useAppSelector } from "@/redux/hooks";
+import { paths } from "@/routes/paths";
 
 import { Logo } from "@/components/logo";
 
@@ -42,7 +43,11 @@ export function MainLayout({
   const { pages } = useGetPages();
   const { categories } = useGetCategories();
 
-  const mobileNavigationData = [...mobileNavData, ...pages];
+  // Profile appears in the mobile menu only once signed in
+  const mobileNavigationData = [
+    ...mobileNavData.filter((item) => isLogin || item.path !== paths.profile.root),
+    ...pages,
+  ];
 
   const vendorCssVars = {
     ...cssVars,
@@ -59,7 +64,7 @@ export function MainLayout({
           {/* Mobile menu button */}
           <MenuButton
             onClick={onOpen}
-            className="mr-2 -ml-1 md:hidden"
+            className="sm:mr-2 lg:hidden"
           />
 
           {/* Mobile nav drawer */}
@@ -71,7 +76,7 @@ export function MainLayout({
           />
 
           {/* Logo */}
-          <Logo className="h-30 w-50" />
+          <Logo className="h-16 w-[5.5rem] min-[360px]:w-24 sm:w-32 lg:h-30 lg:w-50 lg:[clip-path:inset(1.75rem_0)] [&>span]:!h-full [&>span]:!w-full [&_img]:!object-contain" />
         </div>
       ),
 
@@ -82,22 +87,26 @@ export function MainLayout({
       ),
 
       rightArea: (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           {/* Mobile search */}
           <div className="flex items-center md:hidden">
             <ProductSearchButton />
           </div>
 
-          {isLogin && <WishlistButton />}
+          {/* phones reach wishlist and orders from the account menu */}
+          {isLogin && <WishlistButton className="max-sm:!hidden min-h-11 min-w-11" />}
 
           <CartButton />
-          <OrderButton />
+          <OrderButton className="max-sm:!hidden" />
 
-          {isLogin ? (
-            <AccountPopover data={accountNavData} />
-          ) : (
-            <SignInButton />
-          )}
+          {/* fixed slot so the header does not shift when the session loads */}
+          <div className="flex min-w-[4.75rem] shrink-0 justify-end">
+            {isLogin ? (
+              <AccountPopover data={accountNavData} />
+            ) : (
+              <SignInButton />
+            )}
+          </div>
         </div>
       ),
 
@@ -133,7 +142,7 @@ export function MainLayout({
   );
 
   const renderMain = () => (
-    <main className="flex flex-col">
+    <main className="mx-auto flex w-full min-w-0 max-w-[1536px] flex-col">
       {children}
     </main>
   );

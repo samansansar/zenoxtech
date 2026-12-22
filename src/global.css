@@ -34,6 +34,20 @@ ul {
   padding: 0;
   list-style-type: none;
 }
+/* 16px stops iOS zooming on focus; 44px keeps fields easy to tap */
+@media (pointer: coarse), (max-width: 767px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select {
+    min-height: 44px;
+  }
+}
+
 input[type="number"] {
   -moz-appearance: textfield;
   appearance: none;

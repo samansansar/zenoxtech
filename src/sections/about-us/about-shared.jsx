@@ -109,7 +109,7 @@ export function SectionHeader({ eyebrow, lead, highlight, description, colors, d
       )}
 
       <h2
-        className={`text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl ${
+        className={`text-[clamp(1.75rem,1rem+3vw,3rem)] font-extrabold leading-tight tracking-tight ${
           dark ? "text-white" : "text-slate-900"
         }`}
       >

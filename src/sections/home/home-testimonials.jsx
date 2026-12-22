@@ -204,7 +204,7 @@ function TestimonialCard({ testimonial, primaryColor }) {
                 )}
                 <div>
                     <h4 className="text-sm font-bold text-gray-800">{name}</h4>
-                    <span className="mt-1 flex items-center text-[10px] font-bold text-green-500">
+                    <span className="mt-1 flex items-center text-xs font-bold text-green-500">
                         <span className="mr-1">✓</span> {designation}
                     </span>
                 </div>

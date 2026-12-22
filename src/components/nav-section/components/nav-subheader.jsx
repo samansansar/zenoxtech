@@ -69,7 +69,7 @@ export function NavSubheader({
       className={clsx(
         'group relative inline-flex items-center gap-2',
         'cursor-pointer self-start',
-        'text-[11px] uppercase font-medium tracking-wide',
+        'text-xs uppercase font-medium tracking-wide',
         'text-[var(--nav-subheader-color)]',
         'pt-2 pb-1 px-1.5',
         'transition-all duration-200',

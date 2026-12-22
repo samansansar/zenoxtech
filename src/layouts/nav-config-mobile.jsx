@@ -19,6 +19,11 @@ export const mobileNavData = [
     icon: <Iconify width={22} icon="solar:info-circle-bold" />,
   },
   {
+    title: "Services",
+    path: paths.service.root,
+    icon: <Iconify width={22} icon="solar:settings-bold" />,
+  },
+  {
     title: "Cart",
     path: paths.cart,
     icon: <Iconify width={22} icon="solar:cart-3-bold" />,

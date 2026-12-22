@@ -70,7 +70,7 @@ export function ServiceFaq() {
               </p>
 
               <div>
-                <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
+                <h2 className="text-[clamp(1.75rem,1rem+3vw,3rem)] font-extrabold leading-tight">
                   Frequently Asked
                 </h2>
 

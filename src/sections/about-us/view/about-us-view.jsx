@@ -14,8 +14,7 @@ import { AboutCta } from "../about-cta";
 export function AboutUsView() {
   return (
     <main>
-      <div className="mx-auto container px-2 lg:px-4 pt-2 md:pt-4">
-        {/* Hero Section */}
+      <div className="mx-auto w-full px-2 lg:px-4 pt-2 md:pt-4">        {/* Hero Section */}
         <AboutHero />
 
         {/* Mission, Vision, Values */}

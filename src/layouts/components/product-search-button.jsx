@@ -31,7 +31,7 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
         onClick={() => setOpen((v) => !v)}
         aria-label="Search products"
         aria-expanded={open}
-        className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border-none bg-transparent
+        className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border-none bg-transparent
           cursor-pointer text-black outline-none transition-all duration-300
           hover:bg-primary/[0.08] active:scale-95
           focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${className}`}

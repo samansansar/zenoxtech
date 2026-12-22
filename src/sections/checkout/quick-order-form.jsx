@@ -1336,7 +1336,7 @@ export function QuickOrderForm({
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="rounded-xl border px-4 py-2 text-sm hover:bg-gray-100"
+                                    className="min-h-11 rounded-xl border px-4 py-2 text-sm hover:bg-gray-100"
                                 >
                                     Cancel
                                 </button>
@@ -1344,7 +1344,7 @@ export function QuickOrderForm({
                                 <button
                                     type="submit"
                                     disabled={formState.isSubmitting}
-                                    className="rounded-xl bg-purple-950 px-5 py-2 text-sm font-medium text-white hover:bg-purple-900 disabled:opacity-60"
+                                    className="min-h-11 rounded-xl bg-purple-950 px-5 py-2 text-sm font-medium text-white hover:bg-purple-900 disabled:opacity-60"
                                 >
                                     {formState.isSubmitting ? "Placing..." : "Place Order"}
                                 </button>

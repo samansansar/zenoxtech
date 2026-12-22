@@ -223,7 +223,7 @@ export function ProductDetailsSummary({
         <span className="flex-1 text-[0.875rem] font-bold text-gray-800">
           Quantity
         </span>
-        <div>
+        <div className="max-lg:w-40">
           <NumberInput
             hideDivider
             value={quantity}
@@ -271,7 +271,7 @@ export function ProductDetailsSummary({
               <img
                 alt={cat?.category_name}
                 title={cat?.category_name}
-                src={cat?.web_image}
+                src={cat?.web_image || '/assets/placeholder.png'}
                 className="w-10 h-10 shadow-lg border-gray-300 border-[2px] rounded-full object-cover"
               />
             </div>
@@ -333,12 +333,13 @@ export function ProductDetailsSummary({
   const renderActions = () => {
     if (isQuickOrder) return null;
     return (
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         {/* Wishlist button — only when logged in */}
         {isLogin && (
           <button
             onClick={productInWishlist ? handleRemoveFromWishlist : handleAddToWishlist}
-            className="flex flex-1 items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity"
+            className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-4 py-2 text-sm font-semibold text-gray-900 whitespace-nowrap hover:opacity-90 transition-opacity max-xl:order-1 max-xl:basis-full"
+            style={primaryColor ? { borderColor: primaryColor, color: primaryColor } : undefined}
           >
             <Iconify icon="solar:heart-bold" width={24} />
             {productInWishlist ? "Remove" : "Add to Wishlist"}
@@ -349,7 +350,7 @@ export function ProductDetailsSummary({
         <button
           onClick={handleAddToCart}
           disabled={is_out_of_stock}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
           style={primaryColor ? { backgroundColor: primaryColor } : undefined}
         >
           <Iconify icon="solar:cart-plus-bold" width={24} />
@@ -360,7 +361,7 @@ export function ProductDetailsSummary({
         <button
           onClick={handleBuyNow}
           disabled={is_out_of_stock}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#000000]  px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#000000]  px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Iconify icon="solar:bolt-bold" width={16} />
           Buy Now
@@ -399,7 +400,8 @@ export function ProductDetailsSummary({
 
       {renderQuantity()}
 
-      {details}
+      {/* below desktop the buy buttons come first, the long details after them */}
+      <div className="min-w-0 max-lg:order-1 pointer-coarse:order-1">{details}</div>
 
       {/* {!isQuickOrder && <Divider />} */}
 

@@ -244,7 +244,7 @@ function ItemRoot({ ref, open, active, subItem, children, className, component, 
         // layout
         "relative inline-flex cursor-pointer select-none appearance-none items-center",
         // reset ButtonBase
-        "border-0 bg-transparent p-0 outline-none",
+        "border-0 bg-transparent p-0 outline-none pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center",
         // transition
         "transition-colors duration-200",
         // variant colour

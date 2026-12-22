@@ -341,8 +341,8 @@ function NavSubList({ data, subheader, ...other }) {
       {...other}
     >
       <NavUl>
-        {/* mb-[6px] ≈ mb: 0.75 (0.75 * 8px = 6px), overline style, text-[11px] */}
-        <NavLi className="mb-[6px] text-[11px] font-semibold uppercase tracking-widest text-current opacity-60">
+        {/* mb-[6px] ≈ mb: 0.75 (0.75 * 8px = 6px), overline style, text-xs */}
+        <NavLi className="mb-[6px] text-xs font-semibold uppercase tracking-widest text-current opacity-60">
           {subheader}
         </NavLi>
 

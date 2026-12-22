@@ -15,7 +15,7 @@ import { ProductItem } from "../product/product-item";
 
 const PRODUCTS_PER_CATEGORY = 12;
 
-const GRID_CLASSES = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-5 md:gap-3";
+const GRID_CLASSES = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3 sm:gap-5 md:gap-3";
 
 /** One product row per top-level category that has `show_in_home` enabled. */
 export function HomeParentCategoryProducts({ categories }) {
@@ -76,7 +76,7 @@ function CategoryProductsSection({ category }) {
 
         <RouterLink
           href={categoryHref(category)}
-          className="inline-flex items-center gap-1 font-semibold text-sm transition-transform duration-300 hover:translate-x-1"
+          className="inline-flex min-h-11 items-center gap-1 font-semibold text-sm transition-transform duration-300 hover:translate-x-1"
         >
           View All Products
           <Iconify icon="solar:arrow-right-bold" width={18} />

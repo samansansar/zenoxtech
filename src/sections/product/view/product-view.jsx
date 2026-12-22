@@ -179,7 +179,7 @@ export function ProductView() {
   const renderNotFound = () => <EmptyContent filled className="py-10" />;
 
   return (
-    <div className="container mx-auto mb-10 px-4 py-2 lg:py-6">
+    <div className="mx-auto w-full px-2 lg:px-4 pt-2 md:pt-4">
       <CustomBreadcrumbs links={breadcrumbLinks} className="mb-0" />
 
       <div className="mb-5">
@@ -206,7 +206,7 @@ export function ProductView() {
             loading={isLoading}
             pagination={pagination}
             onPageChange={setCurrentPage}
-            className="lg:!grid-cols-4 2xl:!grid-cols-5"
+            className="lg:!grid-cols-5 2xl:!grid-cols-5 md:!grid-cols-4"
           />
         </div>
       </div>

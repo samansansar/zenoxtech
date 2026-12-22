@@ -29,4 +29,7 @@ export const accountNavData = [
       </svg>
     ),
   },
+  // phones only: the header has no room for these two icons
+  { label: "My orders", href: paths.order.root, phoneOnly: true, icon: <Iconify icon="solar:bill-list-bold" /> },
+  { label: "Wishlist", href: paths.wishlist, phoneOnly: true, icon: <Iconify icon="solar:heart-bold" /> },
 ];

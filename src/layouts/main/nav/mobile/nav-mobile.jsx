@@ -144,10 +144,10 @@ export function NavMobile({ data, categories, open, onClose, slots, className })
       <div
         role="dialog"
         aria-modal="true"
-        className={`fixed top-0 left-0 z-[1200] h-full flex flex-col bg-white shadow-2xl
-          transition-transform duration-300 ease-in-out
+        className={`fixed top-0 left-0 z-[1200] h-full flex flex-col bg-white
+          transition-[translate,visibility] duration-300 ease-in-out
           w-[var(--layout-nav-mobile-width,280px)]
-          ${open ? "translate-x-0" : "-translate-x-full"}
+          ${open ? "translate-x-0 shadow-2xl" : "invisible -translate-x-full"}
           ${className ?? ""}`}
       >
         {/* Top area */}

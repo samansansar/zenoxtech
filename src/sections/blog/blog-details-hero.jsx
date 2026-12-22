@@ -60,7 +60,7 @@ export function BlogDetailsHero({
           )}
 
           {/* Headline Title */}
-          <h1 className="text-white font-black text-2xl sm:text-4xl md:text-5xl leading-[1.25] tracking-tight drop-shadow-md">
+          <h1 className="text-white font-black text-[clamp(1.5rem,0.5rem+4vw,3rem)] leading-[1.25] tracking-tight drop-shadow-md">
             {title}
           </h1>
 

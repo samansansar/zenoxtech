@@ -252,7 +252,7 @@ export function WishlistOverview() {
       {/* Continue Shopping Button */}
       <RouterLink
         href={paths.product.root}
-        className="inline-flex items-center gap-1 text-sm font-medium text-gray-800 hover:text-gray-600 transition-colors"
+        className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-gray-800 hover:text-gray-600 transition-colors"
       >
         <Iconify icon="eva:arrow-ios-back-fill" className="w-4 h-4" />
         Continue shopping

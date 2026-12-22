@@ -56,7 +56,7 @@ function CategoryItem({ category, index = 0 }) {
           <img
             alt={name}
             title={name}
-            src={web_image}
+            src={web_image || "/assets/placeholder.png"}
             width={80}
             height={80}
             loading="lazy"

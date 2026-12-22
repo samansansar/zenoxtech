@@ -74,7 +74,7 @@ export function HomeProducts({ vendor }) {
               style={{ backgroundColor: secondaryColor }}
             />
             <span
-              className="text-[0.7rem] font-bold uppercase tracking-[2px]"
+              className="text-xs font-bold uppercase tracking-[2px]"
               style={{ color: secondaryColor }}
             >
               Premium Collection
@@ -138,7 +138,7 @@ function ProductCard({ product, secondaryColor }) {
 
         {/* Premium badge — slides in on hover */}
         <div
-          className="absolute left-3 top-3 z-20 -translate-x-full rounded-xl px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-white opacity-0 transition-all duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-0 group-hover:opacity-100"
+          className="absolute left-3 top-3 z-20 -translate-x-full rounded-xl px-3 py-1 text-xs font-bold uppercase tracking-wide text-white opacity-0 transition-all duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-0 group-hover:opacity-100"
           style={{ backgroundColor: secondaryColor }}
         >
           Premium

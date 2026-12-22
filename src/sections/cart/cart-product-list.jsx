@@ -30,8 +30,8 @@ export function CartProductList({
 }) {
   return (
     <div className="w-full overflow-x-auto">
-      <table className="w-full text-left text-sm text-gray-500 whitespace-nowrap">
-        <thead className="text-xs text-gray-700 bg-gray-50 border-b">
+      <table className="w-full text-left text-sm text-gray-500 md:whitespace-nowrap max-md:block">
+        <thead className="text-xs text-gray-700 bg-gray-50 border-b max-md:hidden">
           <tr>
             <th scope="col" className="px-6 py-3">Product</th>
             <th scope="col" className="px-6 py-3">Price</th>
@@ -40,7 +40,7 @@ export function CartProductList({
             <th scope="col" className="px-6 py-3"></th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="max-md:block">
           {items.map((row, index) => (
             <CartProduct
               key={index}

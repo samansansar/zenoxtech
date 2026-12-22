@@ -77,7 +77,7 @@ export function CartView() {
   }, [isLogin, dispatch]);
 
   return (
-    <div className="container max-w-7xl mx-auto mt-0 mb-20">
+    <div className="container max-w-7xl mx-auto w-full min-w-0 px-4 sm:px-6 lg:px-8 mt-4 md:mt-0 mb-20">
       <h1 className="text-lg sm:text-xl md:text-2xl my-0 md:my-10 font-bold">
         Cart
       </h1>

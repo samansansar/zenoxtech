@@ -110,7 +110,7 @@ export function HomeView() {
       />
 
       {/* Main Container */}
-      <main className="lg:container mx-auto px-2 lg:px-4">
+      <main className="w-full min-w-0 lg:container mx-auto px-2 lg:px-4">
         {/* The gap here is the only spacing between sections: their own vertical margins are reset */}
         <section className="flex flex-col gap-8 lg:gap-12 [&>*]:!my-0">
           {/* SEO */}

@@ -188,7 +188,7 @@ export function TablePaginationCustom({
               onPageChange?.(page - 1)
             }
             disabled={page === 0}
-            className="rounded-md px-3 py-1.5 text-sm text-gray-600 transition hover:bg-white disabled:opacity-40"
+            className="max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 rounded-md px-3 py-1.5 text-sm text-gray-600 transition hover:bg-white disabled:opacity-40"
           >
             ←
           </button>
@@ -204,7 +204,7 @@ export function TablePaginationCustom({
             disabled={
               page + 1 >= totalPages
             }
-            className="rounded-md px-3 py-1.5 text-sm text-gray-600 transition hover:bg-white disabled:opacity-40"
+            className="max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 rounded-md px-3 py-1.5 text-sm text-gray-600 transition hover:bg-white disabled:opacity-40"
           >
             →
           </button>
@@ -215,7 +215,7 @@ export function TablePaginationCustom({
           <button
             onClick={onChangeDense}
             className={[
-              "rounded-full px-3 py-1.5 text-sm transition",
+              "max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 rounded-full px-3 py-1.5 text-sm transition",
               dense
                 ? "bg-gray-900 text-white"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200",

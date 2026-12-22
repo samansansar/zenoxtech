@@ -420,7 +420,7 @@ export function CartOverview() {
               {!isCartEmpty && (
                 <button
                   onClick={confirmDialog.onTrue}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
+                  className="flex min-h-11 items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
                 >
                   <Iconify icon="solar:trash-bin-trash-bold" className="w-4 h-4" />
                   Clear
@@ -446,7 +446,7 @@ export function CartOverview() {
           {/* Continue Shopping */}
           <RouterLink
             href={paths.product.root}
-            className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 transition-colors"
+            className="inline-flex min-h-11 items-center gap-1 text-sm text-gray-700 hover:text-gray-900 transition-colors"
           >
             <Iconify icon="eva:arrow-ios-back-fill" className="w-4 h-4" />
             Continue shopping
@@ -461,7 +461,7 @@ export function CartOverview() {
             type="submit"
             disabled={isCartEmpty}
             onClick={handleProceedToAddress}
-            className="w-full py-2 rounded-lg text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full min-h-11 py-2 rounded-lg text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Proceed to Checkout
           </button>
@@ -476,7 +476,7 @@ export function CartOverview() {
         action={
           <button
             onClick={handleClearCart}
-            className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition-colors"
+            className="min-h-11 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition-colors"
           >
             Clear
           </button>

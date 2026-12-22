@@ -338,7 +338,7 @@ export const NavItem = forwardRef(function NavItem(props, ref) {
       {title && (
         <span
           className={clsx(
-            'text-[10px] leading-[16px]',
+            'text-xs leading-[16px]',
             'font-semibold',
             variant === 'sub' && 'text-sm font-medium',
             active &&

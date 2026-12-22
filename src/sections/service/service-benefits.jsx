@@ -271,7 +271,7 @@ export function ServiceBenefits() {
                 Why Shop With Us
               </p>
 
-              <h2 className="text-3xl font-extrabold leading-tight text-gray-900 md:text-5xl">
+              <h2 className="text-[clamp(1.75rem,1rem+3vw,3rem)] font-extrabold leading-tight text-gray-900">
                 Benefits That Make a{" "}
                 <span
                   className="block"

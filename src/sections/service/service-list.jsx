@@ -100,7 +100,7 @@ export function ServiceList() {
               Core Services
             </span>
 
-            <h2 className="mt-3 max-w-xl text-3xl font-extrabold md:text-5xl">
+            <h2 className="mt-3 max-w-xl text-[clamp(1.75rem,1rem+3vw,3rem)] font-extrabold">
               Everything You Need,
               <span
                 className="ml-2 inline-block"
@@ -152,7 +152,7 @@ export function ServiceList() {
                       {/* Button */}
                       <RouterLink
                         href={paths.service.details(slug)}
-                        className={`inline-flex items-center gap-2 font-semibold transition-all duration-300 ${color.text}`}
+                        className={`inline-flex min-h-11 items-center gap-2 font-semibold transition-all duration-300 ${color.text}`}
                       >
                         Learn More
 

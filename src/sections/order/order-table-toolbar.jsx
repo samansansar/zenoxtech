@@ -274,7 +274,7 @@ export function OrderTableToolbar({
 
         {/* Start */}
         <div className="w-full md:w-[180px]">
-          <label className="mb-1 ml-1 block text-[11px] font-medium text-gray-500">
+          <label className="mb-1 ml-1 block text-xs font-medium text-gray-500">
             Start date
           </label>
 
@@ -288,7 +288,7 @@ export function OrderTableToolbar({
 
         {/* End */}
         <div className="relative w-full md:w-[180px]">
-          <label className="mb-1 ml-1 block text-[11px] font-medium text-gray-500">
+          <label className="mb-1 ml-1 block text-xs font-medium text-gray-500">
             End date
           </label>
 
@@ -305,7 +305,7 @@ export function OrderTableToolbar({
           />
 
           {dateError && (
-            <p className="absolute left-0 mt-1 text-[11px] text-red-500">
+            <p className="absolute left-0 mt-1 text-xs text-red-500">
               End date must be later than start date
             </p>
           )}

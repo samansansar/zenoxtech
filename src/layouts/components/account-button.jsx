@@ -23,7 +23,7 @@ function AnimateBorder({ children, className = "", slotProps = {} }) {
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center rounded-full p-[3px] w-10 h-10 ${className}`}
+      className={`relative inline-flex items-center justify-center overflow-hidden rounded-full p-[3px] w-11 h-11 shrink-0 ${className}`}
       style={{
         "--primary-color": primaryColor,
         "--secondary-color": secondaryColor,

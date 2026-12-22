@@ -37,7 +37,7 @@ export function HomeFeaturedCategories({ categories }) {
   if (!visibleCategories.length) return null;
 
   return (
-    <section className="container-fluid lg:my-8 my-4 lg:px-0">
+    <section className="min-w-0 container-fluid lg:my-8 my-4 lg:px-0">
       {/* Header */}
       <div className="flex justify-between items-end mb-8 md:mb-10">
         <div className="flex flex-col gap-1">
@@ -53,7 +53,7 @@ export function HomeFeaturedCategories({ categories }) {
               {/* <span className="flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-500 text-white shadow-inner"> */}
               <Iconify icon="solar:magic-stick-3-bold" width={12} className="text-orange-500" />
               {/* </span> */}
-              <span className="pr-2 text-[11px] font-black uppercase tracking-[0.2em] bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-300">
+              <span className="pr-2 text-xs font-black uppercase tracking-[0.2em] bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-300">
                 Collections
               </span>
             </div>
@@ -63,7 +63,7 @@ export function HomeFeaturedCategories({ categories }) {
 
         <RouterLink
           href={paths.category}
-          className="group text-gray-900 font-bold text-sm flex items-center gap-1.5 hover:text-gray-600 transition-colors uppercase tracking-widest pb-1 border-b-2 border-transparent hover:border-gray-600"
+          className="group min-h-11 text-gray-900 font-bold text-sm flex items-center gap-1.5 hover:text-gray-600 transition-colors uppercase tracking-widest pb-1 border-b-2 border-transparent hover:border-gray-600"
         >
           View All <span className="text-lg leading-none transform transition-transform group-hover:translate-x-1">→</span>
         </RouterLink>

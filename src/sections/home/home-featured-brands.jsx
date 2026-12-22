@@ -15,7 +15,7 @@ export function HomeFeaturedBrands({ brands }) {
   if (!indexedBrands.length) return null;
 
   return (
-    <section className="container-fluid lg:my-8 my-4 lg:px-0">
+    <section className="min-w-0 container-fluid lg:my-8 my-4 lg:px-0">
       <style jsx global>{`
         .brand-swiper {
           padding-left: 10px !important;
@@ -80,7 +80,7 @@ export function HomeFeaturedBrands({ brands }) {
         spaceBetween={10}
         slidesPerView={3}
         navigation
-        pagination={{ clickable: true }}
+        pagination={{ clickable: true, dynamicBullets: true }}
         loop={brands.length > 6}
         autoplay={{ delay: 3000, disableOnInteraction: false }}
         breakpoints={{

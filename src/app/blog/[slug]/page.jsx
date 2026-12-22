@@ -68,12 +68,13 @@ export default async function Page({ params }) {
       </SwrFallback>
 
       {shopLinks.length > 0 && (
+        
         <nav aria-label="Shop our categories" className="container mx-auto px-4 pb-10">
           <h2 className="mb-2 text-base font-bold md:text-lg">Shop our categories</h2>
           <ul className="flex flex-wrap gap-2">
             {shopLinks.map((c) => (
               <li key={c.category_id}>
-                <Link href={categoryHref(c)} className="inline-block rounded-full border border-gray-300 px-3 py-1 text-sm text-gray-700 hover:bg-gray-50">
+                <Link href={categoryHref(c)} className="inline-flex min-h-11 items-center rounded-full border border-gray-300 px-4 text-sm text-gray-700 hover:bg-gray-50">
                   {c.name}
                 </Link>
               </li>

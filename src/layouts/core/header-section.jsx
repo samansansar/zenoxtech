@@ -67,7 +67,7 @@ export function HeaderSection({
       {/* HeaderContainer */}
       <div
         className={[
-          "mx-auto w-full px-4 max-w-[var(--max-w-xl,1536px)]",
+          "mx-auto w-full px-2 sm:px-4 max-w-[var(--max-w-xl,1536px)]",
           "flex items-center text-[var(--color)]",
           // Mobile height
           "h-[var(--layout-header-mobile-height)]",
@@ -86,7 +86,7 @@ export function HeaderSection({
 
         {/* HeaderCenterArea */}
         <div
-          className="flex flex-[1_1_auto] justify-center"
+          className="flex min-w-0 flex-[1_1_auto] justify-center md:px-2"
           {...slotProps?.centerArea}
         >
           {slots?.centerArea}

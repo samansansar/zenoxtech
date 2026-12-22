@@ -19,7 +19,7 @@ export function AboutCta() {
           Next steps
         </Eyebrow>
 
-        <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
+        <h2 className="text-[clamp(1.75rem,1rem+3vw,3rem)] font-black tracking-tight text-white">
           Ready to start{" "}
           <AccentText color={colors.primary}>
             shopping?

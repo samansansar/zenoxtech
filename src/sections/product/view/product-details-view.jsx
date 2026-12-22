@@ -2,7 +2,7 @@
 "use client";
 
 import { usePopover } from "minimal-shared/hooks";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { getProductReviewsRequest, setActiveChatData } from "@/redux/actions";
@@ -29,6 +29,7 @@ import { ProductDetailsRelatedProducts } from "../product-details-related-produc
 import { ChatView } from "@/sections/chat/view";
 
 import { createChat } from "@/api";
+import { useAvoidContent } from "@/layouts/components/use-avoid-content";
 
 // ----------------------------------------------------------------------
 
@@ -38,6 +39,8 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
   const dispatch = useAppDispatch();
 
   const router = useRouter();
+  const chatRef = useRef(null);
+  const covering = useAvoidContent(chatRef);
 
   const { isLogin } = useAppSelector((state) => state.auth);
 
@@ -70,12 +73,12 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
     },
     ...(specificationGroups.length > 0
       ? [
-          {
-            value: "specifications",
-            title: "Specifications",
-            content: <ProductDetailsSpecifications specifications={specificationGroups} />,
-          },
-        ]
+        {
+          value: "specifications",
+          title: "Specifications",
+          content: <ProductDetailsSpecifications specifications={specificationGroups} />,
+        },
+      ]
       : []),
     ...activeDescriptions.map((desc) => ({
       value: desc.id.toString(),
@@ -209,32 +212,36 @@ export function ProductDetailsView({ product, relatedProducts, categoryTrail = [
   return (
     <>
       {/* Main container */}
-      <div className="container w-full mx-auto px-4 sm:px-6 lg:px-8 mt-5 mb-10">
-        {product ? renderProduct() : renderError()}
+      <div className="mx-auto w-full px-2 lg:px-4 pt-2 md:pt-4">        {product ? renderProduct() : renderError()}
       </div>
 
       {/* Floating Chat Button */}
       <div className="group relative">
         <div
+          ref={chatRef}
           role="button"
           aria-label="Chat with us"
           onClick={handleOpenChat}
           className={[
-            "fixed z-[999] flex cursor-pointer items-center justify-center",
-            "right-5 sm:right-5 md:right-6",
-            "bottom-36 sm:bottom-36 md:bottom-[88px]",
+            // phones: an ordinary button in the page flow, so it never covers content
+            "mx-auto mb-6 flex w-fit min-h-11 cursor-pointer items-center justify-center gap-2 border border-gray-200",
+            "md:fixed md:z-[999] md:m-0 md:border-0",
+            covering ? "md:pointer-events-none md:opacity-0" : "",
+            "md:right-6",
+            "md:bottom-[calc(88px+env(safe-area-inset-bottom))]",
             "rounded-full bg-white p-2",
             "text-primary shadow-[0_12px_24px_0_rgba(0,0,0,0.12)]",
             "transition-opacity duration-200 hover:opacity-75",
           ].join(" ")}
         >
-          <Iconify icon="solar:chat-line-bold-duotone" width={40} />
+          <Iconify icon="solar:chat-line-bold-duotone" className="md:!size-10 [&>svg]:!size-full" />
+          <span className="pr-2 text-sm font-semibold md:hidden">Chat about this product</span>
         </div>
 
         {/* Tooltip */}
         <span
           className={[
-            "pointer-events-none fixed z-[1000]",
+            "pointer-events-none fixed z-[1000] max-md:hidden",
             "right-[72px] sm:right-[72px] md:right-[82px]",
             "bottom-[148px] sm:bottom-[148px] md:bottom-[96px]",
             "whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white",

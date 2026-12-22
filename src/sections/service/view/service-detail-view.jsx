@@ -115,7 +115,7 @@ export function ServiceDetailView({ slug }) {
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <RouterLink
             href={paths.service.root}
-            className="inline-flex items-center gap-2 mb-6 opacity-90"
+            className="inline-flex min-h-11 items-center gap-2 mb-6 opacity-90"
           >
             <Iconify icon="solar:arrow-left-bold" />
             Back to Services
@@ -127,7 +127,7 @@ export function ServiceDetailView({ slug }) {
                 Our Service
               </span>
 
-              <h1 className="text-3xl md:text-5xl font-bold">{title}</h1>
+              <h1 className="text-[clamp(1.75rem,1rem+3vw,3rem)] font-bold">{title}</h1>
 
               <Markdown className="opacity-90 max-w-xl" children={short_description} />
             </div>
@@ -222,7 +222,7 @@ export function ServiceDetailView({ slug }) {
                 Our support team is here to help
               </p>
 
-              <button className="mt-4 w-full bg-white text-black py-2 rounded-lg font-semibold">
+              <button className="mt-4 min-h-11 w-full bg-white text-black py-2 rounded-lg font-semibold">
                 Contact Support
               </button>
             </div>

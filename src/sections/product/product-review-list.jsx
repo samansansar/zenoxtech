@@ -72,7 +72,7 @@ export function ProductReviewList({ reviews }) {
         <button
           key={i}
           onClick={() => handlePageChange(i)}
-          className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-medium transition-all duration-200 ${currentPage === i
+          className={`flex h-11 w-11 items-center justify-center rounded-full border text-sm font-medium transition-all duration-200 ${currentPage === i
             ? "border-black bg-black text-white"
             : "border-gray-300 bg-white text-gray-700 hover:border-black hover:text-black"
             }`}
@@ -99,7 +99,7 @@ export function ProductReviewList({ reviews }) {
               currentPage > 1 && handlePageChange(currentPage - 1)
             }
             disabled={currentPage === 1}
-            className={`flex h-10 items-center justify-center rounded-full border px-4 text-sm font-medium transition-all duration-200 ${currentPage === 1
+            className={`flex h-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-all duration-200 ${currentPage === 1
               ? "cursor-not-allowed border-gray-200 text-gray-400"
               : "border-gray-300 text-gray-700 hover:border-black hover:text-black"
               }`}
@@ -116,7 +116,7 @@ export function ProductReviewList({ reviews }) {
               handlePageChange(currentPage + 1)
             }
             disabled={currentPage === totalPages}
-            className={`flex h-10 items-center justify-center rounded-full border px-4 text-sm font-medium transition-all duration-200 ${currentPage === totalPages
+            className={`flex h-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-all duration-200 ${currentPage === totalPages
               ? "cursor-not-allowed border-gray-200 text-gray-400"
               : "border-gray-300 text-gray-700 hover:border-black hover:text-black"
               }`}

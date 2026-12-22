@@ -29,7 +29,7 @@ export default async function Page() {
       <JsonLd data={generateBreadcrumbSchema([{ name: "Home", path: "/" }, { name: "Brands", path: "/brand" }])} />
       <CustomBreadcrumbs links={[{ name: "Home", href: "/" }, { name: "Brands" }]} className="mb-0" />
       <h1 className="my-3 text-lg font-extrabold md:text-2xl">Shop by Brand in Nepal</h1>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
         {listed.map((b) => (
           <li key={b.brand_id}>
             <Link href={brandHref(b)} className="flex h-28 flex-col items-center justify-center gap-2 rounded-xl border p-3 text-center hover:shadow-md">

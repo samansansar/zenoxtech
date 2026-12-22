@@ -162,14 +162,14 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
             <span className="text-base font-extrabold leading-none tracking-tight tabular-nums">
               {discountPercent > 0 ? `${discountPercent}%` : fCurrency(oldPrice - shownPrice)}
             </span>
-            <span className="mt-1 w-full border-t border-white/30 pt-1 text-center text-[0.55rem] font-semibold uppercase leading-none tracking-[0.2em]">
+            <span className="mt-1 w-full border-t border-white/30 pt-1 text-center text-xs font-semibold uppercase leading-none tracking-[0.2em]">
               Off
             </span>
           </span>
         )}
 
         {isTrending && (
-          <span className="absolute right-2 top-2 z-10 flex items-center gap-1 rounded-full bg-gray-900 px-2 py-0.5 text-[0.65rem] font-semibold text-white">
+          <span className="absolute right-2 top-2 z-10 flex items-center gap-1 rounded-full bg-gray-900 px-2 py-0.5 text-xs font-semibold text-white">
             <Iconify icon="solar:fire-bold" width={12} />
             Trending
           </span>
@@ -183,6 +183,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
           height={400}
           loading="lazy"
           decoding="async"
+          sizes="(min-width: 1024px) 17vw, (min-width: 640px) 33vw, 50vw"
           className="w-full h-full object-contain aspect-square transition-transform duration-300 group-hover:scale-105"
           onError={(e) => {
             e.currentTarget.src = "/assets/placeholder.png";
@@ -192,12 +193,12 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
     );
   };
   const renderContent = () => (
-    <div className="flex flex-col flex-grow p-3 gap-2">
+    <div className="flex flex-col flex-grow p-2 sm:p-3 gap-2">
       {/* Product Name */}
       <RouterLink
         href={detailsHref}
         title={name}
-        className="text-sm font-semibold text-gray-800 truncate hover:text-[var(--primary-color)] transition-colors duration-200"
+        className="line-clamp-2 min-h-11 break-words text-sm font-semibold leading-[22px] text-gray-800 hover:text-[var(--primary-color)] transition-colors duration-200"
         style={{ "--primary-color": primaryColor }}
       >
         {name}
@@ -206,7 +207,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
       {/* Price + Wishlist row */}
       <div className="flex items-center justify-between">
         <div
-          className="flex items-center gap-1 text-sm font-semibold"
+          className="flex min-w-0 flex-wrap items-center gap-x-1 text-sm font-semibold"
           style={{ color: primaryColor }}
         >
           {hasDiscount && renderRegularPrice(oldPrice)}
@@ -217,7 +218,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
         {isLogin && (
           <button
             onClick={productInWishlist ? handleRemoveFromWishlist : handleAddToWishlist}
-            className="hidden sm:flex items-center justify-center p-1 rounded-full hover:bg-gray-100 transition-colors"
+            className="hidden size-11 shrink-0 sm:flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
             style={{ color: primaryColor }}
           >
             <Iconify
@@ -234,7 +235,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
           {/* Add to Cart */}
           <button
             onClick={handleAddToCart}
-            className="flex-1 flex items-center justify-center gap-1.5 text-sm font-semibold text-white py-1.5 px-2 rounded-lg transition-shadow hover:shadow-md"
+            className="flex-1 min-h-11 flex items-center justify-center gap-1.5 text-sm font-semibold text-white py-1.5 px-2 rounded-lg transition-shadow hover:shadow-md"
             style={{ backgroundColor: primaryColor }}
           >
             <Iconify icon="solar:cart-plus-bold" width={15} />
@@ -246,7 +247,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
           {isLogin && (
             <button
               onClick={productInWishlist ? handleRemoveFromWishlist : handleAddToWishlist}
-              className="sm:hidden flex items-center justify-center p-1.5 rounded-lg transition-colors"
+              className="sm:hidden flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors"
               style={{
                 color: primaryColor,
                 backgroundColor: `${primaryColor}15`,
@@ -263,7 +264,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
         {/* Buy Now */}
         <button
           onClick={handleBuyNow}
-          className="w-full flex items-center justify-center gap-1.5 text-sm font-semibold py-1.5 px-2 rounded-lg border transition-colors hover:bg-opacity-10"
+          className="w-full min-h-11 flex items-center justify-center gap-1.5 text-sm font-semibold py-1.5 px-2 rounded-lg border transition-colors hover:bg-opacity-10"
           style={{
             borderColor: primaryColor,
             color: primaryColor,

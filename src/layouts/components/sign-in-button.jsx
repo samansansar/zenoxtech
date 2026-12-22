@@ -50,7 +50,7 @@ export function SignInButton({ className, style, ...other }) {
     <RouterLink
       href={paths.auth.signIn}
       className={`
-        inline-flex items-center justify-center px-4 py-2 text-sm font-medium
+        inline-flex shrink-0 items-center justify-center min-h-11 whitespace-nowrap px-3 sm:px-4 py-2 text-sm font-medium
         rounded-xl border border-1.5 transition-colors duration-200
         ${!primaryColor ? 'border-gray-400 text-gray-700 hover:bg-gray-100 dark:border-gray-500 dark:text-gray-200 dark:hover:bg-gray-800' : ''}
         ${className ?? ''}

@@ -46,7 +46,7 @@ export function OrderButton({ className = "", ...other }) {
       aria-label="Order button"
       className={`
         inline-flex items-center justify-center
-        w-10 h-10
+        w-11 h-11
         rounded-md
         text-gray-700
         hover:bg-gray-100

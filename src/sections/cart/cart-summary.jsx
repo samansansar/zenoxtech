@@ -737,7 +737,7 @@ export function CartSummary({ isAddressSelected, selectedAddressId }) {
                   <button
                     type="submit"
                     disabled={isSubmitting || isCalculating}
-                    className="absolute right-1 top-7 flex h-[30px] cursor-pointer items-center gap-1 rounded-md bg-black px-3 text-sm font-medium text-white transition-colors hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="absolute right-0 top-6 flex h-11 cursor-pointer items-center gap-1 rounded-md bg-black px-3 text-sm font-medium text-white transition-colors hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isSubmitting || isCalculating ? (
                       <>

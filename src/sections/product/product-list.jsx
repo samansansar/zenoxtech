@@ -29,19 +29,19 @@ export function ProductList({ products = [], loading, pagination, onPageChange, 
   return (
     <>
       <div
-        className={`grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 ${className || ""}`}
+        className={`grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 ${className || ""}`}
         {...other}
       >
         {loading ? renderLoading() : renderList()}
       </div>
 
       {pagination && pagination.last_page > 1 && (
-        <div className="mt-3 md:mt-3 flex justify-center">
+        <div className="mt-3 flex flex-wrap justify-center">
           {Array.from({ length: pagination.last_page }, (_, i) => i + 1).map((page) => (
             <button
               key={page}
               onClick={() => handlePageChange(page)}
-              className={`mx-1 w-5 h-5 rounded-full text-sm font-medium transition-colors
+              className={`size-11 lg:mx-1 lg:size-8 pointer-coarse:!size-11 rounded-full text-sm font-medium transition-colors
                 ${page === pagination.current_page
                   ? "bg-gray-900 text-white"
                   : "text-gray-600 hover:bg-gray-100"

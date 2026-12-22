@@ -316,7 +316,7 @@ export function BlogItem({ blog, detailsHref }) {
         <div className="mt-auto pt-2">
           <RouterLink
             href={detailsHref}
-            className="inline-flex items-center gap-3 text-sm font-bold no-underline transition-all duration-300 group/link"
+            className="inline-flex min-h-11 items-center gap-3 text-sm font-bold no-underline transition-all duration-300 group/link"
             style={{ color: primaryColor }}
           >
             <span className="relative overflow-hidden">

@@ -93,7 +93,7 @@ export function BreadcrumbsLink({
 
   if (href && !disabled) {
     return (
-      <RouterLink href={href} className="inline-flex">
+      <RouterLink href={href} className="inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:items-center pointer-coarse:justify-center">
         {content}
       </RouterLink>
     );

@@ -13,8 +13,7 @@ export function ServiceView() {
   return (
     <main>
       {/* Hero Section */}
-      <div className="mx-auto container lg:px-4 px-2 pt-2 md:pt-4">
-        <ServiceHero />
+      <div className="mx-auto w-full px-2 lg:px-4 pt-2 md:pt-4">        <ServiceHero />
       </div>
 
       {/* Core Services */}

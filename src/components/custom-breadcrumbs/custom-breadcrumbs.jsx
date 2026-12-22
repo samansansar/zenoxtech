@@ -96,8 +96,10 @@ export function CustomBreadcrumbs({
       <nav aria-label="breadcrumb" {...slotProps?.breadcrumbs}>
         <ol className="flex items-center justify-start flex-wrap gap-1 w-full">
           {links.map((link, index) => (
-            <li key={link.name ?? index} className="flex items-center gap-1">
+            <li key={link.name ?? index} className={`flex min-w-0 items-center gap-1 ${index === links.length - 1 ? "max-w-full" : ""}`}>
               <BreadcrumbsLink
+                // long product names stay on one line below desktop
+                className={index === links.length - 1 ? "max-lg:!line-clamp-1 max-lg:break-all" : ""}
                 icon={link.icon}
                 href={link.href}
                 name={link.name}

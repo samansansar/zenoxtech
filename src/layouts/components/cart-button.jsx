@@ -95,6 +95,7 @@ export function CartButton({ className, ...other }) {
         href={paths.cart}
         aria-label="Cart button"
         className={[
+          "min-h-11 min-w-11 shrink-0 justify-center",
           "relative inline-flex items-center justify-center",
           "rounded-2xl p-2",
           "transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
@@ -117,7 +118,7 @@ export function CartButton({ className, ...other }) {
           {/*
             Badge:
             badgeContent={totalItems} color="error"
-          fontSize: 0.7rem → text-[0.7rem]
+          fontSize: 0.7rem → text-xs
           fontWeight: 700  → font-bold
           minWidth: 18     → min-w-[18px]
           height: 18       → h-[18px]
@@ -127,7 +128,7 @@ export function CartButton({ className, ...other }) {
           */}
           {totalItems > 0 && (
             <span
-              className="absolute -right-1.5 -top-1.5 inline-flex min-w-[15px] h-[15px] items-center justify-center rounded-full bg-red-500 px-1 text-[0.7rem] font-bold leading-none text-white"
+              className="absolute -right-1.5 -top-1.5 inline-flex min-w-[15px] h-[15px] items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold leading-none text-white"
               style={{
                 animation: "cart-badge-pulse 2s infinite",
               }}

@@ -17,7 +17,7 @@ export function HomeHeroBanner({ sliders }) {
   if (!slidesData.length) return null;
 
   return (
-    <section className="container-fluid lg:my-8 my-4 lg:px-0">
+    <section className="min-w-0 container-fluid lg:my-8 my-4 lg:px-0">
       <Swiper
         modules={[Autoplay, EffectFade, Pagination]}
         effect="fade"
@@ -58,7 +58,7 @@ export function HomeHeroBanner({ sliders }) {
                   style={{ backgroundColor: primaryColor }}
                 />
 
-                <div className="relative z-10">
+                <div className="relative z-10 min-w-0">
                   <div className="mb-4 flex items-center gap-3">
                     <span className="w-8 h-[2px] bg-gray-900"></span>
                     <span className="text-sm font-bold tracking-[0.2em] uppercase text-gray-900">
@@ -72,8 +72,8 @@ export function HomeHeroBanner({ sliders }) {
                   />
 
                   <div
-                    className="text-base md:text-[0.9rem] text-gray-600 leading-relaxed mb-6 max-w-md font-medium"
-                    dangerouslySetInnerHTML={{ __html: slide.description }}
+                    className="break-words [&_*]:!whitespace-normal text-base md:text-[0.9rem] text-gray-600 leading-relaxed mb-6 max-w-md font-medium"
+                    dangerouslySetInnerHTML={{ __html: slide.description?.replace(/&nbsp;|\u00a0/g, " ") }}
                   />
 
                   <div className="flex flex-wrap gap-3 items-center">
@@ -98,7 +98,7 @@ export function HomeHeroBanner({ sliders }) {
               </div>
 
               {/* Image Block - 100% visible, perfectly framed */}
-              <div className="w-full lg:w-[55%] aspect-[4/3] sm:aspect-[16/9] md:aspect-[2/1] lg:aspect-auto relative rounded-3xl lg:rounded-4xl overflow-hidden  group shadow-xl">
+              <div className="w-full lg:w-[55%] aspect-[3/2] lg:aspect-auto relative rounded-3xl lg:rounded-4xl overflow-hidden  group shadow-xl">
                 <img
                   src={slide.featured_image}
                   alt={slide.title}

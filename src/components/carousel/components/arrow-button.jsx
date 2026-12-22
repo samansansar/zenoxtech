@@ -118,6 +118,10 @@ export function ArrowButton({
         items-center
         justify-center
         rounded-full
+        max-lg:min-h-7
+        max-lg:min-w-7
+        pointer-coarse:min-h-7
+        pointer-coarse:min-w-7
         box-content
         p-2
         transition-all

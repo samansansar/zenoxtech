@@ -66,7 +66,7 @@ export function HomeNewsletter() {
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-12">
         {/* Typography */}
         <div className="max-w-xl text-center lg:text-left mx-auto lg:mx-0">
-          <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/50">
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-white/50">
             Newsletter
           </span>
           <h2 className="mt-3 text-2xl md:text-4xl font-bold tracking-tight leading-tight text-white">

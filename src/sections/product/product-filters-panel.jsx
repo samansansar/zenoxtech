@@ -86,7 +86,7 @@ export function ProductFiltersPanel({ filters, priceLimit, options, canReset, on
             onChange={(e) => setBrandQuery(e.target.value)}
             placeholder="Search"
             aria-label="Search brands"
-            className="h-9 w-full rounded-full border border-gray-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-gray-900"
+            className="h-9 max-lg:h-11 pointer-coarse:h-11 w-full rounded-full border border-gray-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-gray-900"
           />
         </div>
 
@@ -106,7 +106,7 @@ export function ProductFiltersPanel({ filters, priceLimit, options, canReset, on
           <button
             type="button"
             onClick={() => setShowAllBrands((v) => !v)}
-            className="mt-3 flex w-full cursor-pointer items-center justify-center gap-1 text-xs font-semibold text-gray-700"
+            className="mt-3 max-lg:min-h-11 pointer-coarse:min-h-11 flex w-full cursor-pointer items-center justify-center gap-1 text-xs font-semibold text-gray-700"
           >
             {showAllBrands ? "View Less" : "View All"}
             <Iconify icon={showAllBrands ? "eva:arrow-ios-upward-fill" : "eva:arrow-ios-downward-fill"} width={14} />
@@ -146,7 +146,7 @@ function Section({ title, children, defaultOpen = true }) {
 
 function Check({ label, checked, onChange }) {
   return (
-    <label className="group relative flex cursor-pointer items-center gap-2.5 py-0.5 text-sm text-gray-700">
+    <label className="group relative flex cursor-pointer items-center gap-2.5 py-0.5 max-lg:min-h-11 pointer-coarse:min-h-11 text-sm text-gray-700">
       {/* The real checkbox stays for keyboard and screen readers; the box beside it is what shows */}
       <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
       <span
@@ -177,7 +177,7 @@ function Check({ label, checked, onChange }) {
 
 const THUMB =
   "pointer-events-none absolute inset-x-0 top-0 h-5 w-full appearance-none bg-transparent " +
-  "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[var(--accent)] [&::-webkit-slider-thumb]:bg-white " +
+  "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-5 pointer-coarse:[&::-webkit-slider-thumb]:size-7 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[var(--accent)] [&::-webkit-slider-thumb]:bg-white " +
   "[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[var(--accent)] [&::-moz-range-thumb]:bg-white";
 
 /** Two-handle slider with min / max boxes. The filter is applied on release, not on every move. */
@@ -205,7 +205,7 @@ function PriceRange({ value, limit, onCommit }) {
   };
 
   const renderBox = (index, shown, label) => (
-    <label className="flex h-9 min-w-0 flex-1 items-center gap-1 rounded-lg border border-gray-200 px-2 text-sm text-gray-400 focus-within:border-gray-900">
+    <label className="flex h-9 max-lg:h-11 pointer-coarse:h-11 min-w-0 flex-1 items-center gap-1 rounded-lg border border-gray-200 px-2 text-sm text-gray-400 focus-within:border-gray-900">
       Rs
       <input
         type="number"

@@ -21,6 +21,12 @@ import { getVendorServer } from "@/api/catalog.server";
 
 
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export async function generateMetadata() {
   const vendor = await getVendorServer();
   const siteName = vendor?.vendor_name || SITE_NAME_FALLBACK;

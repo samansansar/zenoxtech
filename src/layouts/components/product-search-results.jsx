@@ -104,7 +104,7 @@ export function ProductSearchResults({ search }) {
 
   return (
     <>
-      <p className="px-4 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+      <p className="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
         Products
       </p>
 

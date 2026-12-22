@@ -11,8 +11,7 @@ export function CategoryView() {
   const { categories } = useGetCategories();
 
   return (
-    <div className="mx-auto w-full container lg:px-4 px-2 sm:px-6  mb-10">
-      {/* Breadcrumb */}
+    <div className="mx-auto w-full px-2 lg:px-4 pt-2 md:pt-4">      {/* Breadcrumb */}
       <div className="mt-2 mb-3">
         <CustomBreadcrumbs
           links={[

@@ -99,7 +99,7 @@ export function WishlistButton({ className = "", ...other }) {
             min-w-[18px] h-[18px]
             px-1
             flex items-center justify-center
-            text-[11px] font-bold
+            text-xs font-bold
             text-white
             bg-red-500
             rounded-full

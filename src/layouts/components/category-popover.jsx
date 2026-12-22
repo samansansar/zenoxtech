@@ -211,7 +211,7 @@ export function CategoryPopover({ categories }) {
     */
     <div
       onClick={onOpen}
-      className="flex w-[200px] cursor-pointer items-center justify-between rounded-xl bg-gray-500/[0.08] p-2"
+      className="flex w-[200px] pointer-coarse:min-h-11 cursor-pointer items-center justify-between rounded-xl bg-gray-500/[0.08] p-2"
     >
       {/* gap: 0.5 (4px) → gap-1 */}
       <div className="flex items-center gap-2">

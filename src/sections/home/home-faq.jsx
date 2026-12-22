@@ -194,7 +194,7 @@ function FaqItem({ faq, index, isOpen, accentColor, onToggle }) {
               className="overflow-hidden"
             >
               <div className="px-3 pb-4 sm:pl-[52px] sm:pr-12">
-                <FaqAnswer answer={faq.answer} />
+                <FaqAnswer answer={faq.answer?.replace(/&nbsp;|\u00a0/g, " ")} />
               </div>
             </m.div>
           )}

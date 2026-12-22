@@ -94,7 +94,7 @@ function SkinConcernCard({ concern, image, index, onClick }) {
                 {/* Bottom Left: Glowing Pill Button */}
                 <div className="relative z-10 mt-auto pt-4">
                     <button
-                        className="relative group/btn inline-flex items-center gap-3 px-5 py-2 rounded-3xl bg-black/90 text-white font-bold text-sm md:text-base border border-red-500/40 transition-all duration-300 hover:scale-105"
+                        className="relative group/btn inline-flex items-center gap-3 min-h-11 px-5 py-2 rounded-3xl bg-black/90 text-white font-bold text-sm md:text-base border border-red-500/40 transition-all duration-300 hover:scale-105"
                         style={{
                             boxShadow: "0 0 25px 2px rgba(220,38,38,0.4)",
                         }}
@@ -138,7 +138,7 @@ function SkinConcernCard({ concern, image, index, onClick }) {
 
             {/* Bottom Left: Dark Pill Button */}
             <div className="relative z-10 mt-auto pt-4">
-                <button className="inline-flex items-center gap-3 px-5 py-2 rounded-3xl bg-[#18181b] text-white font-bold text-sm md:text-base shadow-lg transition-all duration-300 group-hover:bg-black group-hover:scale-105">
+                <button className="inline-flex items-center gap-3 min-h-11 px-5 py-2 rounded-3xl bg-[#18181b] text-white font-bold text-sm md:text-base shadow-lg transition-all duration-300 group-hover:bg-black group-hover:scale-105">
                     Explore
                     <span className="text-lg leading-none transition-transform group-hover:translate-x-1">→</span>
                 </button>

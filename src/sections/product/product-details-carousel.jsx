@@ -108,9 +108,9 @@ export function ProductDetailsCarousel({ carousel, images }) {
   return (
     <div className="w-full">
       {/* MAIN CAROUSEL */}
-      <div className="mb-6 relative rounded-xl overflow-hidden">
-        {/* Arrow + counter */}
-        <div className="absolute right-4 bottom-4 z-10">
+      <div className="mb-3 lg:mb-6 relative rounded-xl overflow-hidden">
+        {/* Arrow + counter: only useful with more than one image */}
+        <div className={`absolute right-2 bottom-2 z-10 lg:right-4 lg:bottom-4 ${slides.length > 1 ? "" : "hidden"}`}>
           <CarouselArrowNumberButtons
             {...carousel.arrows}
             options={carousel.options}
@@ -123,14 +123,14 @@ export function ProductDetailsCarousel({ carousel, images }) {
           {slides.map((slide, index) => (
             <div
               key={index}
-              className="min-w-[320px] cursor-zoom-in"
+              className="min-w-full cursor-zoom-in"
               onClick={() => lightbox.onOpen(slide.src)}
             >
               <Image
                 alt={slide.src}
                 src={slide.src}
                 ratio="3/3"
-                className="object-contain w-full"
+                className="w-full max-lg:!aspect-[4/3] [&_img]:!object-contain"
               />
             </div>
           ))}
@@ -138,7 +138,7 @@ export function ProductDetailsCarousel({ carousel, images }) {
       </div>
 
       {/* THUMBNAILS */}
-      <div className="w-[360px]">
+      <div className={`w-full max-w-[360px] ${slides.length > 1 ? "" : "hidden"}`}>
         <CarouselThumbs
           ref={carousel.thumbs.thumbsRef}
           options={carousel.options?.thumbs}

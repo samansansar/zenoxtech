@@ -22,7 +22,7 @@ export function DynamicHero({ bannerImage, title, className = "", ...props }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="text-white text-4xl md:text-5xl font-bold mt-3">
+            <h1 className="text-white text-[clamp(1.75rem,1rem+3vw,3rem)] font-bold mt-3">
               {title}
             </h1>
           </m.div>

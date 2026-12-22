@@ -75,7 +75,7 @@ export function ProductSort({ sort, onSort, sortOptions }) {
         value={sort}
         aria-label="Sort products"
         onChange={(event) => onSort(event.target.value)}
-        className="h-10 cursor-pointer rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none focus:border-gray-900"
+        className="h-11 cursor-pointer rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none focus:border-gray-900"
       >
         {sortOptions.map((option) => (
           <option key={option.value} value={option.value}>

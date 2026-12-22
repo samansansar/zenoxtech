@@ -747,7 +747,7 @@ export function OrderTableRow({ row, detailsHref }) {
         <td className="px-4 py-3">
           {/* <RouterLink
             href={detailsHref}
-            className="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+            className="inline-flex items-center max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline"
           >
             #{order_id}
           </RouterLink> */}
@@ -755,7 +755,7 @@ export function OrderTableRow({ row, detailsHref }) {
         <td className="px-4 py-3">
           <RouterLink
             href={detailsHref}
-            className="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+            className="inline-flex items-center max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline"
           >
             #{order_id}
           </RouterLink>
@@ -800,7 +800,7 @@ export function OrderTableRow({ row, detailsHref }) {
             {/* VIEW */}
             <RouterLink
               href={detailsHref}
-              className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
+              className="inline-flex items-center justify-center max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
             >
               View
             </RouterLink>
@@ -808,7 +808,7 @@ export function OrderTableRow({ row, detailsHref }) {
             {/* TOGGLE DETAILS */}
             <button
               onClick={collapseRow.onToggle}
-              className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
+              className="max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
             >
               Details
             </button>
@@ -818,7 +818,7 @@ export function OrderTableRow({ row, detailsHref }) {
               <div className="relative">
                 <button
                   onClick={menuActions.onOpen}
-                  className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
+                  className="max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
                 >
                   ⋯
                 </button>
@@ -841,7 +841,7 @@ export function OrderTableRow({ row, detailsHref }) {
                           openOrderAddressUpdateForm.onTrue();
                           menuActions.onClose();
                         }}
-                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
+                        className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
                       >
                         Change Address
                       </button>
@@ -850,7 +850,7 @@ export function OrderTableRow({ row, detailsHref }) {
                     {isFinalStatus && (
                       <button
                         onClick={() => handleAction("returned")}
-                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-gray-100"
+                        className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-gray-100"
                       >
                         Return
                       </button>
@@ -861,7 +861,7 @@ export function OrderTableRow({ row, detailsHref }) {
                     {!isFinalStatus && (
                       <button
                         onClick={() => handleAction("cancelled")}
-                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-gray-100"
+                        className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-gray-100"
                       >
                         Cancel Order
                       </button>

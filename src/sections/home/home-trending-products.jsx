@@ -41,7 +41,7 @@ export function HomeTrendingProducts({ products }) {
 
         <RouterLink
           href={paths.product.root}
-          className="inline-flex items-center gap-1 font-semibold text-sm transition-transform duration-300 hover:translate-x-1"
+          className="inline-flex min-h-11 items-center gap-1 font-semibold text-sm transition-transform duration-300 hover:translate-x-1"
         >
           View All Products
           <Iconify icon="solar:arrow-right-bold" width={18} />
@@ -49,7 +49,7 @@ export function HomeTrendingProducts({ products }) {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-5 md:gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3 sm:gap-5 md:gap-3">
         {products?.slice(0, 12)?.map((product, index) => (
           <div
             key={product.product_id}

@@ -35,7 +35,7 @@ function RecentBlogCard({ blog, primaryColor, index }) {
         />
         {index !== undefined && (
           <span
-            className="absolute top-1 left-1 w-5 h-5 rounded-md text-[10px] font-black flex items-center justify-center text-white shadow-xs"
+            className="absolute top-1 left-1 w-5 h-5 rounded-md text-xs font-black flex items-center justify-center text-white shadow-xs"
             style={{ backgroundColor: primaryColor }}
           >
             0{index + 1}
@@ -121,13 +121,13 @@ function ShareButtons({ title, primaryColor }) {
           <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-gray-100">
             Share this article
           </h4>
-          <p className="text-[11px] text-gray-500">
+          <p className="text-xs text-gray-500">
             Spread the knowledge with your network
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {shareLinks.map((link) => (
           <a
             key={link.name}
@@ -135,7 +135,7 @@ function ShareButtons({ title, primaryColor }) {
             target="_blank"
             rel="noopener noreferrer"
             title={`Share on ${link.name}`}
-            className="w-8 h-8 flex items-center justify-center rounded-full transition-all duration-200 hover:scale-110"
+            className="w-8 h-8 max-lg:size-11 pointer-coarse:size-11 flex items-center justify-center rounded-full transition-all duration-200 hover:scale-110"
             style={{ backgroundColor: link.bgColor, color: link.color }}
           >
             <Iconify icon={link.icon} width={16} />
@@ -145,7 +145,7 @@ function ShareButtons({ title, primaryColor }) {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 transition-all duration-200 hover:border-primary-main shadow-2xs active:scale-95"
+          className="inline-flex max-lg:min-h-11 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 transition-all duration-200 hover:border-primary-main shadow-2xs active:scale-95"
           style={{
             borderColor: copied ? primaryColor : undefined,
             color: copied ? primaryColor : undefined,
@@ -197,7 +197,7 @@ function TableOfContentsWidget({ content, primaryColor }) {
           <li key={i} className={h.level === 3 ? "pl-3" : ""}>
             <a
               href={`#${h.id}`}
-              className="text-gray-600 dark:text-gray-300 hover:text-primary-main transition-colors flex items-center gap-1.5 py-0.5 line-clamp-1"
+              className="text-gray-600 dark:text-gray-300 hover:text-primary-main transition-colors flex items-center gap-1.5 py-0.5 max-lg:min-h-11 pointer-coarse:min-h-11"
             >
               <span
                 className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -355,10 +355,10 @@ export function BlogDetailsView({ slug }) {
 
       {/* Main Content + Sidebar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* Main Content (8 Columns) */}
-          <div className="md:col-span-8 space-y-6">
+          <div className="min-w-0 lg:col-span-8 space-y-6">
 
             {/* Quick Excerpt Callout (if available) */}
             {short_description && (
@@ -392,7 +392,7 @@ export function BlogDetailsView({ slug }) {
             <div className="pt-2">
               <RouterLink
                 href={paths.blog.root}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-200 bg-white border border-gray-500/12 hover:border-primary-main transition-all duration-200 hover:-translate-x-1 shadow-2xs"
+                className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-200 bg-white border border-gray-500/12 hover:border-primary-main transition-all duration-200 hover:-translate-x-1 shadow-2xs"
               >
                 <Iconify icon="solar:arrow-left-linear" width={18} />
                 Back to all articles
@@ -401,8 +401,8 @@ export function BlogDetailsView({ slug }) {
           </div>
 
           {/* Sidebar (4 Columns) */}
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-24 flex flex-col gap-6">
+          <div className="min-w-0 lg:col-span-4">
+            <div className="lg:sticky lg:top-24 flex flex-col gap-6">
 
               {/* Table of Contents */}
               <TableOfContentsWidget content={description} primaryColor={primaryColor} />
@@ -421,7 +421,7 @@ export function BlogDetailsView({ slug }) {
 
                     <RouterLink
                       href={paths.blog.root}
-                      className="text-xs text-gray-400 hover:text-primary-main font-medium"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-end text-xs text-gray-400 hover:text-primary-main font-medium"
                     >
                       View all
                     </RouterLink>
@@ -483,7 +483,7 @@ export function BlogDetailsView({ slug }) {
 
               <RouterLink
                 href={paths.blog.root}
-                className="group inline-flex items-center gap-1 text-xs font-bold text-gray-700 dark:text-gray-300 hover:text-primary-main transition-all"
+                className="group inline-flex min-h-11 items-center gap-1 text-xs font-bold text-gray-700 dark:text-gray-300 hover:text-primary-main transition-all"
               >
                 <span>View all articles</span>
                 <Iconify

@@ -21,7 +21,7 @@ export function ServiceHero() {
         </div>
       </div>
 
-      <div className="absolute bottom-[20%] left-[8%] animate-float-delay group perspective-1000 hidden md:block">
+      <div className="absolute bottom-[20%] left-[8%] animate-float-delay group perspective-1000 hidden lg:block">
         <div className="relative flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-3xl bg-[#17171a] border border-white/15 shadow-2xl transition-transform duration-500 group-hover:rotate-y-12">
           <Iconify icon="solar:wrench-bold-duotone" width={40} className="relative z-10 text-white drop-shadow-lg" />
         </div>

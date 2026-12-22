@@ -99,6 +99,7 @@ export function TableHeadCustom({
       <tr className="border-b border-gray-200 bg-white">
         {onSelectAllRows && (
           <th className="w-10 px-3 py-3 text-left">
+            <label className="inline-flex cursor-pointer items-center justify-center max-lg:size-11 pointer-coarse:size-11">
             <input
               type="checkbox"
               checked={isAllSelected}
@@ -110,6 +111,7 @@ export function TableHeadCustom({
               aria-label="All row Checkbox"
               id="all-row-checkbox"
             />
+            </label>
           </th>
         )}
 
@@ -136,7 +138,7 @@ export function TableHeadCustom({
                   type="button"
                   onClick={() => onSort(headCell.id)}
                   className={[
-                    "inline-flex items-center gap-1 select-none",
+                    "inline-flex items-center gap-1 select-none max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11",
                     "hover:text-gray-900 transition",
                   ].join(" ")}
                 >

@@ -89,7 +89,7 @@ export function AboutStory() {
           <Eyebrow color={colors.primary}>{subtitle || "Our story"}</Eyebrow>
 
           {title && (
-            <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+            <h2 className="text-[clamp(1.75rem,1rem+3vw,3rem)] font-extrabold leading-tight tracking-tight text-slate-900">
               {lead}
               {lead && " "}
               <AccentText color={colors.primary}>

@@ -26,7 +26,7 @@ function Pagination({ basePath, page, lastPage }) {
   return (
     <nav aria-label="Pagination" className="mt-6 flex flex-wrap items-center justify-center gap-1.5">
       {page > 1 && (
-        <Link href={pageHref(basePath, page - 1)} rel="prev" className="rounded-lg border px-3 py-1.5 text-sm hover:bg-gray-50">
+        <Link href={pageHref(basePath, page - 1)} rel="prev" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-3 text-sm hover:bg-gray-50">
           Previous
         </Link>
       )}
@@ -34,18 +34,18 @@ function Pagination({ basePath, page, lastPage }) {
         <span key={n} className="flex items-center gap-1.5">
           {i > 0 && n - sorted[i - 1] > 1 && <span aria-hidden="true">...</span>}
           {n === page ? (
-            <span aria-current="page" className="rounded-lg bg-gray-900 px-3 py-1.5 text-sm font-semibold text-white">
+            <span aria-current="page" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-gray-900 px-3 text-sm font-semibold text-white">
               {n}
             </span>
           ) : (
-            <Link href={pageHref(basePath, n)} className="rounded-lg border px-3 py-1.5 text-sm hover:bg-gray-50">
+            <Link href={pageHref(basePath, n)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-3 text-sm hover:bg-gray-50">
               {n}
             </Link>
           )}
         </span>
       ))}
       {page < lastPage && (
-        <Link href={pageHref(basePath, page + 1)} rel="next" className="rounded-lg border px-3 py-1.5 text-sm hover:bg-gray-50">
+        <Link href={pageHref(basePath, page + 1)} rel="next" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-3 text-sm hover:bg-gray-50">
           Next
         </Link>
       )}
@@ -61,7 +61,7 @@ function LinkChips({ title, links }) {
       <ul className="flex flex-wrap gap-2">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="inline-block rounded-full border border-gray-300 px-3 py-1 text-sm text-gray-700 hover:bg-gray-50">
+            <Link href={l.href} className="inline-flex min-h-11 items-center rounded-full border border-gray-300 px-4 text-sm text-gray-700 hover:bg-gray-50">
               {l.name}
             </Link>
           </li>

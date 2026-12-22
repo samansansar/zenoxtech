@@ -50,7 +50,7 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
 
   // Shared footer link style (accent dash grows on hover)
   const footerLinkClass =
-    "group flex items-center justify-center md:justify-start text-sm text-white/60 no-underline transition-colors duration-200 hover:text-white";
+    "group flex items-center justify-center md:justify-start max-lg:min-h-11 max-lg:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 text-sm text-white/60 no-underline transition-colors duration-200 hover:text-white";
 
   const footerLinkArrow = (
     <span className="h-[2px] w-0 shrink-0 bg-[var(--accent)] transition-all duration-300 group-hover:mr-2 group-hover:w-4" />
@@ -69,8 +69,7 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
       <div className="h-1 bg-[var(--accent)]" />
 
       {/* Container */}
-      <div className="mx-auto container md:px-5 px-4 pt-14 pb-8 flex flex-col gap-10 text-center md:text-left">
-
+      <div className="mx-auto w-full px-2 lg:px-4 py-10 md:py:10">
         {/* ── Row 1: Logo col + Links col ── */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 justify-items-center md:justify-items-start">
 

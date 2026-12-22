@@ -304,7 +304,7 @@ export function ServiceProcess() {
               How It Works
             </span>
 
-            <h2 className="mt-3 max-w-lg text-3xl font-extrabold md:text-5xl">
+            <h2 className="mt-3 max-w-lg text-[clamp(1.75rem,1rem+3vw,3rem)] font-extrabold">
               Simple & Easy
               <span
                 className="ml-2 inline-block"

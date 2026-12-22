@@ -8,6 +8,8 @@
 // import { usePathname } from "@/routes/hooks";
 
 // import { useAppSelector } from "@/redux/hooks";
+import { WhatsAppIcon } from "@/assets/icons";
+import { toWhatsAppNumber } from "../../../components/whatsapp-button";
 
 // import { Iconify } from "@/components/iconify";
 // import { navItemStyles, navSectionClasses } from "@/components/nav-section";
@@ -146,12 +148,16 @@ import { mobileBottomNavData } from "../../../nav-config-mobile-bottom";
 // ----------------------------------------------------------------------
 
 export function NavMobileBottom({ className }) {
+  const { vendor } = useAppSelector((state) => state.vendor);
+  const whatsapp = toWhatsAppNumber(vendor?.contact_info);
+
   return (
     <nav
       className={[
         // Layout
         "flex justify-around items-center w-full",
-        "h-[var(--layout-nav-mobile-bottom-height)]",
+        "h-[calc(var(--layout-nav-mobile-bottom-height)+env(safe-area-inset-bottom))]",
+        "pb-[env(safe-area-inset-bottom)]",
         // Position
         "fixed bottom-0 left-0 z-[1100]",
         // Visuals
@@ -169,6 +175,19 @@ export function NavMobileBottom({ className }) {
       {mobileBottomNavData.map((nav) => (
         <NavItem key={nav.title} nav={nav} />
       ))}
+
+      {whatsapp && (
+        <a
+          href={`https://wa.me/${whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          className="flex h-16 w-full min-w-0 flex-col items-center justify-center gap-[3px] text-xs font-medium"
+        >
+          <WhatsAppIcon className="!h-6 !w-6 !text-[#25D366]" />
+          Chat
+        </a>
+      )}
     </nav>
   );
 }
@@ -199,7 +218,7 @@ const NavItem = forwardRef(({ nav }, ref) => {
           "mobile-bottom-nav",
           // Layout
           "flex flex-col items-center justify-center gap-[3px]",
-          "h-[70px] w-full p-[12px]",
+          "h-16 w-full min-w-0 px-1",
           // Typography & transition
           "text-sm no-underline outline-none",
           "transition-colors duration-200",

@@ -585,7 +585,7 @@ export function SignUpView() {
                 <button
                   type="button"
                   onClick={showPassword.onToggle}
-                  className="p-1 rounded text-gray-500 hover:text-gray-700 focus:outline-none"
+                  className="flex size-11 items-center justify-center rounded text-gray-500 hover:text-gray-700 focus:outline-none"
                 >
                   <Iconify
                     icon={showPassword.value ? "solar:eye-bold" : "solar:eye-closed-bold"}
@@ -610,7 +610,7 @@ export function SignUpView() {
                 <button
                   type="button"
                   onClick={showConfirmPassword.onToggle}
-                  className="p-1 rounded text-gray-500 hover:text-gray-700 focus:outline-none"
+                  className="flex size-11 items-center justify-center rounded text-gray-500 hover:text-gray-700 focus:outline-none"
                 >
                   <Iconify
                     icon={
@@ -630,7 +630,7 @@ export function SignUpView() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-2 px-2 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+        className="min-h-11 w-full py-2 px-2 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
       >
         {isSubmitting ? (
           <>
@@ -672,7 +672,7 @@ export function SignUpView() {
       <div className="flex flex-col gap-3">
         <RouterLink
           href={paths.auth.signIn}
-          className="w-full py-3 px-4 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 text-center transition-colors duration-200"
+          className="min-h-11 w-full py-3 px-4 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 text-center transition-colors duration-200"
         >
           Go to Login
         </RouterLink>
@@ -704,7 +704,7 @@ export function SignUpView() {
                     {`Already have an account? `}
                     <RouterLink
                       href={paths.auth.signIn}
-                      className="text-sm font-semibold text-gray-900 hover:underline"
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-gray-900 hover:underline"
                     >
                       Get started
                     </RouterLink>

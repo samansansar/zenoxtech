@@ -41,7 +41,7 @@ export function AboutHero() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h1 className="text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-[clamp(2rem,1.2rem+3.6vw,3.75rem)] font-black leading-[1.05] tracking-tight text-white">
               {lead}
               {lead && " "}
               <AccentText color={colors.primary}>{highlight}</AccentText>
@@ -69,7 +69,7 @@ export function AboutHero() {
             </RouterLink>
             <RouterLink
               href={paths.contact}
-              className="inline-flex items-center rounded-full border border-white/20 px-6 text-sm font-bold text-white transition hover:bg-white hover:text-gray-900"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-6 text-sm font-bold text-white transition hover:bg-white hover:text-gray-900"
             >
               Contact us
             </RouterLink>

@@ -283,11 +283,11 @@ export function CartProduct({
   );
 
   return (
-    <tr className="border-b border-gray-200">
+    <tr className="border-b border-gray-200 max-md:flex max-md:flex-wrap max-md:items-center max-md:justify-between max-md:gap-x-3 max-md:gap-y-2 max-md:p-3">
       {/* Product */}
-      <td className="px-4 py-4">
+      <td className="px-4 py-4 max-md:w-full max-md:p-0">
         <div className="flex items-center gap-4">
-          <div className="h-16 w-16 overflow-hidden rounded-lg border border-gray-200 bg-white">
+          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white">
             <img
               src={productImage || undefined}
               alt={productName}
@@ -296,12 +296,12 @@ export function CartProduct({
             />
           </div>
 
-          <div className="flex flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2>
+              <h2 className="min-w-0">
                 <RouterLink
                   href={paths.product.details(slug)}
-                  className="max-w-[240px] text-sm font-semibold text-inherit no-underline hover:underline"
+                  className="line-clamp-2 whitespace-normal break-words max-md:min-h-11 md:max-w-[240px] text-sm font-semibold text-inherit no-underline hover:underline"
                 >
                   {productName}
                 </RouterLink>
@@ -311,7 +311,7 @@ export function CartProduct({
                 <div
                   className="
                     inline-flex items-center gap-1 rounded-full
-                    bg-red-100 px-2 py-0.5 text-[11px]
+                    bg-red-100 px-2 py-0.5 text-xs
                     font-medium text-red-600
                   "
                 >
@@ -338,7 +338,7 @@ export function CartProduct({
       </td>
 
       {/* Price */}
-      <td className="px-4 py-4">
+      <td className="px-4 py-4 max-md:p-0">
         <div className="flex flex-col items-start gap-1">
           {isFlashSale && regularPriceValue > priceValue ? (
             <>
@@ -363,8 +363,8 @@ export function CartProduct({
       </td>
 
       {/* Quantity */}
-      <td className="px-4 py-4">
-        <div className="w-[100px] text-right">
+      <td className="px-4 py-4 max-md:p-0">
+        <div className="w-[140px] text-right">
           <NumberInput
             hideDivider
             value={Number(quantity)}
@@ -377,12 +377,12 @@ export function CartProduct({
       </td>
 
       {/* Total */}
-      <td className="whitespace-nowrap px-4 py-4 text-right text-sm font-semibold">
+      <td className="whitespace-nowrap px-4 py-4 max-md:p-0 text-right text-sm font-semibold">
         {fCurrency(priceValue * quantity)}
       </td>
 
       {/* Actions */}
-      <td className="px-2 py-4">
+      <td className="px-2 py-4 max-md:ml-auto max-md:p-0">
         <div className="flex items-center justify-end gap-2">
           {isLogin && !isProductInWishlist && (
             <button
@@ -390,7 +390,7 @@ export function CartProduct({
               onClick={() => onMoveToWishlist(row)}
               className="
                 whitespace-nowrap rounded-md border border-gray-300
-                px-3 py-1.5 text-sm font-medium
+                min-h-11 px-3 py-1.5 text-sm font-medium
                 transition hover:bg-gray-100
               "
             >
@@ -402,7 +402,7 @@ export function CartProduct({
             type="button"
             onClick={() => onDeleteCartItem(cart_id)}
             className="
-              inline-flex h-10 w-10 items-center justify-center
+              inline-flex h-11 w-11 items-center justify-center
               rounded-full text-red-600 transition
               hover:bg-red-50
             "

@@ -206,7 +206,7 @@
 //                   {option.info && (
 //                     <span
 //                       className="
-//                         ml-2 text-[10px] px-2 py-0.5
+//                         ml-2 text-xs px-2 py-0.5
 //                         rounded-full bg-red-500 text-white
 //                       "
 //                     >
@@ -378,7 +378,7 @@ export function AccountPopover({
                 key={option.label}
                 href={option.href}
                 onClick={onClose}
-                className="
+                className={`${option.phoneOnly ? "sm:hidden" : ""}
                   group flex items-center
                   rounded-xl
                   px-3 py-2.5
@@ -387,7 +387,7 @@ export function AccountPopover({
                   transition-all duration-150
                   hover:bg-gray-100
                   hover:text-gray-900
-                "
+                `}
               >
                 {/* Icon */}
                 <span
@@ -414,7 +414,7 @@ export function AccountPopover({
                       rounded-full
                       bg-red-500
                       px-2 py-0.5
-                      text-[10px]
+                      text-xs
                       font-semibold
                       text-white
                     "

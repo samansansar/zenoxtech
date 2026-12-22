@@ -238,7 +238,7 @@ export const NumberInput = forwardRef((props, ref) => {
             onClick={handleDecrement}
             disabled={isDecrementDisabled}
             className={[
-              "px-3 py-2 flex items-center justify-center",
+              "flex min-h-11 min-w-11 shrink-0 items-center justify-center",
               "hover:bg-gray-200 transition",
               "disabled:opacity-40 disabled:cursor-not-allowed",
               hideDivider ? "" : "border-r border-gray-200",
@@ -250,7 +250,7 @@ export const NumberInput = forwardRef((props, ref) => {
         )}
 
         {/* INPUT */}
-        <div className="flex flex-col items-center justify-center flex-1 px-2">
+        <div className="flex min-w-0 flex-col items-center justify-center flex-1 px-1">
           <input
             id={id}
             ref={ref}
@@ -260,7 +260,7 @@ export const NumberInput = forwardRef((props, ref) => {
             value={currentValue}
             onChange={handleChange}
             className={[
-              "w-full text-center bg-transparent outline-none",
+              "w-full min-w-11 text-center bg-transparent outline-none",
               "text-sm text-gray-900",
               disabled ? "cursor-not-allowed" : "",
             ].join(" ")}
@@ -281,7 +281,7 @@ export const NumberInput = forwardRef((props, ref) => {
             onClick={handleIncrement}
             disabled={isIncrementDisabled}
             className={[
-              "px-3 py-2 flex items-center justify-center",
+              "flex min-h-11 min-w-11 shrink-0 items-center justify-center",
               "hover:bg-gray-200 transition",
               "disabled:opacity-40 disabled:cursor-not-allowed",
               hideDivider ? "" : "border-l border-gray-200",
