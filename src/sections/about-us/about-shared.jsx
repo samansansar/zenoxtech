@@ -131,18 +131,13 @@ export function SectionHeader({ eyebrow, lead, highlight, description, colors, d
   );
 }
 
-/** Solid dark rounded band with a short brand-colored bar on its top edge */
+/** Solid dark rounded band */
 export function DarkBand({ children, colors, className = "" }) {
   return (
     <section
       className={`relative isolate overflow-hidden rounded-[28px] md:rounded-[40px] ${className}`}
       style={{ backgroundColor: DARK_SURFACE }}
     >
-      <span
-        aria-hidden
-        className="absolute left-1/2 top-0 h-1 w-24 -translate-x-1/2 rounded-b-full"
-        style={{ backgroundColor: colors.primary }}
-      />
       {children}
     </section>
   );

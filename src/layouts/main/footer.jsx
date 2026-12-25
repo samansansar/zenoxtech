@@ -65,11 +65,8 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
       style={{ "--accent": primaryColor }}
       {...other}
     >
-      {/* Brand accent line */}
-      <div className="h-1 bg-[var(--accent)]" />
-
       {/* Container */}
-      <div className="mx-auto w-full px-2 lg:px-4 py-10 md:py:10">
+      <div className="mx-auto w-full max-w-[var(--max-w-xl,1536px)] px-2 sm:px-4 py-10">
         {/* ── Row 1: Logo col + Links col ── */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 justify-items-center md:justify-items-start">
 

@@ -11,9 +11,6 @@ export function ServiceHero() {
   return (
     <section className="relative flex min-h-[400px] md:min-h-[500px] items-center justify-center overflow-hidden rounded-[40px] bg-[#0c0c0e] mt-4 border border-white/10 shadow-2xl">
       
-      {/* Accent bar */}
-      <div className="absolute inset-x-0 top-0 h-1" style={{ background: primaryColor }} />
-
       {/* Floating Holographic Icons */}
       <div className="absolute right-[10%] top-[15%] animate-float group perspective-1000">
         <div className="relative flex h-20 w-20 md:h-24 md:w-24 items-center justify-center rounded-3xl bg-[#17171a] border border-white/15 shadow-2xl transition-transform duration-500 group-hover:rotate-y-12">

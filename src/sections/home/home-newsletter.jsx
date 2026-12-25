@@ -60,9 +60,6 @@ export function HomeNewsletter() {
       className="relative overflow-hidden rounded-3xl lg:rounded-4xl bg-[#0c0c0e] lg:my-10 my-6 mx-2 lg:mx-0 px-6 py-10 md:px-12 md:py-14 xl:px-16"
       style={{ "--accent": primaryColor }}
     >
-      {/* Brand accent bar */}
-      <span className="absolute left-6 md:left-12 xl:left-16 top-0 h-1 w-16 rounded-b-full bg-[var(--accent)]" />
-
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-12">
         {/* Typography */}
         <div className="max-w-xl text-center lg:text-left mx-auto lg:mx-0">

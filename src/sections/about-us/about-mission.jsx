@@ -50,13 +50,6 @@ export function AboutMission() {
                 <article
                   className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-9"
                 >
-                  {/* Accent bar */}
-                  <span
-                    aria-hidden
-                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-                    style={{ background: accent }}
-                  />
-
                   <div className="flex items-center justify-between">
                     <div
                       className="flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105"

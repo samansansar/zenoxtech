@@ -109,9 +109,6 @@ export function ServiceDetailView({ slug }) {
       <section
         className="relative py-20 bg-[#0c0c0e] text-white overflow-hidden"
       >
-        {/* Accent bar */}
-        <div className="absolute inset-x-0 top-0 h-1" style={{ background: primaryColor }} />
-
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <RouterLink
             href={paths.service.root}
@@ -213,8 +210,7 @@ export function ServiceDetailView({ slug }) {
               </div>
             )}
             <div
-              className="p-5 rounded-xl border-t-4 bg-[#0c0c0e] text-white"
-              style={{ borderColor: primaryColor }}
+              className="p-5 rounded-xl bg-[#0c0c0e] text-white"
             >
               <Iconify icon="solar:chat-round-call-bold-duotone" width={40} />
               <h4 className="font-bold mt-2">Need Help?</h4>

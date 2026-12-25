@@ -22,9 +22,6 @@ export function ContactHero({ className = "", ...other }) {
       ].join(" ")}
       {...other}
     >
-      {/* Accent bar */}
-      <div className="absolute inset-x-0 top-0 h-1" style={{ background: primaryColor }} />
-
       <div className="mx-auto max-w-7xl px-4 relative z-10">
         <MotionContainer>
           <div className="flex flex-col items-center text-center space-y-12">

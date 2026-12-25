@@ -89,8 +89,7 @@ export function ServiceFaq() {
 
               {/* Contact Card */}
               <div
-                className="rounded-3xl border-t-4 bg-[#0c0c0e] p-6 text-white"
-                style={{ borderColor: primaryColor }}
+                className="rounded-3xl bg-[#0c0c0e] p-6 text-white"
               >
                 <div className="space-y-3">
                   <Iconify

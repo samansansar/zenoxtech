@@ -95,9 +95,6 @@ export function ContactForm({ className = "", ...other }) {
       className={`p-8 md:p-12 rounded-3xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 relative overflow-hidden ${className}`}
       {...other}
     >
-      {/* Accent bar */}
-      <div className="absolute inset-x-0 top-0 h-1" style={{ background: primaryColor }} />
-
       <div className="relative z-10">
         <div className="mb-10">
           <h3 className="text-3xl font-extrabold tracking-tight text-gray-900 mb-3">

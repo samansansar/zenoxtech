@@ -223,9 +223,6 @@ export function ServiceCta() {
         <div
           className="relative overflow-hidden rounded-[32px] bg-[#0c0c0e] px-6 py-10 text-center md:px-12 md:py-16"
         >
-          {/* Accent bar */}
-          <div className="absolute inset-x-0 top-0 h-1.5" style={{ background: primaryColor }} />
-
           {/* Floating Cart Icon */}
           <div className="absolute right-[8%] top-[15%] opacity-20 animate-float">
             <Iconify

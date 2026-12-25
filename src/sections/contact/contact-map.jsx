@@ -8,13 +8,8 @@ export function ContactMap() {
   const { vendor } = useAppSelector((state) => state.vendor);
   const map_link = vendor?.map_link;
 
-  const primaryColor = vendor?.primary_color || "#4f46e5";
-
   return (
     <div className="relative h-full min-h-[400px] md:min-h-full rounded-3xl p-3 shadow-[0_20px_40px_rgb(0,0,0,0.08)] bg-white border border-gray-100 group overflow-hidden">
-      {/* Accent bar */}
-      <div className="absolute inset-x-0 top-0 z-20 h-1" style={{ background: primaryColor }} />
-
       <div className="relative h-full w-full rounded-2xl overflow-hidden bg-gray-100 z-10">
         {map_link ? (
           <iframe
